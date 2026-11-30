@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ads/interstitial_ads.dart';
 import '../data/question_repository.dart';
-import '../engagement/dates.dart';
+import '../engagement/paris_day.dart';
 import '../engagement/progress_controller.dart';
 import '../models/quiz_session.dart';
 import '../quiz/quiz_controller.dart';
@@ -40,7 +40,7 @@ Future<void> launchQuiz(
       start = await ref.read(questionRepositoryProvider).startQuiz(
             mode: mode,
             category: mode == QuizMode.category ? category : null,
-            today: dayOf(ref.read(clockProvider)()),
+            today: parisDayOf(ref.read(clockProvider)()),
           );
     } on DailyChallengeAlreadyPlayed catch (played) {
       // Joué ailleurs (autre appareil, données locales effacées) : l'accueil
