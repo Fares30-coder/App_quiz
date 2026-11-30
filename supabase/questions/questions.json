@@ -2098,5 +2098,705 @@
     "explanation": "Le mot a été inventé par Milton Sirotta, le neveu de 9 ans du mathématicien américain Edward Kasner.",
     "source": "MacTutor (université de St Andrews)",
     "difficulty": 3
+  },
+  {
+    "id": "his-034",
+    "category": "histoire",
+    "question": "Quelle grotte de Dordogne, découverte en 1940 par des adolescents, est célèbre pour ses peintures préhistoriques ?",
+    "answers": ["La grotte Chauvet", "La grotte de Lascaux", "La grotte Cosquer", "La grotte de Niaux"],
+    "correctIndex": 1,
+    "explanation": "Découverte en septembre 1940 près de Montignac, Lascaux compte environ 600 peintures et plus de 1 000 gravures, vieilles de 17 000 à 19 000 ans. Elle est fermée au public depuis 1963 pour la protéger.",
+    "source": "Ministère de la Culture",
+    "difficulty": 1
+  },
+  {
+    "id": "his-035",
+    "category": "histoire",
+    "question": "Laquelle des Sept Merveilles du monde antique existe encore en grande partie aujourd'hui ?",
+    "answers": ["Le phare d'Alexandrie", "Le colosse de Rhodes", "Les pyramides de Gizeh", "Les jardins suspendus de Babylone"],
+    "correctIndex": 2,
+    "explanation": "Les pyramides de Gizeh, en Égypte, sont à la fois la plus ancienne des Sept Merveilles et la seule qui subsiste en grande partie.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-036",
+    "category": "histoire",
+    "question": "Selon la légende, qui a fondé Rome en 753 av. J.-C. ?",
+    "answers": ["Romulus", "Énée", "Numa Pompilius", "Tarquin"],
+    "correctIndex": 0,
+    "explanation": "La tradition fait de Romulus le fondateur et le premier des sept rois de Rome. La date de 753 av. J.-C. est légendaire, pas historique.",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "his-037",
+    "category": "histoire",
+    "question": "Dans quel sanctuaire grec se déroulaient les Jeux olympiques de l'Antiquité ?",
+    "answers": ["Delphes", "Sparte", "Corinthe", "Olympie"],
+    "correctIndex": 3,
+    "explanation": "Consacré à Zeus, le sanctuaire d'Olympie a accueilli les premiers Jeux en 776 av. J.-C. Le site est inscrit au patrimoine mondial de l'Unesco.",
+    "source": "Unesco, patrimoine mondial",
+    "difficulty": 1
+  },
+  {
+    "id": "his-038",
+    "category": "histoire",
+    "question": "Quel général carthaginois a franchi les Alpes avec des éléphants pour attaquer Rome ?",
+    "answers": ["Hamilcar", "Hannibal", "Hasdrubal", "Magon"],
+    "correctIndex": 1,
+    "explanation": "Parti avec 37 éléphants, Hannibal franchit les Alpes et bat les Romains en Italie dès 218 av. J.-C. Il ne lui reste bientôt plus qu'un seul éléphant.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "his-039",
+    "category": "histoire",
+    "question": "Quelle reine fut la dernière souveraine de l'Égypte antique avant sa conquête par Rome ?",
+    "answers": ["Cléopâtre VII", "Néfertiti", "Hatchepsout", "Bérénice"],
+    "correctIndex": 0,
+    "explanation": "Héritière de la dynastie des Lagides, Cléopâtre VII régna de 51 à 30 av. J.-C. Sa défaite avec Marc Antoine à Actium, en 31 av. J.-C., précipita la fin de son règne.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "his-040",
+    "category": "histoire",
+    "question": "Quelle ville française a été fondée vers 600 av. J.-C. par des Grecs venus de Phocée ?",
+    "answers": ["Lyon", "Narbonne", "Marseille", "Nîmes"],
+    "correctIndex": 2,
+    "explanation": "La cité s'appelait alors Massalia. Ses fondateurs étaient des Ioniens venus de Phocée, une cité grecque d'Asie Mineure.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "his-041",
+    "category": "histoire",
+    "question": "Quel savant français a annoncé en 1822 avoir déchiffré les hiéroglyphes égyptiens ?",
+    "answers": ["Vivant Denon", "Auguste Mariette", "Gaspard Monge", "Jean-François Champollion"],
+    "correctIndex": 3,
+    "explanation": "Champollion a exposé sa découverte dans sa Lettre à M. Dacier, en 1822. La pierre de Rosette, gravée en hiéroglyphes, en démotique et en grec, a été une clé du déchiffrement.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "his-042",
+    "category": "histoire",
+    "question": "Selon Jules César, quels habitants de la Gaule étaient les plus braves ?",
+    "answers": ["Les Arvernes", "Les Belges", "Les Séquanes", "Les Éduens"],
+    "correctIndex": 1,
+    "explanation": "« De tous ces peuples, les Belges sont les plus braves », écrit César au début de La Guerre des Gaules. Il l'explique par leur éloignement de la province romaine et leurs guerres avec les Germains.",
+    "source": "César, La Guerre des Gaules, livre I",
+    "difficulty": 3
+  },
+  {
+    "id": "his-043",
+    "category": "histoire",
+    "question": "En quelle année Carthage a-t-elle été détruite par Rome ?",
+    "answers": ["202 av. J.-C.", "241 av. J.-C.", "146 av. J.-C.", "44 av. J.-C."],
+    "correctIndex": 2,
+    "explanation": "La troisième guerre punique (149-146 av. J.-C.) s'acheva par la destruction de Carthage. Caton l'Ancien finissait ses discours par « Il faut détruire Carthage ».",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-034",
+    "category": "geo",
+    "question": "Quelle est la capitale de l'Irlande ?",
+    "answers": ["Cork", "Galway", "Limerick", "Dublin"],
+    "correctIndex": 3,
+    "explanation": "Centre politique et principal port du pays, Dublin est traversée par la Liffey, qui se jette dans la mer d'Irlande.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-035",
+    "category": "geo",
+    "question": "Quel fleuve traverse Vienne, Bratislava, Budapest et Belgrade ?",
+    "answers": ["Le Danube", "Le Rhin", "L'Elbe", "Le Dniepr"],
+    "correctIndex": 0,
+    "explanation": "Le Danube arrose ces quatre capitales sur son trajet d'environ 2 900 km, de la Forêt-Noire, en Allemagne, jusqu'à la mer Noire.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-036",
+    "category": "geo",
+    "question": "Quelle est la capitale du Grand-Duché de Luxembourg ?",
+    "answers": ["Esch-sur-Alzette", "Luxembourg", "Differdange", "Echternach"],
+    "correctIndex": 1,
+    "explanation": "La capitale porte le même nom que le pays. Le Luxembourg a trois langues officielles : le luxembourgeois, le français et l'allemand.",
+    "source": "Union européenne, fiche pays",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-037",
+    "category": "geo",
+    "question": "Combien de langues nationales la Suisse compte-t-elle ?",
+    "answers": ["3", "2", "4", "5"],
+    "correctIndex": 2,
+    "explanation": "La Constitution suisse reconnaît l'allemand, le français, l'italien et le romanche. Le romanche est langue nationale depuis 1938.",
+    "source": "DFAE, Confédération suisse",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-038",
+    "category": "geo",
+    "question": "Quel fleuve naît d'un glacier suisse, traverse le lac Léman puis se jette dans la Méditerranée ?",
+    "answers": ["Le Rhin", "Le Pô", "La Saône", "Le Rhône"],
+    "correctIndex": 3,
+    "explanation": "Le Rhône prend sa source au glacier du Rhône, en Suisse, et termine sa course par un delta en Camargue.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-039",
+    "category": "geo",
+    "question": "Quelle est la plus grande île de la mer Méditerranée ?",
+    "answers": ["La Sicile", "La Sardaigne", "Chypre", "La Corse"],
+    "correctIndex": 0,
+    "explanation": "Avec environ 25 700 km², la Sicile, région autonome italienne, devance la Sardaigne, Chypre et la Corse.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-040",
+    "category": "geo",
+    "question": "Quelle ville est la capitale de la Wallonie ?",
+    "answers": ["Liège", "Namur", "Charleroi", "Mons"],
+    "correctIndex": 1,
+    "explanation": "Un décret wallon de 2010 fait de Namur la capitale de la Wallonie et le siège de son Parlement et de son Gouvernement.",
+    "source": "Décret wallon du 21 octobre 2010",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-041",
+    "category": "geo",
+    "question": "Quelle capitale européenne est traversée par la Vltava ?",
+    "answers": ["Vienne", "Varsovie", "Prague", "Bratislava"],
+    "correctIndex": 2,
+    "explanation": "Capitale de la République tchèque, en Bohême, Prague est bâtie sur la Vltava. Elle est devenue capitale de la Tchécoslovaquie en 1918.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-042",
+    "category": "geo",
+    "question": "Quel est le point culminant de la Belgique ?",
+    "answers": ["La Baraque Michel", "Le mont Kemmel", "La Baraque de Fraiture", "Le signal de Botrange"],
+    "correctIndex": 3,
+    "explanation": "Le signal de Botrange culmine à 694 m dans les Hautes Fagnes, en Wallonie. Il a remplacé la Baraque Michel (674 m) comme point le plus haut du pays.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-043",
+    "category": "geo",
+    "question": "De quel pays Vaduz est-elle la capitale ?",
+    "answers": ["Le Liechtenstein", "Andorre", "Saint-Marin", "Monaco"],
+    "correctIndex": 0,
+    "explanation": "Située dans la vallée du Rhin, Vaduz abrite le Parlement du Liechtenstein, et son château est la résidence du prince.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-034",
+    "category": "sciences",
+    "question": "Quelle planète, sixième à partir du Soleil, est célèbre pour ses anneaux spectaculaires ?",
+    "answers": ["Jupiter", "Saturne", "Uranus", "Neptune"],
+    "correctIndex": 1,
+    "explanation": "Les anneaux de Saturne seraient faits de morceaux de comètes, d'astéroïdes ou de lunes brisées par la gravité de la planète.",
+    "source": "NASA",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-035",
+    "category": "sciences",
+    "question": "Comment s'appelle la galaxie où se trouve le système solaire ?",
+    "answers": ["Andromède", "Le Grand Nuage de Magellan", "La galaxie du Triangle", "La Voie lactée"],
+    "correctIndex": 3,
+    "explanation": "La Voie lactée est une grande galaxie spirale barrée d'environ 100 000 années-lumière de diamètre. Le système solaire se trouve à environ 25 000 années-lumière de son centre.",
+    "source": "NASA",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-036",
+    "category": "sciences",
+    "question": "Comment s'appelait le premier satellite artificiel, lancé par l'URSS en 1957 ?",
+    "answers": ["Vostok 1", "Explorer 1", "Spoutnik 1", "Soyouz 1"],
+    "correctIndex": 2,
+    "explanation": "Lancé le 4 octobre 1957 depuis l'actuel cosmodrome de Baïkonour, au Kazakhstan, Spoutnik 1 a ouvert l'ère spatiale.",
+    "source": "ESA",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-037",
+    "category": "sciences",
+    "question": "Quel astronaute est devenu en 2021 le premier Français à commander la Station spatiale internationale ?",
+    "answers": ["Thomas Pesquet", "Jean-Loup Chrétien", "Claudie Haigneré", "Léopold Eyharts"],
+    "correctIndex": 0,
+    "explanation": "Thomas Pesquet a pris le commandement de l'ISS le 4 octobre 2021, pendant sa mission Alpha. Il était le quatrième astronaute de l'ESA à occuper ce poste, après Frank De Winne, Alexander Gerst et Luca Parmitano.",
+    "source": "ESA",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-038",
+    "category": "sciences",
+    "question": "Quelle ancienne planète du système solaire a été reclassée en « planète naine » en 2006 ?",
+    "answers": ["Mercure", "Pluton", "Neptune", "Uranus"],
+    "correctIndex": 1,
+    "explanation": "Le 24 août 2006, à Prague, l'Union astronomique internationale a défini ce qu'est une planète. Pluton n'a pas « fait le ménage » sur son orbite et devient une planète naine.",
+    "source": "Union astronomique internationale",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-039",
+    "category": "sciences",
+    "question": "Où se trouve le port spatial de l'Europe, d'où décollent les fusées Ariane ?",
+    "answers": ["En Guyane", "À La Réunion", "En Martinique", "En Nouvelle-Calédonie"],
+    "correctIndex": 0,
+    "explanation": "Le Centre spatial guyanais, près de Kourou, est proche de l'équateur : la rotation de la Terre y donne un élan supplémentaire aux fusées lancées vers l'est.",
+    "source": "CNES et ESA",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-040",
+    "category": "sciences",
+    "question": "Quel astronome a publié en 1543 un ouvrage plaçant le Soleil au centre du monde ?",
+    "answers": ["Galilée", "Johannes Kepler", "Tycho Brahe", "Nicolas Copernic"],
+    "correctIndex": 3,
+    "explanation": "Dans De revolutionibus, imprimé à Nuremberg, Copernic défend un système héliocentrique. Il n'en aurait reçu les premiers exemplaires que quelques heures avant sa mort.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-041",
+    "category": "sciences",
+    "question": "Sur quelle planète se trouve Olympus Mons, le plus grand volcan connu du système solaire ?",
+    "answers": ["Vénus", "Mercure", "Mars", "La Terre"],
+    "correctIndex": 2,
+    "explanation": "Ce volcan bouclier dépasse 20 km de haut et 500 km de large. La faible gravité de Mars et l'absence de mouvement des plaques ont permis une telle croissance.",
+    "source": "NASA",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-042",
+    "category": "sciences",
+    "question": "Quel astronome français a découvert la planète Neptune par le calcul, en 1846 ?",
+    "answers": ["Urbain Le Verrier", "François Arago", "Camille Flammarion", "Charles Messier"],
+    "correctIndex": 0,
+    "explanation": "Le Verrier a calculé la position d'une planète inconnue qui perturbait Uranus. L'Allemand Galle l'a observée à Berlin le 23 septembre 1846, à l'endroit prévu.",
+    "source": "Larousse",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-043",
+    "category": "sciences",
+    "question": "Quel abbé et astrophysicien a lancé en 1931 l'idée d'un « atome primitif », ancêtre de la théorie du Big Bang ?",
+    "answers": ["Edwin Hubble", "Georges Lemaître", "Fred Hoyle", "Arthur Eddington"],
+    "correctIndex": 1,
+    "explanation": "Le Belge Georges Lemaître, professeur à l'Université catholique de Louvain, a proposé un commencement à l'Univers en expansion. On le surnomme le « père du Big Bang ».",
+    "source": "UCLouvain",
+    "difficulty": 3
+  },
+  {
+    "id": "art-034",
+    "category": "arts",
+    "question": "Quel artiste a sculpté entre 1501 et 1504 le David de plus de 5 m exposé à la galerie de l'Académie de Florence ?",
+    "answers": ["Donatello", "Le Bernin", "Michel-Ange", "Benvenuto Cellini"],
+    "correctIndex": 2,
+    "explanation": "Taillé dans un marbre blanc de Carrare, le David de Michel-Ange mesure 5,17 m. Une copie se dresse devant le Palazzo Vecchio.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-035",
+    "category": "arts",
+    "question": "Quel peintre a réalisé La Persistance de la mémoire, célèbre pour ses montres molles ?",
+    "answers": ["Salvador Dalí", "René Magritte", "Joan Miró", "Max Ernst"],
+    "correctIndex": 0,
+    "explanation": "Peinte en 1931, cette toile surréaliste est conservée au MoMA de New York depuis 1934.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-036",
+    "category": "arts",
+    "question": "Quel peintre a consacré une série d'environ 250 tableaux aux nymphéas de son jardin de Giverny ?",
+    "answers": ["Auguste Renoir", "Claude Monet", "Camille Pissarro", "Paul Cézanne"],
+    "correctIndex": 1,
+    "explanation": "Monet a peint son bassin aux nymphéas pendant les 31 dernières années de sa vie. Huit grandes compositions sont exposées au musée de l'Orangerie, à Paris, depuis 1927.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-037",
+    "category": "arts",
+    "question": "Découverte en 1820 sur une île grecque, quelle statue d'Aphrodite sans bras est exposée au Louvre ?",
+    "answers": ["La Vénus de Médicis", "L'Aphrodite de Cnide", "La Vénus de Milo", "La Vénus capitoline"],
+    "correctIndex": 2,
+    "explanation": "Trouvée en 1820 sur l'île de Milos, elle date d'environ 150-130 av. J.-C. Elle représente Aphrodite, déesse grecque de l'amour, appelée Vénus par les Romains.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-038",
+    "category": "arts",
+    "question": "Quel sculpteur français a conçu la statue de la Liberté de New York ?",
+    "answers": ["Auguste Rodin", "Jean-Baptiste Carpeaux", "Aristide Maillol", "Auguste Bartholdi"],
+    "correctIndex": 3,
+    "explanation": "Né à Colmar, Bartholdi a aussi réalisé le Lion de Belfort. La structure interne de la statue a été conçue par Viollet-le-Duc puis Gustave Eiffel.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-039",
+    "category": "arts",
+    "question": "Avec quel peintre Pablo Picasso a-t-il développé le cubisme à partir de 1907 ?",
+    "answers": ["Georges Braque", "Henri Matisse", "Fernand Léger", "André Derain"],
+    "correctIndex": 0,
+    "explanation": "Le nom du mouvement vient du critique Louis Vauxcelles, qui avait parlé de « petits cubes » à propos des maisons peintes par Braque à L'Estaque.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-040",
+    "category": "arts",
+    "question": "Quel peintre a réalisé Le Radeau de La Méduse, exposé au Louvre ?",
+    "answers": ["Eugène Delacroix", "Jacques-Louis David", "Théodore Géricault", "Gustave Courbet"],
+    "correctIndex": 2,
+    "explanation": "Peint en 1818-1819, le tableau évoque le naufrage de la frégate Méduse en 1816, au large de l'actuelle Mauritanie : sur environ 147 personnes du radeau, 15 seulement survécurent.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-041",
+    "category": "arts",
+    "question": "Quel peintre autrichien a réalisé Le Baiser, tableau couvert de feuilles d'or ?",
+    "answers": ["Egon Schiele", "Gustav Klimt", "Oskar Kokoschka", "Alfons Mucha"],
+    "correctIndex": 1,
+    "explanation": "Peint en 1908-1909, au sommet de sa « période dorée », Le Baiser est conservé au palais du Belvédère, à Vienne.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-042",
+    "category": "arts",
+    "question": "Quelle sculptrice, élève et compagne d'Auguste Rodin, a réalisé La Valse ?",
+    "answers": ["Germaine Richier", "Niki de Saint Phalle", "Rosa Bonheur", "Camille Claudel"],
+    "correctIndex": 3,
+    "explanation": "Camille Claudel est devenue l'élève de Rodin en 1883, à 19 ans. Des versions en bronze de La Valse sont exposées au musée Rodin, à Paris.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "art-043",
+    "category": "arts",
+    "question": "Quel peintre québécois a rédigé en 1948 le texte du manifeste Refus global ?",
+    "answers": ["Alfred Pellan", "Jean-Paul Lemieux", "Paul-Émile Borduas", "Marc-Aurèle Fortin"],
+    "correctIndex": 2,
+    "explanation": "Publié à Montréal le 9 août 1948 et cosigné par 15 artistes automatistes, ce manifeste coûta à Borduas son poste de professeur à l'École du meuble.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-034",
+    "category": "sport",
+    "question": "Quel joueur a marqué deux buts pour la France en finale de la Coupe du monde 1998 ?",
+    "answers": ["Thierry Henry", "Zinédine Zidane", "Emmanuel Petit", "Youri Djorkaeff"],
+    "correctIndex": 1,
+    "explanation": "Le 12 juillet 1998, au Stade de France, Zidane a marqué deux fois sur corner et les Bleus ont battu le Brésil 3-0.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-035",
+    "category": "sport",
+    "question": "Quel est le surnom de l'équipe nationale de football de Belgique ?",
+    "answers": ["Les Diables rouges", "Les Lions de la Teranga", "Les Lions indomptables", "La Nati"],
+    "correctIndex": 0,
+    "explanation": "Le surnom fait référence à la couleur du maillot. Il est apparu en 1906, après des victoires de la Belgique contre la France et les Pays-Bas.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-036",
+    "category": "sport",
+    "question": "Au football, combien de cartons jaunes reçus dans le même match entraînent l'expulsion d'un joueur ?",
+    "answers": ["3", "1", "4", "2"],
+    "correctIndex": 3,
+    "explanation": "Un second avertissement dans le même match vaut un carton rouge. Le joueur exclu doit quitter le terrain et ne peut pas être remplacé.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-037",
+    "category": "sport",
+    "question": "Quel club de football joue au stade Santiago-Bernabéu ?",
+    "answers": ["Le FC Barcelone", "L'Atlético de Madrid", "Le Real Madrid", "Le FC Séville"],
+    "correctIndex": 2,
+    "explanation": "Inauguré en 1947 à Madrid, le stade porte depuis 1955 le nom de Santiago Bernabéu, président du club à partir de 1943.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-038",
+    "category": "sport",
+    "question": "Quelle équipe la France a-t-elle battue 4-2 en finale de la Coupe du monde 2018 ?",
+    "answers": ["La Croatie", "La Belgique", "L'Argentine", "L'Uruguay"],
+    "correctIndex": 0,
+    "explanation": "La finale s'est jouée le 15 juillet 2018 au stade Loujniki de Moscou. Griezmann, Pogba et Mbappé ont marqué pour les Bleus, aidés d'un but contre son camp de Mandžukić.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-039",
+    "category": "sport",
+    "question": "Quel club est devenu en 1993 le premier club français à remporter la Ligue des champions ?",
+    "answers": ["L'AS Monaco", "Le Paris Saint-Germain", "L'Olympique lyonnais", "L'Olympique de Marseille"],
+    "correctIndex": 3,
+    "explanation": "Lors de la saison 1992-1993, l'Olympique de Marseille est devenu le premier club français vainqueur de la plus prestigieuse coupe d'Europe des clubs.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-040",
+    "category": "sport",
+    "question": "Quelle équipe, pour sa toute première Coupe du monde, a battu la France 1-0 en match d'ouverture en 2002 ?",
+    "answers": ["Le Cameroun", "Le Sénégal", "La Côte d'Ivoire", "Le Nigeria"],
+    "correctIndex": 1,
+    "explanation": "Le 31 mai 2002 à Séoul, le Sénégal a créé la surprise face aux Bleus, champions du monde en titre.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-041",
+    "category": "sport",
+    "question": "Quel pays a accueilli la première Coupe du monde de football organisée en Afrique, en 2010 ?",
+    "answers": ["Le Maroc", "L'Égypte", "L'Afrique du Sud", "Le Nigeria"],
+    "correctIndex": 2,
+    "explanation": "L'Espagne a remporté ce Mondial en battant les Pays-Bas 1-0 après prolongation, grâce à un but d'Andrés Iniesta.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-042",
+    "category": "sport",
+    "question": "Quel attaquant camerounais a marqué quatre buts à 38 ans lors de la Coupe du monde 1990 ?",
+    "answers": ["Roger Milla", "Samuel Eto'o", "Patrick Mboma", "François Omam-Biyik"],
+    "correctIndex": 0,
+    "explanation": "Roger Milla fêtait ses buts par une danse makossa devant le poteau de corner. En 1994, à 42 ans, il a encore marqué contre la Russie.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-043",
+    "category": "sport",
+    "question": "Quelle équipe a remporté la première édition du championnat d'Europe des nations, en 1960 en France ?",
+    "answers": ["La Yougoslavie", "La France", "La Tchécoslovaquie", "L'URSS"],
+    "correctIndex": 3,
+    "explanation": "En finale au Parc des Princes, l'URSS a battu la Yougoslavie 2-1 après prolongation. La compétition a pris le nom de championnat d'Europe en 1968.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "act-034",
+    "category": "actu",
+    "question": "En 2024, quelle chanteuse québécoise a clôturé la cérémonie d'ouverture des JO de Paris depuis la tour Eiffel ?",
+    "answers": ["Isabelle Boulay", "Céline Dion", "Ginette Reno", "Lara Fabian"],
+    "correctIndex": 1,
+    "explanation": "Le 26 juillet 2024, Céline Dion a chanté L'Hymne à l'amour d'Édith Piaf. C'était sa première prestation sur scène en quatre ans, après une pause pour raisons de santé.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-035",
+    "category": "actu",
+    "question": "En 2024, quel judoka a allumé la vasque olympique de Paris avec Marie-José Pérec ?",
+    "answers": ["David Douillet", "Djamel Bouras", "Teddy Riner", "Joan-Benjamin Gaba"],
+    "correctIndex": 2,
+    "explanation": "La vasque, un anneau de feu surmonté d'un ballon, était installée au jardin des Tuileries. Elle s'élevait chaque soir au-dessus de Paris pendant les Jeux.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-036",
+    "category": "actu",
+    "question": "En 2024, quel président syrien a été renversé par une offensive rebelle éclair ?",
+    "answers": ["Mouammar Kadhafi", "Saddam Hussein", "Hafez el-Assad", "Bachar el-Assad"],
+    "correctIndex": 3,
+    "explanation": "Damas est tombée le 8 décembre 2024, environ 12 jours après le début de l'offensive menée par le groupe HTC. Bachar el-Assad s'est réfugié à Moscou.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-037",
+    "category": "actu",
+    "question": "En 2024, quel travailliste est devenu Premier ministre du Royaume-Uni ?",
+    "answers": ["Keir Starmer", "Rishi Sunak", "Jeremy Corbyn", "Ed Miliband"],
+    "correctIndex": 0,
+    "explanation": "Après la large victoire du Parti travailliste aux élections du 4 juillet 2024, Keir Starmer a succédé au conservateur Rishi Sunak le lendemain.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-038",
+    "category": "actu",
+    "question": "En 2024, quel pays a terminé en tête du tableau des médailles des JO de Paris ?",
+    "answers": ["La Chine", "Les États-Unis", "Le Japon", "La France"],
+    "correctIndex": 1,
+    "explanation": "Américains et Chinois ont gagné 40 médailles d'or chacun, mais les États-Unis passent devant grâce à leurs 44 médailles d'argent, contre 27 pour la Chine. La France a fini 5e avec 16 titres.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-039",
+    "category": "actu",
+    "question": "En 2024, quelle joueuse a remporté le simple dames de Roland-Garros ?",
+    "answers": ["Coco Gauff", "Aryna Sabalenka", "Jasmine Paolini", "Iga Świątek"],
+    "correctIndex": 3,
+    "explanation": "En finale, la Polonaise Iga Świątek a battu l'Italienne Jasmine Paolini 6-2, 6-1.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-040",
+    "category": "actu",
+    "question": "En 2024, dans quelle ville s'est tenue la COP29 sur le climat ?",
+    "answers": ["Dubaï", "Bakou", "Charm el-Cheikh", "Belém"],
+    "correctIndex": 1,
+    "explanation": "La conférence était prévue du 11 au 22 novembre 2024 en Azerbaïdjan. Les négociations ont été prolongées et la conférence s'est close le 24 novembre.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-041",
+    "category": "actu",
+    "question": "En 2024, quel département d'outre-mer a été frappé par le cyclone Chido, le plus puissant qu'il ait connu depuis 90 ans ?",
+    "answers": ["La Réunion", "La Guadeloupe", "Mayotte", "La Martinique"],
+    "correctIndex": 2,
+    "explanation": "Le 14 décembre 2024, une rafale de 226 km/h a été mesurée à Pamandzi. Le bidonville de Kawéni, le plus grand de France, a été en grande partie détruit.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-042",
+    "category": "actu",
+    "question": "En 2024, quel pays a rapporté sur Terre les premiers échantillons de la face cachée de la Lune ?",
+    "answers": ["La Chine", "Les États-Unis", "L'Inde", "Le Japon"],
+    "correctIndex": 0,
+    "explanation": "La sonde chinoise Chang'e 6 s'est posée le 1er juin 2024 dans le bassin Pôle Sud-Aitken. Sa capsule a rapporté près de 2 kg d'échantillons le 25 juin.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "act-043",
+    "category": "actu",
+    "question": "En 2024, quel homme politique est devenu, à 44 ans, le plus jeune président de l'histoire du Sénégal ?",
+    "answers": ["Ousmane Sonko", "Bassirou Diomaye Faye", "Amadou Ba", "Macky Sall"],
+    "correctIndex": 1,
+    "explanation": "Sorti de prison quelques jours avant le scrutin, il a été élu dès le premier tour, le 24 mars 2024, avec 54,28 % des voix, puis a prêté serment le 2 avril.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "div-034",
+    "category": "divers",
+    "question": "Que signifie l'expression « poser un lapin » ?",
+    "answers": ["Ne pas venir à un rendez-vous", "Faire une blague à quelqu'un", "Partir sans dire au revoir", "Arriver très en retard"],
+    "correctIndex": 0,
+    "explanation": "À la fin du XIXe siècle, l'expression signifiait partir sans payer. Elle désigne aujourd'hui le fait de ne pas venir, souvent exprès, à un rendez-vous.",
+    "source": "Wiktionnaire",
+    "difficulty": 1
+  },
+  {
+    "id": "div-035",
+    "category": "divers",
+    "question": "Comment appelle-t-on un mot qui se lit de la même façon dans les deux sens, comme « kayak » ?",
+    "answers": ["Une anagramme", "Un homonyme", "Un palindrome", "Un pléonasme"],
+    "correctIndex": 2,
+    "explanation": "Le mot vient du grec palindromos, « qui court en sens inverse, qui revient sur ses pas ».",
+    "source": "CNRTL",
+    "difficulty": 1
+  },
+  {
+    "id": "div-036",
+    "category": "divers",
+    "question": "Quelle institution, fondée en 1635 par Richelieu, veille sur la langue française ?",
+    "answers": ["Le Collège de France", "L'Académie française", "La Sorbonne", "L'Académie des sciences"],
+    "correctIndex": 1,
+    "explanation": "Ses statuts prévoyaient un dictionnaire, une grammaire, une rhétorique et une poétique. La première édition de son dictionnaire a paru en 1694.",
+    "source": "Académie française",
+    "difficulty": 1
+  },
+  {
+    "id": "div-037",
+    "category": "divers",
+    "question": "Que signifie l'expression « avoir le cafard » ?",
+    "answers": ["Avoir peur", "Être très en colère", "Avoir très faim", "Avoir des idées noires"],
+    "correctIndex": 3,
+    "explanation": "Ce sens figuré est attesté dès 1857 dans Les Fleurs du mal de Baudelaire. Il pourrait venir du cafard, l'insecte aussi appelé blatte.",
+    "source": "CNRTL",
+    "difficulty": 1
+  },
+  {
+    "id": "div-038",
+    "category": "divers",
+    "question": "Au Québec, que désigne familièrement le mot « char » ?",
+    "answers": ["Un chariot de supermarché", "Une voiture", "Un tank", "Un vélo"],
+    "correctIndex": 1,
+    "explanation": "Au Canada francophone, comme en Louisiane, « char » est un mot familier pour l'automobile.",
+    "source": "Wiktionnaire",
+    "difficulty": 2
+  },
+  {
+    "id": "div-039",
+    "category": "divers",
+    "question": "De quelle langue vient le mot « algèbre » ?",
+    "answers": ["Du grec", "Du latin", "De l'arabe", "Du persan"],
+    "correctIndex": 2,
+    "explanation": "Il vient de l'arabe al-jabr, « réduction », tiré du titre d'un traité du mathématicien al-Khwârizmî écrit vers 820.",
+    "source": "CNRTL",
+    "difficulty": 2
+  },
+  {
+    "id": "div-040",
+    "category": "divers",
+    "question": "En Belgique, que désigne couramment le mot « drache » ?",
+    "answers": ["Une averse", "Un brouillard épais", "Un embouteillage", "Un coup de vent"],
+    "correctIndex": 0,
+    "explanation": "Une drache est une pluie forte et soudaine. Le mot s'emploie aussi dans le nord de la France et gagne d'autres régions.",
+    "source": "Wiktionnaire",
+    "difficulty": 2
+  },
+  {
+    "id": "div-041",
+    "category": "divers",
+    "question": "Dans « forêt » ou « hôpital », quel signe rappelle la disparition d'un ancien « s » ?",
+    "answers": ["L'accent grave", "Le tréma", "La cédille", "L'accent circonflexe"],
+    "correctIndex": 3,
+    "explanation": "On écrivait autrefois « forest » et « hospital ». L'anglais, qui a emprunté ces mots avant la chute du « s », l'a gardé.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-042",
+    "category": "divers",
+    "question": "Le mot « silhouette » vient du nom d'un homme du XVIIIe siècle. Qui était-il ?",
+    "answers": ["Un contrôleur général des finances", "Un peintre de la cour", "Un philosophe des Lumières", "Un sculpteur italien"],
+    "correctIndex": 0,
+    "explanation": "Étienne de Silhouette, nommé en 1759, laissa le souvenir de réformes inachevées : « à la silhouette » aurait servi à se moquer de lui. Il aimait aussi tracer des portraits de profil.",
+    "source": "CNRTL",
+    "difficulty": 3
+  },
+  {
+    "id": "div-043",
+    "category": "divers",
+    "question": "En Afrique francophone, notamment au Sénégal, que désigne le mot « essencerie » ?",
+    "answers": ["Une parfumerie", "Une station-service", "Une épicerie", "Une distillerie"],
+    "correctIndex": 1,
+    "explanation": "Formé à partir d'« essence » et du suffixe « -erie », ce mot est attesté depuis 1986.",
+    "source": "Wiktionnaire",
+    "difficulty": 3
   }
 ]
