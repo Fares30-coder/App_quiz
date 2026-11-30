@@ -79,6 +79,7 @@ class FakeGranter implements FreezeGranter {
 
 final _ready = StateProvider<bool>((ref) => false);
 final _removed = StateProvider<bool>((ref) => false);
+final _choices = StateProvider<int>((ref) => 0);
 
 Future<void> settle() async {
   for (var i = 0; i < 5; i++) {
@@ -92,6 +93,7 @@ class Harness {
       adsReadyProvider.overrideWith((ref) => ref.watch(_ready)),
       adsRemovedProvider.overrideWith((ref) => ref.watch(_removed)),
       rewardedLoaderProvider.overrideWithValue(loader),
+      consentChoicesVersionProvider.overrideWith((ref) => ref.watch(_choices)),
       freezeGranterProvider.overrideWithValue(granter),
       clockProvider.overrideWithValue(() => now),
     ]);
@@ -110,6 +112,7 @@ class Harness {
 
   set ready(bool value) => container.read(_ready.notifier).state = value;
   set removed(bool value) => container.read(_removed.notifier).state = value;
+  void changeChoices() => container.read(_choices.notifier).state++;
 }
 
 Harness harness({bool ready = true}) {
@@ -151,6 +154,27 @@ void main() {
   });
 
   group('RewardedFreezeController', () {
+    test('choix de confidentialité modifiés : vidéo préchargée remplacée',
+        () async {
+      final h = harness();
+      h.ads.prepare();
+      await settle();
+      final first = h.loader.ads.single;
+
+      h.changeChoices();
+      await settle();
+      expect(first.disposed, isTrue);
+      expect(h.loader.loads, 2);
+      expect(h.status, RewardedStatus.ready);
+    });
+
+    test('choix modifiés sans offre ouverte : rien chargé', () async {
+      final h = harness();
+      h.changeChoices();
+      await settle();
+      expect(h.loader.loads, 0);
+    });
+
     test('rien chargé tant que l\'offre n\'est pas ouverte', () async {
       final h = harness();
       await settle();

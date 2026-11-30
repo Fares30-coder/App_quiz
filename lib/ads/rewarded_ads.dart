@@ -7,6 +7,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../engagement/progress_controller.dart';
 import '../engagement/progress_sync.dart';
 import '../quiz/quiz_controller.dart';
+import 'ad_load.dart';
 import 'ad_unit_id.dart';
 import 'banner_ads.dart';
 import 'consent_service.dart';
@@ -71,18 +72,30 @@ class GoogleRewardedLoader implements RewardedLoader {
   @override
   Future<LoadedRewarded?> load() {
     final done = Completer<LoadedRewarded?>();
-    RewardedAd.load(
-      adUnitId: rewardedAdUnitId(),
-      request: const AdRequest(),
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) => done.complete(_GoogleRewarded(ad)),
-        onAdFailedToLoad: (error) {
-          if (kDebugMode) debugPrint('Pub récompensée non chargée : $error');
-          done.complete(null);
-        },
+    // Rien à libérer au délai : la pub n'existe qu'à onAdLoaded, qui libère
+    // elle-même une pub arrivée trop tard.
+    return awaitAdLoad(
+      done,
+      () => RewardedAd.load(
+        adUnitId: rewardedAdUnitId(),
+        request: const AdRequest(),
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: (ad) {
+            if (done.isCompleted) {
+              ad.dispose();
+              return;
+            }
+            done.complete(_GoogleRewarded(ad));
+          },
+          onAdFailedToLoad: (error) {
+            if (done.isCompleted) return;
+            if (kDebugMode) debugPrint('Pub récompensée non chargée : $error');
+            done.complete(null);
+          },
+        ),
       ),
+      () {},
     );
-    return done.future;
   }
 }
 
@@ -261,6 +274,14 @@ class RewardedFreezeController extends Notifier<RewardedStatus> {
       } else {
         _release();
       }
+    });
+    // Choix de confidentialité modifiés : la vidéo préchargée suivait l'ancien
+    // consentement, on la remplace (pas pendant qu'elle est à l'écran).
+    ref.listen<int>(consentChoicesVersionProvider, (_, __) {
+      if (_busy) return;
+      _release();
+      _failedAt = null;
+      if (_wanted) unawaited(_load());
     });
     ref.onDispose(() {
       _disposed = true;

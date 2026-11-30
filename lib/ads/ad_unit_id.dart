@@ -36,7 +36,9 @@ String resolveAdUnitId({
         '(REQUIRE_REAL_AD_UNITS=true) : --dart-define=$define absent, '
         'mal formé ou ID de test.');
   }
-  debugPrint('AdMob : ID $label réel absent ou invalide en release, '
-      'ID de test utilisé (--dart-define=$define).');
+  if (kDebugMode) {
+    debugPrint('AdMob : ID $label réel absent ou invalide en release, '
+        'ID de test utilisé (--dart-define=$define).');
+  }
   return testId;
 }
