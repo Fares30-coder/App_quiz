@@ -2798,5 +2798,705 @@
     "explanation": "Formé à partir d'« essence » et du suffixe « -erie », ce mot est attesté depuis 1986.",
     "source": "Wiktionnaire",
     "difficulty": 3
+  },
+  {
+    "id": "his-044",
+    "category": "histoire",
+    "question": "Quel roi des Francs a été couronné empereur à Rome le jour de Noël de l'an 800 ?",
+    "answers": ["Charlemagne", "Clovis", "Pépin le Bref", "Charles Martel"],
+    "correctIndex": 0,
+    "explanation": "Le pape Léon III l'a couronné à Rome : pour la première fois depuis la disparition de l'Empire romain d'Occident, au Ve siècle, un empereur régnait en Occident.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-045",
+    "category": "histoire",
+    "question": "Quel duc de Normandie a conquis l'Angleterre après sa victoire à Hastings, en 1066 ?",
+    "answers": ["Rollon", "Richard Cœur de Lion", "Robert Courteheuse", "Guillaume le Conquérant"],
+    "correctIndex": 3,
+    "explanation": "Le 14 octobre 1066, il bat le roi Harold II, tué au combat, puis il est couronné roi d'Angleterre le jour de Noël 1066.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-046",
+    "category": "histoire",
+    "question": "Quelle épidémie a ravagé l'Europe entre 1347 et 1351 ?",
+    "answers": ["Le choléra", "La lèpre", "La peste noire", "La variole"],
+    "correctIndex": 2,
+    "explanation": "Elle aurait fait environ 25 millions de morts en Europe ; l'Europe de l'Ouest n'a retrouvé sa population d'avant 1348 qu'au début du XVIe siècle.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-047",
+    "category": "histoire",
+    "question": "Quel chef a fondé l'Empire mongol en 1206 ?",
+    "answers": ["Kubilaï Khan", "Gengis Khan", "Tamerlan", "Attila"],
+    "correctIndex": 1,
+    "explanation": "Cette année-là, Temüjin est reconnu chef suprême des tribus mongoles lors d'une assemblée au bord de l'Onon et prend le titre de Gengis Khan, souvent traduit par « souverain universel ».",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-048",
+    "category": "histoire",
+    "question": "Quel souverain de l'Empire du Mali est célèbre pour son pèlerinage à La Mecque, en 1324, avec une caravane chargée d'or ?",
+    "answers": ["Mansa Moussa", "Soundiata Keïta", "Sonni Ali Ber", "Askia Mohammed"],
+    "correctIndex": 0,
+    "explanation": "Son passage au Caire, en juillet 1324, fit sensation : il y distribua tant d'or que le cours du métal précieux chuta en Égypte.",
+    "source": "World History Encyclopedia",
+    "difficulty": 2
+  },
+  {
+    "id": "his-049",
+    "category": "histoire",
+    "question": "Quel pape a lancé l'appel à la première croisade lors du concile de Clermont, en 1095 ?",
+    "answers": ["Grégoire VII", "Innocent III", "Léon IX", "Urbain II"],
+    "correctIndex": 3,
+    "explanation": "Lors de ce concile réuni en Auvergne, il lance l'idée d'une expédition militaire en Terre sainte pour « libérer » le tombeau du Christ à Jérusalem.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 2
+  },
+  {
+    "id": "his-050",
+    "category": "histoire",
+    "question": "Quel roi d'Angleterre a dû sceller la Magna Carta en 1215 ?",
+    "answers": ["Richard Cœur de Lion", "Henri II", "Jean sans Terre", "Édouard Ier"],
+    "correctIndex": 2,
+    "explanation": "Sous la pression de ses barons, il la scelle à Runnymede, au bord de la Tamise : la charte impose que le pouvoir royal respecte des règles écrites.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-051",
+    "category": "histoire",
+    "question": "Quel empereur byzantin a fait construire la basilique Sainte-Sophie de Constantinople, achevée en 537 ?",
+    "answers": ["Constantin Ier", "Justinien Ier", "Théodose Ier", "Basile II"],
+    "correctIndex": 1,
+    "explanation": "Il la fait rebâtir après la sédition Nika de 532, qui avait incendié l'église précédente ; les architectes sont Anthémius de Tralles et Isidore de Milet.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-052",
+    "category": "histoire",
+    "question": "Quel roi de France est mort devant Tunis en 1270, pendant la huitième croisade ?",
+    "answers": ["Louis IX", "Philippe Auguste", "Philippe IV le Bel", "Louis VII"],
+    "correctIndex": 0,
+    "explanation": "Une épidémie frappe l'armée croisée débarquée près de Tunis, et Saint Louis y meurt le 25 août 1270.",
+    "source": "Hérodote.net",
+    "difficulty": 3
+  },
+  {
+    "id": "his-053",
+    "category": "histoire",
+    "question": "Quelle dynastie berbère a fondé la ville de Marrakech au XIe siècle ?",
+    "answers": ["Les Almohades", "Les Mérinides", "Les Saadiens", "Les Almoravides"],
+    "correctIndex": 3,
+    "explanation": "Fondée vers 1070-1072 selon l'Unesco, la ville devint ensuite la capitale des Almohades ; sa médina est inscrite au patrimoine mondial.",
+    "source": "Unesco",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-044",
+    "category": "geo",
+    "question": "Dans quel pays se trouve Pétra, la cité taillée dans la roche par les Nabatéens ?",
+    "answers": ["Le Liban", "La Syrie", "L'Égypte", "La Jordanie"],
+    "correctIndex": 3,
+    "explanation": "Située entre la mer Rouge et la mer Morte, elle fut un grand carrefour caravanier ; elle est inscrite au patrimoine mondial de l'Unesco depuis 1985.",
+    "source": "Unesco",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-045",
+    "category": "geo",
+    "question": "Quel est le plus haut sommet d'Afrique ?",
+    "answers": ["Le mont Kenya", "Le mont Cameroun", "Le Kilimandjaro", "Le Toubkal"],
+    "correctIndex": 2,
+    "explanation": "Ce massif volcanique du nord-est de la Tanzanie culmine à 5 895 m, au sommet de son cône central, le Kibo.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-046",
+    "category": "geo",
+    "question": "Quel canal égyptien, inauguré en 1869, relie la Méditerranée à la mer Rouge ?",
+    "answers": ["Le canal de Panama", "Le canal de Suez", "Le canal de Corinthe", "Le canal de Kiel"],
+    "correctIndex": 1,
+    "explanation": "Long de 193 km et sans écluses, il permet aux navires de rejoindre l'océan Indien depuis l'Europe sans contourner l'Afrique.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-047",
+    "category": "geo",
+    "question": "Quel est le plus grand pays d'Afrique par sa superficie ?",
+    "answers": ["L'Algérie", "La RD Congo", "Le Soudan", "La Libye"],
+    "correctIndex": 0,
+    "explanation": "Avec environ 2,38 millions de km², dont plus de 80 % de Sahara, l'Algérie est le plus vaste pays d'Afrique depuis la partition du Soudan, en 2011.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-048",
+    "category": "geo",
+    "question": "Quelle ville est la capitale politique officielle de la Côte d'Ivoire ?",
+    "answers": ["Abidjan", "Bouaké", "Grand-Bassam", "Yamoussoukro"],
+    "correctIndex": 3,
+    "explanation": "Elle l'est depuis 1983, mais Abidjan reste la capitale économique et concentre la plupart des ambassades et des sièges d'entreprises.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-049",
+    "category": "geo",
+    "question": "Quel est le pays le plus peuplé d'Afrique ?",
+    "answers": ["L'Éthiopie", "L'Égypte", "Le Nigeria", "La RD Congo"],
+    "correctIndex": 2,
+    "explanation": "Plus vaste que le Texas, le Nigeria comptait environ 228 millions d'habitants en 2024 selon les estimations de Britannica.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-050",
+    "category": "geo",
+    "question": "Quel est le plus grand lac d'Afrique ?",
+    "answers": ["Le lac Tanganyika", "Le lac Victoria", "Le lac Malawi", "Le lac Tchad"],
+    "correctIndex": 1,
+    "explanation": "Partagé entre la Tanzanie, l'Ouganda et le Kenya, il couvre environ 69 500 km² et constitue le principal réservoir du Nil.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-051",
+    "category": "geo",
+    "question": "Quelle est la capitale de Madagascar ?",
+    "answers": ["Antananarivo", "Toamasina", "Mahajanga", "Antsirabe"],
+    "correctIndex": 0,
+    "explanation": "Fondée au XVIIe siècle sur une haute colline du centre de l'île, elle fut la capitale des souverains hova.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-052",
+    "category": "geo",
+    "question": "Quel fleuve sépare Kinshasa et Brazzaville, deux capitales qui se font face ?",
+    "answers": ["L'Oubangui", "Le Niger", "Le Kasaï", "Le Congo"],
+    "correctIndex": 3,
+    "explanation": "Brazzaville, capitale de la république du Congo, est sur la rive droite ; Kinshasa, capitale de la RD Congo, sur la rive gauche, au niveau du Pool Malebo.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-053",
+    "category": "geo",
+    "question": "Quelle est la capitale du sultanat d'Oman ?",
+    "answers": ["Doha", "Manama", "Mascate", "Sanaa"],
+    "correctIndex": 2,
+    "explanation": "Ouverte sur le golfe d'Oman, Mascate est à la fois la capitale, un port et le principal centre commercial du pays.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-044",
+    "category": "sciences",
+    "question": "Combien de litres de sang le corps d'un adulte contient-il environ ?",
+    "answers": ["2 litres", "10 litres", "5 litres", "15 litres"],
+    "correctIndex": 2,
+    "explanation": "Le volume varie selon la taille, le poids et le sexe, mais il tourne autour de 5 litres chez l'adulte.",
+    "source": "Manuel MSD",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-045",
+    "category": "sciences",
+    "question": "Quel est le plus petit os du corps humain ?",
+    "answers": ["Le marteau", "L'étrier", "L'enclume", "Le coccyx"],
+    "correctIndex": 1,
+    "explanation": "C'est le plus petit des trois osselets de l'oreille moyenne, avec le marteau et l'enclume.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-046",
+    "category": "sciences",
+    "question": "Quelle vitamine la peau fabrique-t-elle sous l'effet des rayons du soleil ?",
+    "answers": ["La vitamine D", "La vitamine C", "La vitamine A", "La vitamine B12"],
+    "correctIndex": 0,
+    "explanation": "Les UVB permettent sa synthèse dans la peau ; en été, 10 à 15 minutes d'exposition du visage, des avant-bras et des mains suffisent en général pour une peau claire.",
+    "source": "Santé publique France",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-047",
+    "category": "sciences",
+    "question": "Quel organe produit l'insuline ?",
+    "answers": ["Le foie", "La rate", "Les reins", "Le pancréas"],
+    "correctIndex": 3,
+    "explanation": "Elle est sécrétée par les cellules bêta des îlots de Langerhans ; dans le diabète de type 1, le système immunitaire détruit ces cellules.",
+    "source": "Inserm",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-048",
+    "category": "sciences",
+    "question": "Quelles cellules du sang transportent l'oxygène ?",
+    "answers": ["Les globules blancs", "Les plaquettes", "Les globules rouges", "Les cellules souches"],
+    "correctIndex": 2,
+    "explanation": "Ils contiennent de l'hémoglobine, qui fixe l'oxygène ; un globule rouge vit en moyenne environ 120 jours.",
+    "source": "Manuel MSD",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-049",
+    "category": "sciences",
+    "question": "Quel est le plus gros muscle du corps humain ?",
+    "answers": ["Le quadriceps", "Le grand fessier", "Le grand dorsal", "Le biceps"],
+    "correctIndex": 1,
+    "explanation": "Il forme le galbe de la fesse : c'est à la fois le plus gros et le plus puissant muscle du corps.",
+    "source": "Cleveland Clinic",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-050",
+    "category": "sciences",
+    "question": "Quel médecin français a inventé le stéthoscope en 1816 ?",
+    "answers": ["René Laennec", "Louis Pasteur", "Claude Bernard", "Ambroise Paré"],
+    "correctIndex": 0,
+    "explanation": "À l'hôpital Necker, à Paris, il jugeait inconvenant de coller son oreille contre la poitrine d'une jeune patiente : il eut l'idée d'écouter son cœur à travers un tube.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-051",
+    "category": "sciences",
+    "question": "Quel médecin autrichien a découvert les groupes sanguins A, B et O au début du XXe siècle ?",
+    "answers": ["Robert Koch", "Paul Ehrlich", "Sigmund Freud", "Karl Landsteiner"],
+    "correctIndex": 3,
+    "explanation": "Publiée en 1901, sa découverte a rendu les transfusions plus sûres ; elle lui a valu le prix Nobel de médecine en 1930.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-052",
+    "category": "sciences",
+    "question": "Quel virus a été identifié en 1983 par une équipe de l'Institut Pasteur, à Paris ?",
+    "answers": ["Le virus Ebola", "Le virus de l'hépatite C", "Le VIH", "Le virus Zika"],
+    "correctIndex": 2,
+    "explanation": "Françoise Barré-Sinoussi et Luc Montagnier ont reçu le prix Nobel de médecine 2008 pour avoir identifié ce virus responsable du sida.",
+    "source": "Institut Pasteur",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-053",
+    "category": "sciences",
+    "question": "Dans quelle ville française a été réalisée, en 2005, la première greffe partielle du visage au monde ?",
+    "answers": ["Lyon", "Amiens", "Paris", "Bordeaux"],
+    "correctIndex": 1,
+    "explanation": "Le 27 novembre 2005, l'équipe du professeur Bernard Devauchelle a greffé à Isabelle Dinoire le nez, les lèvres et le menton d'une donneuse.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "art-044",
+    "category": "arts",
+    "question": "Quel auteur a écrit la fable « Le Corbeau et le Renard » ?",
+    "answers": ["Charles Perrault", "Jean de La Fontaine", "Nicolas Boileau", "Jean Racine"],
+    "correctIndex": 1,
+    "explanation": "Elle figure dans le premier livre des Fables, paru en 1668 ; le recueil complet compte environ 240 fables réparties en douze livres.",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "art-045",
+    "category": "arts",
+    "question": "Quel écrivain français a imaginé le capitaine Nemo et son sous-marin, le Nautilus ?",
+    "answers": ["Jules Verne", "Victor Hugo", "Alexandre Dumas", "Émile Zola"],
+    "correctIndex": 0,
+    "explanation": "Ils apparaissent dans Vingt Mille Lieues sous les mers, publié en 1869-1870 dans la série des Voyages extraordinaires.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "art-046",
+    "category": "arts",
+    "question": "Quelle romancière anglaise a écrit Orgueil et Préjugés ?",
+    "answers": ["Charlotte Brontë", "Emily Brontë", "Virginia Woolf", "Jane Austen"],
+    "correctIndex": 3,
+    "explanation": "Publié anonymement en 1813, le roman suit la relation entre Elizabeth Bennet et le riche Fitzwilliam Darcy.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "art-047",
+    "category": "arts",
+    "question": "Quel écrivain a créé le détective Sherlock Holmes ?",
+    "answers": ["Agatha Christie", "Edgar Allan Poe", "Arthur Conan Doyle", "Charles Dickens"],
+    "correctIndex": 2,
+    "explanation": "Holmes et son ami le docteur Watson apparaissent pour la première fois en 1887, dans Une étude en rouge.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "art-048",
+    "category": "arts",
+    "question": "Quel écrivain colombien a écrit Cent ans de solitude ?",
+    "answers": ["Mario Vargas Llosa", "Gabriel García Márquez", "Jorge Luis Borges", "Pablo Neruda"],
+    "correctIndex": 1,
+    "explanation": "Publié en 1967, ce chef-d'œuvre du réalisme magique raconte sept générations de la famille Buendía dans le village imaginaire de Macondo.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "art-049",
+    "category": "arts",
+    "question": "Quel roman d'Albert Camus commence par « Aujourd'hui, maman est morte » ?",
+    "answers": ["L'Étranger", "La Peste", "La Chute", "Le Premier Homme"],
+    "correctIndex": 0,
+    "explanation": "Publié en 1942, il a pour narrateur Meursault, un employé de bureau d'Alger qui reste indifférent à la mort de sa mère.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "art-050",
+    "category": "arts",
+    "question": "Quel écrivain russe a écrit Crime et Châtiment ?",
+    "answers": ["Léon Tolstoï", "Anton Tchekhov", "Nicolas Gogol", "Fiodor Dostoïevski"],
+    "correctIndex": 3,
+    "explanation": "Paru en 1866, le roman suit Raskolnikov, un étudiant pauvre persuadé qu'une noble fin justifie un meurtre.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "art-051",
+    "category": "arts",
+    "question": "Quel écrivain belge a créé le commissaire Maigret ?",
+    "answers": ["Jean Ray", "Stanislas-André Steeman", "Georges Simenon", "Charles De Coster"],
+    "correctIndex": 2,
+    "explanation": "Né à Liège en 1903, Simenon a consacré 75 romans et 28 nouvelles à son commissaire, sur près de 200 romans publiés sous son nom.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-052",
+    "category": "arts",
+    "question": "Quelle romancière sénégalaise a écrit Une si longue lettre, paru en 1979 ?",
+    "answers": ["Aminata Sow Fall", "Mariama Bâ", "Ken Bugul", "Fatou Diome"],
+    "correctIndex": 1,
+    "explanation": "Ce roman épistolaire écrit en français a reçu en 1980 le premier prix Noma, qui récompense l'édition en Afrique.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "art-053",
+    "category": "arts",
+    "question": "Quelle romancière canadienne a reçu le prix Femina en 1947 pour Bonheur d'occasion ?",
+    "answers": ["Gabrielle Roy", "Anne Hébert", "Antonine Maillet", "Marie-Claire Blais"],
+    "correctIndex": 0,
+    "explanation": "C'était la première fois qu'un livre canadien remportait ce prix français ; le roman a été traduit en une douzaine de langues.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-044",
+    "category": "sport",
+    "question": "Quel sprinteur a établi en 2009 le record du monde du 100 m, en 9 s 58 ?",
+    "answers": ["Usain Bolt", "Tyson Gay", "Asafa Powell", "Yohan Blake"],
+    "correctIndex": 0,
+    "explanation": "Il l'a couru à Berlin, en finale des Mondiaux, le 16 août 2009, en améliorant de 11 centièmes son propre record de 9 s 69.",
+    "source": "World Athletics",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-045",
+    "category": "sport",
+    "question": "Quel nageur américain a remporté 23 médailles d'or olympiques, un record ?",
+    "answers": ["Mark Spitz", "Ryan Lochte", "Caeleb Dressel", "Michael Phelps"],
+    "correctIndex": 3,
+    "explanation": "Sur 28 médailles olympiques, il en a gagné 8 en or aux seuls Jeux de Pékin en 2008, un record pour une même édition.",
+    "source": "Olympics.com",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-046",
+    "category": "sport",
+    "question": "Quelle ville a été choisie pour accueillir les Jeux olympiques d'été de 2028 ?",
+    "answers": ["Brisbane", "Rome", "Los Angeles", "Madrid"],
+    "correctIndex": 2,
+    "explanation": "Prévus du 14 au 30 juillet 2028, ce seront les troisièmes Jeux olympiques de Los Angeles, après 1932 et 1984.",
+    "source": "Olympics.com",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-047",
+    "category": "sport",
+    "question": "Quel pays a accueilli les Jeux olympiques d'été de 2016 ?",
+    "answers": ["Le Brésil", "L'Argentine", "Le Mexique", "La Colombie"],
+    "correctIndex": 0,
+    "explanation": "Rio de Janeiro a accueilli les Jeux du 5 au 21 août 2016, les premiers organisés en Amérique du Sud.",
+    "source": "Olympics.com",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-048",
+    "category": "sport",
+    "question": "Quelle ville de Savoie a accueilli les Jeux olympiques d'hiver de 1992 ?",
+    "answers": ["Albertville", "Chamonix", "Grenoble", "Annecy"],
+    "correctIndex": 0,
+    "explanation": "Seules 18 des 57 épreuves se sont déroulées à Albertville même, les autres dans les stations voisines.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-049",
+    "category": "sport",
+    "question": "Combien de haies les athlètes franchissent-ils sur un 110 m haies ?",
+    "answers": ["8", "11", "12", "10"],
+    "correctIndex": 3,
+    "explanation": "Hautes de 1,067 m chez les hommes, elles sont espacées de 9,14 m.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-050",
+    "category": "sport",
+    "question": "Quelle athlète française a réalisé le doublé 200 m - 400 m aux Jeux d'Atlanta, en 1996 ?",
+    "answers": ["Christine Arron", "Muriel Hurtis", "Marie-José Pérec", "Eunice Barber"],
+    "correctIndex": 2,
+    "explanation": "Déjà sacrée sur 400 m en 1992, elle est devenue la première sprinteuse à conserver son titre olympique sur cette distance.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-051",
+    "category": "sport",
+    "question": "En natation, dans quelle nage les compétiteurs prennent-ils le départ dans l'eau ?",
+    "answers": ["La brasse", "Le dos", "Le papillon", "Le crawl"],
+    "correctIndex": 1,
+    "explanation": "C'est le seul départ donné depuis le bassin ; depuis 2013, les nageurs peuvent caler leurs pieds sur un support appelé « cale de dos ».",
+    "source": "Swimming World Magazine",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-052",
+    "category": "sport",
+    "question": "Quelle athlète belge a remporté l'heptathlon olympique en 2016, 2021 et 2024 ?",
+    "answers": ["Nafissatou Thiam", "Noor Vidts", "Kim Gevaert", "Tia Hellebaut"],
+    "correctIndex": 0,
+    "explanation": "Elle est la première femme à gagner trois fois l'heptathlon olympique ; à Paris, elle a devancé la Britannique Katarina Johnson-Thompson.",
+    "source": "Olympics.com",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-053",
+    "category": "sport",
+    "question": "Quel coureur tchécoslovaque a remporté le 5 000 m, le 10 000 m et le marathon aux Jeux d'Helsinki, en 1952 ?",
+    "answers": ["Paavo Nurmi", "Abebe Bikila", "Lasse Virén", "Emil Zátopek"],
+    "correctIndex": 3,
+    "explanation": "Il n'avait jamais couru de marathon avant ces Jeux ; ce triplé reste unique dans l'histoire olympique.",
+    "source": "Olympedia",
+    "difficulty": 3
+  },
+  {
+    "id": "act-044",
+    "category": "actu",
+    "question": "En janvier 2025, quelle grande ville américaine a été frappée par les incendies de Palisades et d'Eaton ?",
+    "answers": ["San Francisco", "San Diego", "Las Vegas", "Los Angeles"],
+    "correctIndex": 3,
+    "explanation": "Les deux feux ont pris de l'ampleur le 7 janvier 2025 et ont fait 31 morts, selon le bilan établi un an plus tard.",
+    "source": "PBS NewsHour",
+    "difficulty": 1
+  },
+  {
+    "id": "act-045",
+    "category": "actu",
+    "question": "En 2025, quelle équipe a remporté le Tournoi des Six Nations de rugby ?",
+    "answers": ["L'Irlande", "L'Angleterre", "La France", "L'Écosse"],
+    "correctIndex": 2,
+    "explanation": "Les Bleus ont décroché le titre le 15 mars 2025 en battant l'Écosse 35-16 au Stade de France.",
+    "source": "Six Nations Rugby",
+    "difficulty": 1
+  },
+  {
+    "id": "act-046",
+    "category": "actu",
+    "question": "En septembre 2025, qui a été nommé Premier ministre de la France ?",
+    "answers": ["Gabriel Attal", "Sébastien Lecornu", "Gérald Darmanin", "Bruno Retailleau"],
+    "correctIndex": 1,
+    "explanation": "Ministre des Armées, il a été nommé le 9 septembre 2025, au lendemain de la chute de François Bayrou, qui avait perdu un vote de confiance.",
+    "source": "info.gouv.fr",
+    "difficulty": 1
+  },
+  {
+    "id": "act-047",
+    "category": "actu",
+    "question": "En 2025, quel joueur a remporté le tournoi masculin de Wimbledon ?",
+    "answers": ["Jannik Sinner", "Carlos Alcaraz", "Novak Djokovic", "Alexander Zverev"],
+    "correctIndex": 0,
+    "explanation": "Le 13 juillet 2025, il a battu Carlos Alcaraz en finale et est devenu le premier Italien à gagner le simple messieurs de Wimbledon.",
+    "source": "CBS News",
+    "difficulty": 1
+  },
+  {
+    "id": "act-048",
+    "category": "actu",
+    "question": "En mars 2025, qui a succédé à Justin Trudeau comme Premier ministre du Canada ?",
+    "answers": ["Pierre Poilievre", "Chrystia Freeland", "Jagmeet Singh", "Mark Carney"],
+    "correctIndex": 3,
+    "explanation": "Élu chef du Parti libéral, il a prêté serment le 14 mars 2025 à Ottawa, sans avoir jamais été élu député.",
+    "source": "Al Jazeera",
+    "difficulty": 2
+  },
+  {
+    "id": "act-049",
+    "category": "actu",
+    "question": "En 2025, quel écrivain a reçu le prix Goncourt pour La Maison vide ?",
+    "answers": ["Kamel Daoud", "Jean-Baptiste Andrea", "Laurent Mauvignier", "Mohamed Mbougar Sarr"],
+    "correctIndex": 2,
+    "explanation": "Ce roman revisite l'histoire de la famille de l'auteur sur quatre générations ; il succède à Kamel Daoud, lauréat 2024 pour Houris.",
+    "source": "Euronews",
+    "difficulty": 2
+  },
+  {
+    "id": "act-050",
+    "category": "actu",
+    "question": "En 2025, le prix Nobel de la paix a récompensé María Corina Machado, figure de l'opposition de quel pays ?",
+    "answers": ["Cuba", "Le Venezuela", "Le Nicaragua", "La Bolivie"],
+    "correctIndex": 1,
+    "explanation": "Le comité Nobel a salué son combat pour les droits démocratiques et pour une transition pacifique de la dictature vers la démocratie.",
+    "source": "Nobelprize.org",
+    "difficulty": 2
+  },
+  {
+    "id": "act-051",
+    "category": "actu",
+    "question": "En 2025, quelle cycliste française a remporté le Tour de France Femmes ?",
+    "answers": ["Pauline Ferrand-Prévot", "Juliette Labous", "Évita Muzic", "Cédrine Kerbaol"],
+    "correctIndex": 0,
+    "explanation": "Elle s'est imposée dès sa première participation, en remportant en solitaire la dernière étape, à Châtel.",
+    "source": "UCI",
+    "difficulty": 2
+  },
+  {
+    "id": "act-052",
+    "category": "actu",
+    "question": "En 2025, quel écrivain hongrois a reçu le prix Nobel de littérature ?",
+    "answers": ["Péter Nádas", "Péter Esterházy", "Imre Kertész", "László Krasznahorkai"],
+    "correctIndex": 3,
+    "explanation": "Auteur de Sátántangó, il est le deuxième Hongrois récompensé par ce prix, après Imre Kertész.",
+    "source": "Nobelprize.org",
+    "difficulty": 3
+  },
+  {
+    "id": "act-053",
+    "category": "actu",
+    "question": "En juin 2025, quelle franchise a remporté le titre NBA en battant les Indiana Pacers lors d'un match 7 ?",
+    "answers": ["Les Celtics de Boston", "Les Knicks de New York", "Le Thunder d'Oklahoma City", "Les Nuggets de Denver"],
+    "correctIndex": 2,
+    "explanation": "Mené par le Canadien Shai Gilgeous-Alexander, élu MVP des finales, le club gagne son premier titre depuis son départ de Seattle en 2008.",
+    "source": "CBS News",
+    "difficulty": 3
+  },
+  {
+    "id": "div-044",
+    "category": "divers",
+    "question": "De quelle ville italienne vient l'art du pizzaiolo, inscrit au patrimoine immatériel de l'Unesco en 2017 ?",
+    "answers": ["Rome", "Milan", "Naples", "Florence"],
+    "correctIndex": 2,
+    "explanation": "Préparation de la pâte, façonnage, cuisson au feu de bois : près de 3 000 pizzaiolos perpétuent ce savoir-faire à Naples.",
+    "source": "Unesco",
+    "difficulty": 1
+  },
+  {
+    "id": "div-045",
+    "category": "divers",
+    "question": "Dans quel pays la fondue au fromage est-elle considérée comme le principal plat national ?",
+    "answers": ["La Belgique", "La Suisse", "Le Luxembourg", "L'Autriche"],
+    "correctIndex": 1,
+    "explanation": "Originaire de Suisse, ce plat où l'on trempe du pain dans du fromage fondu s'est popularisé à partir des années 1950.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-046",
+    "category": "divers",
+    "question": "En 2020, l'Unesco a inscrit au patrimoine immatériel les savoir-faire liés à quel plat, présentés ensemble par l'Algérie, le Maroc, la Mauritanie et la Tunisie ?",
+    "answers": ["Le couscous", "Le tajine", "La pastilla", "La chorba"],
+    "correctIndex": 0,
+    "explanation": "Le dossier commun décrit tout le processus : les grains sont moulus en semoule, qui est roulée puis cuite à la vapeur.",
+    "source": "Unesco",
+    "difficulty": 1
+  },
+  {
+    "id": "div-047",
+    "category": "divers",
+    "question": "Le kimjang, inscrit au patrimoine immatériel de l'Unesco en 2013, consiste à préparer et partager quel plat coréen ?",
+    "answers": ["Le bibimbap", "Le bulgogi", "Le tteokbokki", "Le kimchi"],
+    "correctIndex": 3,
+    "explanation": "Ce plat est fait de légumes conservés, assaisonnés d'épices et de produits de la mer fermentés.",
+    "source": "Unesco",
+    "difficulty": 1
+  },
+  {
+    "id": "div-048",
+    "category": "divers",
+    "question": "Avec quel lait le roquefort est-il fabriqué ?",
+    "answers": ["Le lait de vache", "Le lait de chèvre", "Le lait de brebis", "Le lait de bufflonne"],
+    "correctIndex": 2,
+    "explanation": "Ce fromage au Penicillium roqueforti doit être affiné dans les caves du mont Combalou, à Roquefort-sur-Soulzon.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-049",
+    "category": "divers",
+    "question": "Quelle épice, considérée comme la plus chère du monde, provient des stigmates d'une fleur de crocus ?",
+    "answers": ["Le curcuma", "Le safran", "La vanille", "La cardamome"],
+    "correctIndex": 1,
+    "explanation": "Il faut environ 150 000 fleurs de Crocus sativus pour obtenir 1 kg de safran sec.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-050",
+    "category": "divers",
+    "question": "De quelle plante est extrait le tapioca ?",
+    "answers": ["Le manioc", "La pomme de terre", "Le maïs", "Le riz"],
+    "correctIndex": 0,
+    "explanation": "Cette fécule est tirée des racines du manioc amer, qui sont séchées puis transformées.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-051",
+    "category": "divers",
+    "question": "Dans quel pays la praline, bouchée de chocolat fourrée, a-t-elle été inventée en 1912 ?",
+    "answers": ["La Suisse", "La France", "Les Pays-Bas", "La Belgique"],
+    "correctIndex": 3,
+    "explanation": "Elle a été inventée et baptisée par le confiseur Jean Neuhaus, d'origine suisse.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-052",
+    "category": "divers",
+    "question": "Quel pays est le premier producteur mondial de cacao ?",
+    "answers": ["Le Ghana", "Le Brésil", "La Côte d'Ivoire", "L'Équateur"],
+    "correctIndex": 2,
+    "explanation": "En 2024, la Côte d'Ivoire produisait à elle seule plus du tiers du cacao mondial (environ 36 % selon la FAO).",
+    "source": "FAO",
+    "difficulty": 3
+  },
+  {
+    "id": "div-053",
+    "category": "divers",
+    "question": "À quelle famille de plantes appartient le wasabi, condiment japonais au goût piquant ?",
+    "answers": ["Les Solanacées", "Les Brassicacées", "Les Apiacées", "Les Liliacées"],
+    "correctIndex": 1,
+    "explanation": "Appelée aussi famille de la moutarde, elle comprend notamment la moutarde et le raifort.",
+    "source": "Wikipédia",
+    "difficulty": 3
   }
 ]
