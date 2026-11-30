@@ -26,7 +26,7 @@ Fait :
 
 Fait hors plan initial (top 3 de différenciation, `marketing/strategie-produit.md`) :
 - [x] Agent `strategie-produit` (PR #18) ; analyse concurrentielle `marketing/concurrence.md` + `marketing/strategie-produit.md` (PR #20)
-- [x] Partage : grille sans spoiler + numéro du défi (PR #21) ; numéro/jour du défi pris sur le jour serveur (Paris), figé au début du quiz (PR #24)
+- [x] Partage : grille sans spoiler + numéro du défi (PR #21) ; numéro/jour du défi pris sur le jour serveur (Paris), figé au début du quiz (PR #24, mergée par erreur dans `feat/partage-grille` ; rattrapage vers main : PR « jour du défi serveur »)
 - [x] « Signaler une question » : RPC `report_question`, table `question_reports`, 4 motifs fixes, plafond 20/jour, purge 90 j (PR #25)
 - [x] Champ `source` affiché dans la correction (PR #26) ; sources remplies (PR #27) ; corrections factuelles, 140/140 sourcées (PR #29)
 - [x] Ancrage francophone (~30 %) dans `design/charte.md`, agent `redacteur-questions` à jour : questions serveur, `source` obligatoire (PR #28)
