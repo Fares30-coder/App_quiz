@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/question_repository.dart';
 import '../engagement/dates.dart';
+import '../engagement/paris_day.dart';
 import '../engagement/progress_controller.dart';
 import '../engagement/progress_sync.dart';
 import '../engagement/xp.dart';
@@ -240,7 +241,7 @@ class QuizController extends Notifier<QuizState> {
       selected: allAnswered ? answered[done - 1].choice : null,
       timedOut: allAnswered && answered[done - 1].choice == null,
       secondsLeft: allAnswered ? 0 : _clampSeconds(secondsLeft),
-      day: dayOf(day ?? ref.read(clockProvider)()),
+      day: dayOf(day ?? parisDayOf(ref.read(clockProvider)())),
     );
     if (!allAnswered) _startQuestion();
   }
@@ -419,6 +420,7 @@ class QuizController extends Notifier<QuizState> {
           isDailyChallenge: state.mode == QuizMode.dailyChallenge,
           score: state.score,
           total: state.total,
+          challengeDay: state.day,
         );
     state = state.copyWith(outcome: outcome);
     _submit();

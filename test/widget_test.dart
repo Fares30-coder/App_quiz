@@ -10,6 +10,7 @@ import 'package:quizzeo/backend/backend_config.dart';
 import 'package:quizzeo/backend/supabase_provider.dart';
 import 'package:quizzeo/data/progress_repository.dart';
 import 'package:quizzeo/data/question_repository.dart';
+import 'package:quizzeo/engagement/progress_controller.dart';
 import 'package:quizzeo/models/question.dart';
 import 'package:quizzeo/main.dart';
 import 'package:quizzeo/reminder/notification_service.dart';
@@ -134,6 +135,23 @@ void main() {
     expect(find.text('Jouer le défi'), findsOneWidget);
     expect(find.text('Objectif du jour'), findsOneWidget);
     expect(find.text('Niveau 1'), findsOneWidget);
+  });
+
+  testWidgets(
+      'accueil : défi du jour selon le jour de Paris (horloge à 23 h 30 UTC)',
+      (tester) async {
+    // 23 h 30 UTC le 30 nov. = 0 h 30 le 1er déc. à Paris : défi du 1er déc.,
+    // quel que soit le fuseau du téléphone ; nouveau défi dans 24 h.
+    final clock = DateTime.utc(2026, 11, 30, 23, 30);
+    await pumpApp(tester, {
+      'progress_v1': '{"onboardingDone":true,"challengeDay":"2026-12-01",'
+          '"challengeScore":8,"challengeTotal":10}',
+    }, overrides: [
+      clockProvider.overrideWithValue(() => clock),
+    ]);
+    expect(find.textContaining('DÉFI DU JOUR · MAR. 1 DÉC.'), findsOneWidget);
+    expect(find.text('Jouer le défi'), findsNothing);
+    expect(find.textContaining('Nouveau défi dans 24 h'), findsOneWidget);
   });
 
   testWidgets('profil : réglage « Sons » activé par défaut et persisté',

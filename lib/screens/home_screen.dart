@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../engagement/dates.dart';
+import '../engagement/paris_day.dart';
 import '../engagement/progress_controller.dart';
 import '../engagement/streak_rules.dart';
 import '../engagement/xp.dart';
@@ -22,7 +23,11 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressControllerProvider);
-    final today = dayOf(ref.watch(clockProvider)());
+    final now = ref.watch(clockProvider)();
+    final today = dayOf(now);
+    // Défi du jour : jour de Paris, comme le serveur (T39), même si le
+    // téléphone est dans un autre fuseau. Série et objectif : jour local.
+    final challengeDay = parisDayOf(now);
     final streak = progress.streak;
 
     void openStreak() {
@@ -68,9 +73,13 @@ class HomeScreen extends ConsumerWidget {
               padding:
                   const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
               children: [
-                _ProgressCard(progress: progress, today: today),
+                _ProgressCard(
+                  progress: progress,
+                  today: today,
+                  challengeDay: challengeDay,
+                ),
                 const SizedBox(height: AppSpacing.m),
-                _ChallengeCard(progress: progress, today: today),
+                _ChallengeCard(progress: progress, day: challengeDay),
                 const SizedBox(height: AppSpacing.m),
                 _StreakCard(
                     progress: progress, today: today, onTap: openStreak),
@@ -102,10 +111,15 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _ProgressCard extends StatelessWidget {
-  const _ProgressCard({required this.progress, required this.today});
+  const _ProgressCard({
+    required this.progress,
+    required this.today,
+    required this.challengeDay,
+  });
 
   final PlayerProgress progress;
   final DateTime today;
+  final DateTime challengeDay;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +130,7 @@ class _ProgressCard extends StatelessWidget {
     final level = levelFor(progress.totalXp);
     final goalLegend = remaining <= 0
         ? 'Objectif atteint. Bien joué !'
-        : progress.challengePlayedOn(today)
+        : progress.challengePlayedOn(challengeDay)
             ? 'Encore $remaining quiz.'
             : 'Encore $remaining quiz. Le défi du jour compte.';
     final reached = remaining <= 0;
@@ -230,18 +244,20 @@ class _ValueRow extends StatelessWidget {
 }
 
 class _ChallengeCard extends ConsumerWidget {
-  const _ChallengeCard({required this.progress, required this.today});
+  const _ChallengeCard({required this.progress, required this.day});
 
   final PlayerProgress progress;
-  final DateTime today;
+
+  /// Jour du défi (Paris).
+  final DateTime day;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
-    final played = progress.challengePlayedOn(today);
+    final played = progress.challengePlayedOn(day);
     final now = ref.watch(clockProvider)();
     final hoursLeft =
-        (addDays(today, 1).difference(now).inMinutes / 60).ceil().clamp(1, 24);
+        (parisDayEnd(now).difference(now).inMinutes / 60).ceil().clamp(1, 24);
     final onColor = c.onPrimary;
     final body = context.text.bodyLarge?.copyWith(color: onColor, fontSize: 15);
 
@@ -275,7 +291,7 @@ class _ChallengeCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'DÉFI DU JOUR · ${formatShortDate(today).toUpperCase()}',
+                  'DÉFI DU JOUR · ${formatShortDate(day).toUpperCase()}',
                   style: context.text.labelSmall?.copyWith(
                     color: onColor,
                     letterSpacing: 1.04,

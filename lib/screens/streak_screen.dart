@@ -8,6 +8,7 @@ import '../ads/banner_ads.dart';
 import '../ads/interstitial_ads.dart';
 import '../ads/rewarded_ads.dart';
 import '../engagement/dates.dart';
+import '../engagement/paris_day.dart';
 import '../engagement/progress_controller.dart';
 import '../models/player_progress.dart';
 import '../share/share_content.dart';
@@ -137,7 +138,8 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
                           onPressed: () => launchQuiz(
                             context,
                             ref,
-                            category: progress.challengePlayedOn(today)
+                            category: progress.challengePlayedOn(
+                                    parisDayOf(ref.read(clockProvider)()))
                                 ? mixCategory
                                 : null,
                             replace: true,
