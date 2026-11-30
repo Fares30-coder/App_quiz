@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'ad_load.dart';
 import 'ad_unit_id.dart';
 import 'consent_service.dart';
 
@@ -74,20 +75,25 @@ class GoogleBannerLoader implements BannerLoader {
   @override
   Future<LoadedBanner?> load(AdSize size) {
     final done = Completer<LoadedBanner?>();
-    BannerAd(
+    final ad = BannerAd(
       adUnitId: bannerAdUnitId(),
       size: size,
       request: const AdRequest(),
       listener: BannerAdListener(
-        onAdLoaded: (ad) => done.complete(_GoogleBanner(ad as BannerAd)),
+        // Arrivée après le délai : la pub a déjà été libérée, on l'ignore.
+        onAdLoaded: (ad) {
+          if (!done.isCompleted) done.complete(_GoogleBanner(ad as BannerAd));
+        },
         onAdFailedToLoad: (ad, error) {
+          // Après le délai, la pub a déjà été libérée par awaitAdLoad.
+          if (done.isCompleted) return;
           ad.dispose();
           if (kDebugMode) debugPrint('Bannière non chargée : $error');
           done.complete(null);
         },
       ),
-    ).load();
-    return done.future;
+    );
+    return awaitAdLoad(done, ad.load, ad.dispose);
   }
 }
 

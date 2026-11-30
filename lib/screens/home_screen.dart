@@ -91,7 +91,10 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const AdSlot(),
+          // Écarts avec les tuiles et la barre de navigation (clics accidentels).
+          const AdSlot(
+            padding: EdgeInsets.only(top: AppSpacing.m, bottom: AppSpacing.m),
+          ),
         ],
       ),
     );
