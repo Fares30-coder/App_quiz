@@ -466,6 +466,14 @@
     // },
   },
 
+  // Edge Functions. Quizzéo : webhook RevenueCat appelé par RevenueCat, sans
+  // JWT Supabase ; protégé par le secret de l'en-tête Authorization (T23).
+  "functions": {
+    "revenuecat-webhook": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

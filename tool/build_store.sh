@@ -80,6 +80,16 @@ check_unit_id ADMOB_INTERSTITIAL_IOS "$ADMOB_INTERSTITIAL_IOS"
 check_unit_id ADMOB_REWARDED_ANDROID "$ADMOB_REWARDED_ANDROID"
 check_unit_id ADMOB_REWARDED_IOS "$ADMOB_REWARDED_IOS"
 
+# Achat « sans pub » (T23) : sans clé publique RevenueCat, l'entrée « Supprimer
+# les pubs » est masquée (pas de bouton d'achat inopérant).
+for key in REVENUECAT_IOS_KEY:appl_ REVENUECAT_ANDROID_KEY:goog_; do
+  name=${key%%:*}
+  prefix=${key##*:}
+  if ! grep -Eq "\"$name\" *: *\"$prefix" config/prod.json; then
+    echo "ATTENTION : $name ($prefix…) absente de config/prod.json : achat « sans pub » masqué." >&2
+  fi
+done
+
 # Gradle : échec si le release Android est resté sur l'App ID de test.
 export ORG_GRADLE_PROJECT_requireRealAdmobId=true
 

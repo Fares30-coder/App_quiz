@@ -1,21 +1,59 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ads/banner_ads.dart';
+import '../purchases/no_ads_controller.dart';
+import '../purchases/purchase_backend.dart';
 import '../theme/app_theme.dart';
 
-/// « Supprimer les pubs » (maquette sans-pub.html). Étape 1 : visuel seulement.
-// TODO(etape-3): brancher StoreKit / Play Billing (ou RevenueCat), afficher le
-// prix localisé renvoyé par le store (jamais codé en dur), gérer la restauration.
-class NoAdsScreen extends StatelessWidget {
+/// « Supprimer les pubs » (maquette sans-pub.html, T23) : achat unique non
+/// consommable via RevenueCat ; prix localisé lu dans le store (jamais en
+/// dur) ; restauration exigée par Apple.
+class NoAdsScreen extends ConsumerWidget {
   const NoAdsScreen({super.key});
 
-  void _soon(BuildContext context) =>
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('L\'achat sera bientôt disponible.')),
-      );
+  void _say(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _buy(BuildContext context, WidgetRef ref) async {
+    final outcome = await ref.read(noAdsControllerProvider.notifier).purchase();
+    if (!context.mounted) return;
+    final message = switch (outcome) {
+      PurchaseOutcome.success => 'Merci ! Les pubs sont supprimées.',
+      PurchaseOutcome.cancelled => null,
+      PurchaseOutcome.pending =>
+        'Paiement en attente : les pubs disparaîtront dès sa validation.',
+      PurchaseOutcome.notAllowed =>
+        'Les achats sont désactivés sur cet appareil.',
+      PurchaseOutcome.failed =>
+        'L\'achat n\'a pas abouti. Vérifie ta connexion et réessaie.',
+    };
+    if (message != null) _say(context, message);
+  }
+
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final restored = await ref.read(noAdsControllerProvider.notifier).restore();
+    if (!context.mounted) return;
+    _say(
+      context,
+      switch (restored) {
+        true => 'Achat restauré : les pubs sont supprimées.',
+        false => 'Aucun achat « sans pub » trouvé sur ce compte store.',
+        null => 'Restauration impossible. Vérifie ta connexion et réessaie.',
+      },
+    );
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
+    final state = ref.watch(noAdsControllerProvider);
+    final owned = ref.watch(adsRemovedProvider);
+    final price = state.offer?.priceString;
+    final canBuy = state.available && price != null && !state.busy && !owned;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -80,7 +118,10 @@ class NoAdsScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: context.text.headlineMedium),
             const SizedBox(height: 6),
-            Text('Un seul achat, et les pubs disparaissent.',
+            Text(
+                owned
+                    ? 'C\'est fait : merci pour ton soutien !'
+                    : 'Un seul achat, et les pubs disparaissent.',
                 textAlign: TextAlign.center,
                 style: context.text.bodyMedium?.copyWith(fontSize: 16)),
             const SizedBox(height: AppSpacing.xl),
@@ -93,6 +134,11 @@ class NoAdsScreen extends StatelessWidget {
               icon: Icons.pause_circle_outline,
               title: 'Plus de pub entre deux quiz',
               text: 'Tu enchaînes les parties sans coupure.',
+            ),
+            const _Benefit(
+              icon: Icons.ac_unit,
+              title: '1 gel de série offert chaque semaine',
+              text: 'Il remplace la pub pour gagner un gel (2 en réserve).',
             ),
             const _Benefit(
               icon: Icons.lock_open,
@@ -127,7 +173,7 @@ class NoAdsScreen extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('X,XX €',
+                      Text(price ?? '—',
                           style: TextStyle(
                             fontFamily: AppFonts.titre,
                             fontWeight: FontWeight.w800,
@@ -135,10 +181,6 @@ class NoAdsScreen extends StatelessWidget {
                             height: 1,
                             color: c.onSurface,
                           )),
-                      const SizedBox(height: 4),
-                      Text('prix à définir',
-                          style: context.text.labelSmall?.copyWith(
-                              color: context.quizColors.primaryText)),
                     ],
                   ),
                 ],
@@ -146,18 +188,25 @@ class NoAdsScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.m),
             FilledButton(
-              onPressed: () => _soon(context),
-              child: const Text('Supprimer les pubs'),
+              onPressed: canBuy ? () => _buy(context, ref) : null,
+              child: state.busy
+                  ? const SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    )
+                  : Text(owned ? 'Pubs supprimées' : 'Supprimer les pubs'),
             ),
             TextButton.icon(
-              onPressed: () => _soon(context),
+              onPressed: state.available && !state.busy
+                  ? () => _restore(context, ref)
+                  : null,
               icon: const Icon(Icons.restore),
-              label: const Text('Restaurer un achat'),
+              label: const Text('Restaurer mes achats'),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
               child: Text(
-                'Paiement via ton compte App Store ou Google Play. L\'achat est valable sur tes appareils connectés au même compte (Apple ou Google, pas entre les deux).',
+                'Paiement unique via ton compte App Store ou Google Play. Plus aucune pub imposée. La pub pour gagner un gel est remplacée par 1 gel offert chaque semaine. L\'achat se restaure sur tes appareils connectés au même compte store (Apple ou Google, pas entre les deux).',
                 textAlign: TextAlign.center,
                 style: context.text.bodySmall,
               ),

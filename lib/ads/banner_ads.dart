@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../purchases/no_ads_controller.dart';
 import 'ad_load.dart';
 import 'ad_unit_id.dart';
 import 'consent_service.dart';
@@ -112,8 +113,13 @@ class _GoogleBanner implements LoadedBanner {
 final bannerLoaderProvider =
     Provider<BannerLoader>((ref) => const DisabledBannerLoader());
 
-/// Achat « sans pub » (T23, pas encore fait) : à brancher sur le statut d'achat.
-final adsRemovedProvider = Provider<bool>((ref) => false);
+/// Achat « sans pub » (T23) : droit RevenueCat de l'appareil (immédiat,
+/// suivi en continu) ou droit enregistré par le serveur (cache local).
+final adsRemovedProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(noAdsControllerProvider.select((s) => s.purchased)) ||
+      ref.watch(serverAdsRemovedProvider),
+);
 
 /// Bannière autorisée : consentement et SDK prêts, et pas d'achat « sans pub ».
 final bannerAllowedProvider = Provider<bool>(
