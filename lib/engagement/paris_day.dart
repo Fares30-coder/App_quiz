@@ -6,6 +6,8 @@
 /// Règle de l'heure d'été européenne (en vigueur depuis 1996) : UTC+2 du
 /// dernier dimanche de mars, 1 h UTC, au dernier dimanche d'octobre, 1 h UTC ;
 /// UTC+1 le reste de l'année. Sans base de fuseaux (calcul synchrone, testable).
+/// Le serveur, lui, lit la base de fuseaux : si l'UE supprime le changement
+/// d'heure, mettre cette règle à jour (sinon décalage d'une heure en été).
 library;
 
 /// Dernier dimanche de [month] de [year], à 1 h UTC (heure du changement).

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import '../engagement/paris_day.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +8,7 @@ import '../ads/banner_ads.dart';
 import '../ads/interstitial_ads.dart';
 import '../ads/rewarded_ads.dart';
 import '../engagement/dates.dart';
+import '../engagement/paris_day.dart';
 import '../engagement/progress_controller.dart';
 import '../models/player_progress.dart';
 import '../share/share_content.dart';

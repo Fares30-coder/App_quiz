@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'paris_day.dart';
 import '../data/progress_repository.dart';
 import '../models/player_progress.dart';
 import 'dates.dart';
+import 'paris_day.dart';
 import 'streak_rules.dart';
 import 'xp.dart';
 
