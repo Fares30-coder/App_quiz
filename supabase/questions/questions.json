@@ -4898,5 +4898,705 @@
     "explanation": "Divisée en 100 centimes (code HTG), la gourde est la monnaie officielle d'Haïti depuis 1813, où elle a remplacé la livre haïtienne.",
     "source": "Wikipédia",
     "difficulty": 3
+  },
+  {
+    "id": "his-074",
+    "category": "histoire",
+    "question": "En quelle année a été signé l'armistice qui a mis fin aux combats de la Première Guerre mondiale ?",
+    "answers": ["1917", "1918", "1919", "1920"],
+    "correctIndex": 1,
+    "explanation": "Signé le 11 novembre 1918 dans un wagon, en forêt de Compiègne près de Rethondes, il a fait cesser les combats à 11 heures.",
+    "source": "Chemins de mémoire (ministère des Armées)",
+    "difficulty": 1
+  },
+  {
+    "id": "his-075",
+    "category": "histoire",
+    "question": "Quel général français a lancé depuis Londres, sur la BBC, l'appel du 18 juin 1940 ?",
+    "answers": ["Philippe Leclerc", "Henri Giraud", "Charles de Gaulle", "Jean de Lattre de Tassigny"],
+    "correctIndex": 2,
+    "explanation": "Il y refusait l'armistice demandé par le maréchal Pétain et appelait à poursuivre le combat. Ce discours n'a pas été enregistré.",
+    "source": "Ministère des Armées",
+    "difficulty": 1
+  },
+  {
+    "id": "his-076",
+    "category": "histoire",
+    "question": "Quelle ville japonaise a été la première frappée par une bombe atomique, le 6 août 1945 ?",
+    "answers": ["Hiroshima", "Nagasaki", "Tokyo", "Osaka"],
+    "correctIndex": 0,
+    "explanation": "La bombe « Little Boy » a été larguée par le bombardier B-29 Enola Gay. Nagasaki a été frappée trois jours plus tard, le 9 août.",
+    "source": "Hérodote",
+    "difficulty": 1
+  },
+  {
+    "id": "his-077",
+    "category": "histoire",
+    "question": "Quel pays a lancé Spoutnik 1, le premier satellite artificiel, en 1957 ?",
+    "answers": ["Les États-Unis", "Le Royaume-Uni", "La Chine", "L'URSS"],
+    "correctIndex": 3,
+    "explanation": "Lancé le 4 octobre 1957, ce satellite sphérique d'environ 84 kg a ouvert l'ère spatiale, en pleine guerre froide.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-078",
+    "category": "histoire",
+    "question": "En quelle année l'Algérie est-elle devenue indépendante ?",
+    "answers": ["1954", "1958", "1962", "1965"],
+    "correctIndex": 2,
+    "explanation": "Après les accords d'Évian du 18 mars 1962 et le référendum du 1er juillet, l'indépendance a été proclamée. L'Algérie la fête le 5 juillet.",
+    "source": "Musée de l'Armée",
+    "difficulty": 2
+  },
+  {
+    "id": "his-079",
+    "category": "histoire",
+    "question": "Quelle colonie belge d'Afrique est devenue indépendante le 30 juin 1960 ?",
+    "answers": ["Le Congo", "Le Cameroun", "Le Gabon", "Madagascar"],
+    "correctIndex": 0,
+    "explanation": "Devenue la République du Congo (aujourd'hui RD Congo), elle avait pour Premier ministre Patrice Lumumba, dont le discours ce jour-là est resté célèbre.",
+    "source": "Hérodote",
+    "difficulty": 2
+  },
+  {
+    "id": "his-080",
+    "category": "histoire",
+    "question": "Quelle crise de 1962, qui a fait craindre une guerre nucléaire, a opposé les États-Unis et l'URSS ?",
+    "answers": ["La crise de Berlin", "La crise de Cuba", "La crise de Suez", "La guerre de Corée"],
+    "correctIndex": 1,
+    "explanation": "L'URSS installait des missiles nucléaires à Cuba. Le 28 octobre 1962, Khrouchtchev a annoncé leur retrait.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-081",
+    "category": "histoire",
+    "question": "Quel traité, signé en 1992, a créé l'Union européenne ?",
+    "answers": ["Le traité de Lisbonne", "Le traité de Nice", "Le traité d'Amsterdam", "Le traité de Maastricht"],
+    "correctIndex": 3,
+    "explanation": "Signé le 7 février 1992 aux Pays-Bas par les douze États de la Communauté, il est entré en vigueur le 1er novembre 1993.",
+    "source": "Parlement européen",
+    "difficulty": 2
+  },
+  {
+    "id": "his-082",
+    "category": "histoire",
+    "question": "Quelle bataille, perdue par la France en mai 1954, a précipité la fin de la guerre d'Indochine ?",
+    "answers": ["Hué", "Cao Bang", "Diên Biên Phu", "Khe Sanh"],
+    "correctIndex": 2,
+    "explanation": "Le camp retranché est tombé le 7 mai 1954. Les accords de Genève, en juillet, ont ensuite partagé le Viêt Nam au 17e parallèle.",
+    "source": "Larousse",
+    "difficulty": 3
+  },
+  {
+    "id": "his-083",
+    "category": "histoire",
+    "question": "Quel ministre des Affaires étrangères a proposé, le 9 mai 1950, de mettre en commun le charbon et l'acier, première étape de la construction européenne ?",
+    "answers": ["Jean Monnet", "Robert Schuman", "Paul-Henri Spaak", "Konrad Adenauer"],
+    "correctIndex": 1,
+    "explanation": "Sa déclaration a mené à la Communauté européenne du charbon et de l'acier (CECA). Le 9 mai est depuis la Journée de l'Europe.",
+    "source": "Conseil de l'Union européenne",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-074",
+    "category": "geo",
+    "question": "Quelle est la plus grande île du monde ?",
+    "answers": ["Le Groenland", "Madagascar", "Bornéo", "La Nouvelle-Guinée"],
+    "correctIndex": 0,
+    "explanation": "Hors continents comme l'Australie, le Groenland (environ 2,17 millions de km²) est la plus grande île. Environ 80 % de sa surface est couverte de glace.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-075",
+    "category": "geo",
+    "question": "Quel est le deuxième plus grand océan du monde, après le Pacifique ?",
+    "answers": ["L'océan Indien", "L'océan Atlantique", "L'océan Austral", "L'océan Arctique"],
+    "correctIndex": 1,
+    "explanation": "Bordé par les Amériques à l'ouest, l'Europe et l'Afrique à l'est, il couvre environ 82 millions de km², hors mers bordières.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-076",
+    "category": "geo",
+    "question": "Quelle est la plus grande forêt tropicale du monde ?",
+    "answers": ["L'Amazonie", "Le bassin du Congo", "Bornéo", "Le Daintree"],
+    "correctIndex": 0,
+    "explanation": "La forêt amazonienne couvre environ 6 millions de km², dans le bassin du fleuve Amazone, en Amérique du Sud. Le bassin du Congo arrive en deuxième position.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-077",
+    "category": "geo",
+    "question": "Dans quelle ville de Guyane se trouve la base de lancement des fusées européennes ?",
+    "answers": ["Cayenne", "Saint-Laurent-du-Maroni", "Matoury", "Kourou"],
+    "correctIndex": 3,
+    "explanation": "Le Centre spatial guyanais, inauguré en 1968, s'étend sur Kourou et Sinnamary. Sa latitude de 5° nord, proche de l'équateur, facilite les lancements.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-078",
+    "category": "geo",
+    "question": "Quel est le plus grand désert du monde, si l'on compte les déserts froids ?",
+    "answers": ["Le Sahara", "L'Antarctique", "Le désert de Gobi", "Le désert d'Arabie"],
+    "correctIndex": 1,
+    "explanation": "Un désert se définit par la rareté des précipitations, pas par la chaleur. L'Antarctique couvre environ 14 millions de km², contre 9 millions pour le Sahara.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-079",
+    "category": "geo",
+    "question": "Quel volcan a détruit la ville de Saint-Pierre, en Martinique, le 8 mai 1902 ?",
+    "answers": ["La montagne Pelée", "La Soufrière", "Le piton des Neiges", "Le Karthala"],
+    "correctIndex": 0,
+    "explanation": "Une nuée ardente a rasé Saint-Pierre, alors la plus grande ville de l'île. On estime qu'environ 30 000 personnes sont mortes.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-080",
+    "category": "geo",
+    "question": "Dans quel océan se trouve la fosse des Mariannes, la plus profonde connue ?",
+    "answers": ["L'océan Indien", "L'océan Atlantique", "L'océan Pacifique", "L'océan Arctique"],
+    "correctIndex": 2,
+    "explanation": "Son point le plus bas, le Challenger Deep, descend à près de 11 000 m. Jacques Piccard et Don Walsh l'ont atteint en 1960.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-081",
+    "category": "geo",
+    "question": "Quel fleuve, le troisième plus long d'Afrique, prend sa source en Guinée et se jette dans le golfe de Guinée au Nigeria ?",
+    "answers": ["Le Sénégal", "Le Niger", "La Volta", "Le Zambèze"],
+    "correctIndex": 1,
+    "explanation": "Long d'environ 4 180 km, il traverse cinq pays : la Guinée, le Mali, le Niger, le Bénin et le Nigeria.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-082",
+    "category": "geo",
+    "question": "Quel désert est considéré comme le désert non polaire le plus aride du monde ?",
+    "answers": ["Le désert de Sonora", "Le désert du Namib", "Le désert de Patagonie", "Le désert d'Atacama"],
+    "correctIndex": 3,
+    "explanation": "Il s'étend dans le nord du Chili et l'extrême sud du Pérou. Les lieux les plus secs de la planète se trouvent en Antarctique, dans les vallées sèches de McMurdo.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-083",
+    "category": "geo",
+    "question": "De quel territoire français d'outre-mer les îles Kerguelen font-elles partie ?",
+    "answers": ["Les Terres australes et antarctiques françaises", "La Polynésie française", "La Nouvelle-Calédonie", "Wallis-et-Futuna"],
+    "correctIndex": 0,
+    "explanation": "Cet archipel du sud de l'océan Indien, autrefois appelé « îles de la Désolation », abrite la base de Port-aux-Français, occupée en continu depuis 1950.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-074",
+    "category": "sciences",
+    "question": "En géométrie classique (euclidienne), combien vaut la somme des angles d'un triangle ?",
+    "answers": ["90°", "180°", "270°", "360°"],
+    "correctIndex": 1,
+    "explanation": "Euclide le démontre dans ses Éléments. Sur une sphère, en revanche, cette somme dépasse 180°.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-075",
+    "category": "sciences",
+    "question": "Quel Français, devenu aveugle enfant, a inventé un système d'écriture en points en relief ?",
+    "answers": ["Valentin Haüy", "Charles Barbier", "Louis Braille", "Jean-François Champollion"],
+    "correctIndex": 2,
+    "explanation": "Né en 1809 à Coupvray, aveugle vers l'âge de 5 ans, il publie son système en 1829.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-076",
+    "category": "sciences",
+    "question": "Comment appelle-t-on le plus petit point affichable d'une image numérique ?",
+    "answers": ["Le pixel", "Le bit", "L'octet", "Le voxel"],
+    "correctIndex": 0,
+    "explanation": "Le mot vient de l'anglais « picture element », « élément d'image ». La définition d'un écran s'exprime en pixels, par exemple 1920 × 1080.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-077",
+    "category": "sciences",
+    "question": "Quel inventeur québécois est considéré comme le père de la motoneige ?",
+    "answers": ["Joseph-Armand Bombardier", "Alphonse Desjardins", "Armand Frappier", "Louis Cyr"],
+    "correctIndex": 0,
+    "explanation": "Après son autoneige B7 mise sur le marché en 1937, il a lancé en 1959 la petite motoneige de loisir Ski-Doo.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-078",
+    "category": "sciences",
+    "question": "Quel chercheur britannique a inventé le World Wide Web en 1989, alors qu'il travaillait au CERN ?",
+    "answers": ["Tim Berners-Lee", "Alan Turing", "Vint Cerf", "Steve Wozniak"],
+    "correctIndex": 0,
+    "explanation": "Tim Berners-Lee a créé le Web en 1989 au CERN, le laboratoire européen pour la physique des particules.",
+    "source": "CERN",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-079",
+    "category": "sciences",
+    "question": "Quel est le seul nombre premier pair ?",
+    "answers": ["4", "2", "1", "6"],
+    "correctIndex": 1,
+    "explanation": "Tout autre nombre pair est divisible par 2, donc pas premier. Quant à 1, il n'est pas premier car il n'a qu'un seul diviseur.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-080",
+    "category": "sciences",
+    "question": "En 1955, quel mot un professeur de lettres a-t-il proposé à IBM France pour désigner en français les machines appelées « computers » ?",
+    "answers": ["Ordinateur", "Calculateur", "Numériseur", "Informateur"],
+    "correctIndex": 0,
+    "explanation": "Jacques Perret, professeur de lettres, a répondu à IBM France le 16 avril 1955 : l'entreprise cherchait un mot français plutôt que « computeur ».",
+    "source": "Wikipédia (Ordinateur)",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-081",
+    "category": "sciences",
+    "question": "Quelle mathématicienne britannique est souvent considérée comme la première programmeuse de l'histoire ?",
+    "answers": ["Ada Lovelace", "Grace Hopper", "Mary Somerville", "Hedy Lamarr"],
+    "correctIndex": 0,
+    "explanation": "En 1843, elle décrit un algorithme destiné à la machine analytique de Charles Babbage. Elle était la fille du poète Lord Byron.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-082",
+    "category": "sciences",
+    "question": "Quel mathématicien français a laissé un célèbre « dernier théorème », démontré seulement en 1994 par Andrew Wiles ?",
+    "answers": ["Blaise Pascal", "René Descartes", "Évariste Galois", "Pierre de Fermat"],
+    "correctIndex": 3,
+    "explanation": "Il l'avait noté dans la marge d'un livre en affirmant avoir trouvé une démonstration « véritablement merveilleuse », jamais retrouvée. Andrew Wiles l'a démontré en 1994 (publié en 1995).",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-083",
+    "category": "sciences",
+    "question": "Combien de valeurs différentes peut-on coder avec un octet (8 bits) ?",
+    "answers": ["128", "255", "256", "512"],
+    "correctIndex": 2,
+    "explanation": "Chaque bit vaut 0 ou 1 : 2 puissance 8 donne 256 combinaisons, de 0 à 255.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "art-074",
+    "category": "arts",
+    "question": "Quel dessinateur belge a créé le cow-boy Lucky Luke ?",
+    "answers": ["Morris", "Peyo", "Hergé", "Franquin"],
+    "correctIndex": 0,
+    "explanation": "De son vrai nom Maurice De Bevere, il lance Lucky Luke en 1946 dans le magazine Spirou, avant de collaborer avec René Goscinny à partir de 1955.",
+    "source": "Lambiek Comiclopedia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-075",
+    "category": "arts",
+    "question": "Qui sont les créateurs d'Astérix ?",
+    "answers": ["Goscinny et Uderzo", "Goscinny et Morris", "Franquin et Jidéhem", "Hergé et Jacobs"],
+    "correctIndex": 0,
+    "explanation": "René Goscinny au scénario et Albert Uderzo au dessin ont lancé le petit Gaulois le 29 octobre 1959, dans le premier numéro du magazine Pilote.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-076",
+    "category": "arts",
+    "question": "Quel architecte catalan a consacré une grande partie de sa vie à la Sagrada Família, à Barcelone ?",
+    "answers": ["Ricardo Bofill", "Santiago Calatrava", "Antoni Gaudí", "Josep Lluís Sert"],
+    "correctIndex": 2,
+    "explanation": "Commencée en 1882, la basilique a été confiée à Gaudí dès 1883. Elle est toujours en construction, plus d'un siècle après sa mort.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-077",
+    "category": "arts",
+    "question": "Quel dessinateur belge a créé les Schtroumpfs ?",
+    "answers": ["Franquin", "Peyo", "Morris", "Hergé"],
+    "correctIndex": 1,
+    "explanation": "De son vrai nom Pierre Culliford, Peyo les fait apparaître en 1958 dans une aventure de Johan et Pirlouit, publiée dans le Journal de Spirou.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "art-078",
+    "category": "arts",
+    "question": "Quel compositeur italien a écrit l'opéra La traviata ?",
+    "answers": ["Giacomo Puccini", "Gioachino Rossini", "Vincenzo Bellini", "Giuseppe Verdi"],
+    "correctIndex": 3,
+    "explanation": "Créé à Venise en 1853, l'opéra s'inspire de La Dame aux camélias d'Alexandre Dumas fils. Son héroïne s'appelle Violetta.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-079",
+    "category": "arts",
+    "question": "Quel compositeur a écrit Madame Butterfly, opéra dont l'héroïne est une jeune geisha de Nagasaki ?",
+    "answers": ["Giacomo Puccini", "Giuseppe Verdi", "Georges Bizet", "Richard Wagner"],
+    "correctIndex": 0,
+    "explanation": "Créé à la Scala de Milan en 1904, l'opéra fut d'abord un échec et retiré après une seule représentation.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-080",
+    "category": "arts",
+    "question": "Quel ballet d'Igor Stravinsky a provoqué un scandale lors de sa création à Paris, en 1913 ?",
+    "answers": ["L'Oiseau de feu", "Petrouchka", "Le Sacre du printemps", "Pulcinella"],
+    "correctIndex": 2,
+    "explanation": "Créé le 29 mai 1913 au Théâtre des Champs-Élysées par les Ballets russes, sur une chorégraphie de Nijinski, il fut surnommé « le Massacre du printemps » par ses détracteurs.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-081",
+    "category": "arts",
+    "question": "Quel architecte a conçu la Cité radieuse de Marseille, inaugurée en 1952 ?",
+    "answers": ["Auguste Perret", "Le Corbusier", "Jean Prouvé", "Robert Mallet-Stevens"],
+    "correctIndex": 1,
+    "explanation": "Le Corbusier est le pseudonyme de Charles-Édouard Jeanneret-Gris. L'immeuble fait partie depuis 2016 du site Unesco consacré à son œuvre architecturale.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-082",
+    "category": "arts",
+    "question": "Quel inventeur français a réalisé, vers 1827, la plus ancienne photographie conservée ?",
+    "answers": ["Louis Daguerre", "Nadar", "Hippolyte Bayard", "Nicéphore Niépce"],
+    "correctIndex": 3,
+    "explanation": "Intitulée Point de vue du Gras, elle montre la vue depuis sa fenêtre à Saint-Loup-de-Varennes, en Saône-et-Loire. Elle est conservée à l'université du Texas.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "art-083",
+    "category": "arts",
+    "question": "Quelle photographe américaine a pris en 1936 « Migrant Mother », symbole de la Grande Dépression ?",
+    "answers": ["Dorothea Lange", "Diane Arbus", "Annie Leibovitz", "Vivian Maier"],
+    "correctIndex": 0,
+    "explanation": "Elle a photographié Florence Owens Thompson et ses enfants dans un camp de cueilleurs de pois, en Californie, pour l'agence fédérale qui deviendra la Farm Security Administration.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-074",
+    "category": "sport",
+    "question": "Quelle célèbre course d'endurance automobile est organisée depuis 1923 par l'Automobile Club de l'Ouest ?",
+    "answers": ["Les 24 Heures du Mans", "Le Grand Prix de Monaco", "Le rallye Monte-Carlo", "Le Bol d'or"],
+    "correctIndex": 0,
+    "explanation": "La première édition s'est disputée les 26 et 27 mai 1923, sur un circuit tracé près du Mans, dans la Sarthe.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-075",
+    "category": "sport",
+    "question": "Au judo, quelle couleur de ceinture porte un débutant ?",
+    "answers": ["Jaune", "Blanche", "Orange", "Verte"],
+    "correctIndex": 1,
+    "explanation": "Les ceintures de couleur, de la blanche à la marron, marquent les grades kyu. Elles ont été introduites en France par Mikinosuke Kawaishi.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-076",
+    "category": "sport",
+    "question": "Quel sport d'hiver combine le ski de fond et le tir à la carabine ?",
+    "answers": ["Le combiné nordique", "Le skeleton", "Le biathlon", "Le ski alpinisme"],
+    "correctIndex": 2,
+    "explanation": "Les biathlètes tirent couchés ou debout sur des cibles placées à 50 m. Chaque cible manquée coûte une pénalité, souvent un tour de 150 m.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-077",
+    "category": "sport",
+    "question": "Quelle course à la voile en solitaire autour du monde, sans escale et sans assistance, part des Sables-d'Olonne tous les quatre ans ?",
+    "answers": ["La Route du Rhum", "La Transat Jacques Vabre", "La Solitaire du Figaro", "Le Vendée Globe"],
+    "correctIndex": 3,
+    "explanation": "Sa première édition s'est disputée en 1989-1990. Les skippers bouclent le tour du monde seuls, sans aide extérieure.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-078",
+    "category": "sport",
+    "question": "Quel pilote allemand a remporté sept titres de champion du monde de Formule 1 ?",
+    "answers": ["Michael Schumacher", "Sebastian Vettel", "Nico Rosberg", "Ralf Schumacher"],
+    "correctIndex": 0,
+    "explanation": "Il a été sacré avec Benetton en 1994 et 1995, puis cinq fois de suite avec Ferrari, de 2000 à 2004.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-079",
+    "category": "sport",
+    "question": "Quel pilote québécois a été champion du monde de Formule 1 en 1997 ?",
+    "answers": ["Gilles Villeneuve", "Jacques Villeneuve", "Patrick Carpentier", "Lance Stroll"],
+    "correctIndex": 1,
+    "explanation": "Fils du pilote Gilles Villeneuve, il a décroché le titre avec Williams, deux ans après avoir gagné les 500 miles d'Indianapolis.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-080",
+    "category": "sport",
+    "question": "Dans quel sport de combat les lutteurs s'affrontent-ils dans un cercle appelé dohyō ?",
+    "answers": ["Le judo", "Le kendo", "Le sumo", "Le karaté"],
+    "correctIndex": 2,
+    "explanation": "Ce cercle de 4,55 m de diamètre est délimité par des bottes de paille de riz et recouvert de sable fin.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-081",
+    "category": "sport",
+    "question": "Quelle compétition de voile, née en 1851, doit son nom à la goélette qui remporta la première régate ?",
+    "answers": ["La Fastnet Race", "La Coupe de l'America", "The Ocean Race", "La Sydney-Hobart"],
+    "correctIndex": 1,
+    "explanation": "La goélette America gagna en 1851 une course autour de l'île de Wight ; le trophée prit son nom en 1857. C'est l'une des plus anciennes compétitions sportives encore disputées.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-082",
+    "category": "sport",
+    "question": "Quel biathlète français a remporté sept fois de suite le classement général de la Coupe du monde, de 2012 à 2018 ?",
+    "answers": ["Martin Fourcade", "Raphaël Poirée", "Quentin Fillon Maillet", "Émilien Jacquelin"],
+    "correctIndex": 0,
+    "explanation": "Ces sept gros globes de cristal s'ajoutent à six titres olympiques, dont un obtenu après la disqualification d'un concurrent pour dopage.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-083",
+    "category": "sport",
+    "question": "Au curling, comment appelle-t-on la cible formée de cercles concentriques ?",
+    "answers": ["Le nid", "Le jardin", "La maison", "La cour"],
+    "correctIndex": 2,
+    "explanation": "Elle compte quatre cercles, le plus petit étant le « bouton ». Chaque équipe de quatre joueurs lance huit pierres par manche.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "act-074",
+    "category": "actu",
+    "question": "En juin 2023, quel casque de réalité mixte Apple a-t-il présenté ?",
+    "answers": ["Quest 3", "Vision Pro", "HoloLens 2", "Index"],
+    "correctIndex": 1,
+    "explanation": "Annoncé le 5 juin 2023, il est sorti aux États-Unis le 2 février 2024 et fonctionne sous visionOS.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-075",
+    "category": "actu",
+    "question": "Depuis fin 2024, quel type de port de charge doivent avoir les nouveaux smartphones vendus dans l'Union européenne ?",
+    "answers": ["USB-C", "Lightning", "Micro-USB", "Mini-USB"],
+    "correctIndex": 0,
+    "explanation": "Cette obligation découle d'une directive européenne de 2022 sur les équipements radioélectriques, qui impose un chargeur commun.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-076",
+    "category": "actu",
+    "question": "Le 10 décembre 2025, quel pays a commencé à interdire l'accès aux réseaux sociaux aux moins de 16 ans, une première mondiale ?",
+    "answers": ["Le Royaume-Uni", "La Norvège", "L'Australie", "La Nouvelle-Zélande"],
+    "correctIndex": 2,
+    "explanation": "Votée fin 2024, la loi oblige des plateformes comme TikTok, Instagram, Snapchat ou YouTube à appliquer cet âge minimum.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-077",
+    "category": "actu",
+    "question": "En octobre 2025, Microsoft a mis fin au support de quelle version de Windows ?",
+    "answers": ["Windows 10", "Windows 7", "Windows 8.1", "Windows 11"],
+    "correctIndex": 0,
+    "explanation": "Le support s'est arrêté le 14 octobre 2025, dix ans après la sortie du système en juillet 2015. La version 22H2 a été la dernière.",
+    "source": "Microsoft",
+    "difficulty": 1
+  },
+  {
+    "id": "act-078",
+    "category": "actu",
+    "question": "En janvier 2025, le service européen Copernicus a annoncé quelle année comme la plus chaude jamais mesurée ?",
+    "answers": ["2016", "2020", "2023", "2024"],
+    "correctIndex": 3,
+    "explanation": "C'est aussi la première année civile où la température mondiale a dépassé de plus de 1,5 °C le niveau préindustriel.",
+    "source": "Copernicus",
+    "difficulty": 2
+  },
+  {
+    "id": "act-079",
+    "category": "actu",
+    "question": "En février 2025, quelle ville a accueilli le Sommet pour l'action sur l'intelligence artificielle ?",
+    "answers": ["Paris", "Genève", "Bruxelles", "Montréal"],
+    "correctIndex": 0,
+    "explanation": "Coprésidé par la France et l'Inde, il s'est tenu les 10 et 11 février 2025, notamment au Grand Palais.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-080",
+    "category": "actu",
+    "question": "En juin 2025, quelle ville française a accueilli la troisième Conférence des Nations unies sur l'océan ?",
+    "answers": ["Marseille", "Brest", "Nice", "Bordeaux"],
+    "correctIndex": 2,
+    "explanation": "Coorganisée par la France et le Costa Rica du 9 au 13 juin 2025, elle succédait aux éditions de New York (2017) et de Lisbonne.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-081",
+    "category": "actu",
+    "question": "En janvier 2025, quelle start-up chinoise d'intelligence artificielle a fait chuter l'action Nvidia avec son modèle R1 ?",
+    "answers": ["Baidu", "DeepSeek", "Moonshot AI", "Zhipu AI"],
+    "correctIndex": 1,
+    "explanation": "Basée à Hangzhou, DeepSeek a lancé R1 le 20 janvier 2025. Le 27 janvier, l'action Nvidia a chuté de plus de 15 % en une seule séance.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-082",
+    "category": "actu",
+    "question": "En avril 2024, quel pays la Cour européenne des droits de l'homme a-t-elle condamné pour inaction climatique, à la demande d'une association d'aînées ?",
+    "answers": ["L'Autriche", "La Norvège", "Les Pays-Bas", "La Suisse"],
+    "correctIndex": 3,
+    "explanation": "Le 9 avril 2024, la Grande Chambre a donné raison aux KlimaSeniorinnen : une première pour une cour internationale sur l'inaction climatique d'un État.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "act-083",
+    "category": "actu",
+    "question": "En juillet 2025, quelle juridiction a rendu un avis consultatif historique sur les obligations des États face au changement climatique ?",
+    "answers": ["La Cour pénale internationale", "La Cour internationale de justice", "La Cour européenne des droits de l'homme", "La Cour de justice de l'Union européenne"],
+    "correctIndex": 1,
+    "explanation": "Saisie par l'Assemblée générale des Nations unies, la Cour internationale de justice a rendu cet avis le 23 juillet 2025.",
+    "source": "Cour internationale de justice",
+    "difficulty": 3
+  },
+  {
+    "id": "div-074",
+    "category": "divers",
+    "question": "Dans quel pays est née la marque de jouets LEGO ?",
+    "answers": ["La Suède", "Le Danemark", "L'Allemagne", "La Norvège"],
+    "correctIndex": 1,
+    "explanation": "Le nom LEGO vient de l'expression danoise « leg godt », qui signifie « joue bien ».",
+    "source": "LEGO (site officiel)",
+    "difficulty": 1
+  },
+  {
+    "id": "div-075",
+    "category": "divers",
+    "question": "Dans Super Mario Bros. (1985), quel est le métier de Mario ?",
+    "answers": ["Plombier", "Électricien", "Boulanger", "Mécanicien"],
+    "correctIndex": 0,
+    "explanation": "À sa première apparition, dans le jeu d'arcade Donkey Kong (1981), il s'appelait Jumpman et était charpentier.",
+    "source": "RTBF",
+    "difficulty": 1
+  },
+  {
+    "id": "div-076",
+    "category": "divers",
+    "question": "Dans quel jeu de société faut-il découvrir le coupable, l'arme et la pièce d'un meurtre ?",
+    "answers": ["Le Monopoly", "Le Risk", "Le Cluedo", "Le Scrabble"],
+    "correctIndex": 2,
+    "explanation": "Imaginé par l'Anglais Anthony E. Pratt, il est commercialisé en 1949. Dans la version française, la victime s'appelle le docteur Lenoir.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-077",
+    "category": "divers",
+    "question": "De quel pays est originaire Ernő Rubik, l'inventeur du célèbre cube ?",
+    "answers": ["L'Autriche", "La Pologne", "La Roumanie", "La Hongrie"],
+    "correctIndex": 3,
+    "explanation": "Il a conçu son « cube magique » en 1974. Le casse-tête a pris le nom de Rubik's Cube pour son lancement international, en 1980.",
+    "source": "Smithsonian Magazine",
+    "difficulty": 1
+  },
+  {
+    "id": "div-078",
+    "category": "divers",
+    "question": "Quelle marque française a lancé en 1950 le stylo à bille Cristal ?",
+    "answers": ["Bic", "Waterman", "Parker", "Reynolds"],
+    "correctIndex": 0,
+    "explanation": "Fabriqué à Clichy, le Cristal est sorti en décembre 1950. Il figure dans les collections du Centre Pompidou.",
+    "source": "Centre Pompidou",
+    "difficulty": 2
+  },
+  {
+    "id": "div-079",
+    "category": "divers",
+    "question": "Selon la tradition, dans quelle ville provençale la pétanque est-elle née, au début du XXe siècle ?",
+    "answers": ["Marseille", "La Ciotat", "Aix-en-Provence", "Toulon"],
+    "correctIndex": 1,
+    "explanation": "Son nom vient du provençal « pés tanqués », les « pieds ancrés » : on lance sans élan, les pieds immobiles.",
+    "source": "Provence-Alpes-Côte d'Azur Tourisme",
+    "difficulty": 2
+  },
+  {
+    "id": "div-080",
+    "category": "divers",
+    "question": "À quel président américain l'ours en peluche « teddy bear » doit-il son nom ?",
+    "answers": ["Abraham Lincoln", "Franklin D. Roosevelt", "Theodore Roosevelt", "Woodrow Wilson"],
+    "correctIndex": 2,
+    "explanation": "En 1902, lors d'une chasse dans le Mississippi, Theodore « Teddy » Roosevelt refusa d'abattre un ours sans défense. Un dessin de presse inspira ensuite le jouet.",
+    "source": "National Park Service",
+    "difficulty": 2
+  },
+  {
+    "id": "div-081",
+    "category": "divers",
+    "question": "Quel jeu de cartes français, créé en 1954, a pour thème une course automobile ?",
+    "answers": ["Le Mille Bornes", "Le Uno", "Le Jungle Speed", "Le Dobble"],
+    "correctIndex": 0,
+    "explanation": "Il a été imaginé par Edmond Dujardin, imprimeur de codes de la route à Arcachon.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 2
+  },
+  {
+    "id": "div-082",
+    "category": "divers",
+    "question": "Dans quelle ville canadienne le jeu Trivial Pursuit a-t-il été imaginé, en décembre 1979 ?",
+    "answers": ["Toronto", "Vancouver", "Québec", "Montréal"],
+    "correctIndex": 3,
+    "explanation": "Ses inventeurs, Chris Haney et Scott Abbott, étaient deux journalistes canadiens.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 3
+  },
+  {
+    "id": "div-083",
+    "category": "divers",
+    "question": "Quel ingénieur soviétique a créé le jeu vidéo Tetris ?",
+    "answers": ["Evgueni Kaspersky", "Pavel Dourov", "Alexeï Pajitnov", "Igor Sikorsky"],
+    "correctIndex": 2,
+    "explanation": "Créé au milieu des années 1980 par ce chercheur en informatique, le jeu s'est d'abord diffusé de copie en copie à Moscou, puis dans toute l'URSS.",
+    "source": "Britannica",
+    "difficulty": 3
   }
 ]
