@@ -3498,5 +3498,705 @@
     "explanation": "Appelée aussi famille de la moutarde, elle comprend notamment la moutarde et le raifort.",
     "source": "Wikipédia",
     "difficulty": 3
+  },
+  {
+    "id": "his-054",
+    "category": "histoire",
+    "question": "Quel navigateur portugais a ouvert la route maritime vers l'Inde en atteignant Calicut en 1498 ?",
+    "answers": ["Vasco de Gama", "Bartolomeu Dias", "Pedro Álvares Cabral", "Henri le Navigateur"],
+    "correctIndex": 0,
+    "explanation": "Parti de Lisbonne en juillet 1497, Vasco de Gama double le cap de Bonne-Espérance puis atteint la région de Calicut en mai 1498.",
+    "source": "Wikipédia (Vasco de Gama)",
+    "difficulty": 1
+  },
+  {
+    "id": "his-055",
+    "category": "histoire",
+    "question": "Quel roi de France a été guillotiné le 21 janvier 1793 ?",
+    "answers": ["Louis XV", "Louis XVI", "Louis XVIII", "Charles X"],
+    "correctIndex": 1,
+    "explanation": "Condamné à mort par la Convention, Louis XVI est exécuté sur la place de la Révolution, l'actuelle place de la Concorde, à Paris.",
+    "source": "Larousse (Louis XVI)",
+    "difficulty": 1
+  },
+  {
+    "id": "his-056",
+    "category": "histoire",
+    "question": "Quel texte de 1789 affirme que « les hommes naissent et demeurent libres et égaux en droits » ?",
+    "answers": ["Le Contrat social", "Le Code civil", "La Déclaration des droits de l'homme et du citoyen", "Le serment du Jeu de paume"],
+    "correctIndex": 2,
+    "explanation": "C'est l'article premier de la Déclaration du 26 août 1789, qui a aujourd'hui valeur constitutionnelle en France grâce au préambule de la Constitution de 1958.",
+    "source": "Conseil constitutionnel",
+    "difficulty": 1
+  },
+  {
+    "id": "his-057",
+    "category": "histoire",
+    "question": "Quel navigateur a dirigé la première expédition autour du monde (1519-1522), sans survivre au voyage ?",
+    "answers": ["James Cook", "Amerigo Vespucci", "Francis Drake", "Fernand de Magellan"],
+    "correctIndex": 3,
+    "explanation": "Magellan est tué en 1521 sur l'île de Mactan, aux Philippines. Juan Sebastián Elcano ramène en Espagne la Victoria, seul navire à boucler le tour du monde.",
+    "source": "Wikipédia (Fernand de Magellan)",
+    "difficulty": 1
+  },
+  {
+    "id": "his-058",
+    "category": "histoire",
+    "question": "Quel navigateur de Saint-Malo a pris possession du Canada au nom du roi de France en plantant une croix à Gaspé en 1534 ?",
+    "answers": ["Jacques Cartier", "Samuel de Champlain", "Jean Cabot", "Robert Cavelier de La Salle"],
+    "correctIndex": 0,
+    "explanation": "Le 24 juillet 1534, Jacques Cartier érige une grande croix ornée de fleurs de lys dans la baie de Gaspé, au nom de François Ier.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 2
+  },
+  {
+    "id": "his-059",
+    "category": "histoire",
+    "question": "Quel massacre de protestants a commencé à Paris dans la nuit du 23 au 24 août 1572 ?",
+    "answers": ["Le massacre de Wassy", "La Saint-Barthélemy", "Les dragonnades", "La conjuration d'Amboise"],
+    "correctIndex": 1,
+    "explanation": "Pendant les guerres de Religion, l'amiral de Coligny et des milliers de protestants sont tués à Paris, puis les massacres gagnent les provinces.",
+    "source": "Larousse (la Saint-Barthélemy)",
+    "difficulty": 2
+  },
+  {
+    "id": "his-060",
+    "category": "histoire",
+    "question": "Quel philosophe des Lumières a dirigé l'Encyclopédie, publiée de 1751 à 1772, avec d'Alembert ?",
+    "answers": ["Voltaire", "Jean-Jacques Rousseau", "Denis Diderot", "Montesquieu"],
+    "correctIndex": 2,
+    "explanation": "Diderot a dirigé cette œuvre de 35 volumes, dont d'Alembert a écrit le Discours préliminaire ; ses premiers tomes ont été interdits par le pouvoir royal.",
+    "source": "Larousse (Encyclopédie)",
+    "difficulty": 2
+  },
+  {
+    "id": "his-061",
+    "category": "histoire",
+    "question": "Quel moine allemand a publié en 1517 ses 95 thèses contre les indulgences, point de départ de la Réforme ?",
+    "answers": ["Jean Calvin", "Ulrich Zwingli", "Érasme", "Martin Luther"],
+    "correctIndex": 3,
+    "explanation": "Luther publie ses thèses le 31 octobre 1517 à Wittenberg ; il est excommunié par le pape en 1521.",
+    "source": "Larousse (Martin Luther)",
+    "difficulty": 2
+  },
+  {
+    "id": "his-062",
+    "category": "histoire",
+    "question": "Quel traité de 1763, qui met fin à la guerre de Sept Ans, a cédé la Nouvelle-France aux Britanniques ?",
+    "answers": ["Le traité de Paris", "Le traité d'Utrecht", "Le traité de Versailles", "Le traité d'Aix-la-Chapelle"],
+    "correctIndex": 0,
+    "explanation": "Signé le 10 février 1763, le traité de Paris donne à la Grande-Bretagne le Canada (Québec), l'île du Cap-Breton et la rive est du Mississippi.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 3
+  },
+  {
+    "id": "his-063",
+    "category": "histoire",
+    "question": "Quelle ordonnance signée par François Ier en 1539 impose le français dans les actes officiels et de justice ?",
+    "answers": ["L'ordonnance de Moulins", "L'ordonnance de Blois", "L'ordonnance de Villers-Cotterêts", "L'édit de Fontainebleau"],
+    "correctIndex": 2,
+    "explanation": "Elle remplace le latin par le français dans les actes notariaux et judiciaires, et impose aux curés de tenir des registres paroissiaux, ancêtres de l'état civil.",
+    "source": "Wikipédia (ordonnance de Villers-Cotterêts)",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-054",
+    "category": "geo",
+    "question": "Quelle est la capitale de la Thaïlande ?",
+    "answers": ["Hanoï", "Bangkok", "Phnom Penh", "Vientiane"],
+    "correctIndex": 1,
+    "explanation": "Bangkok, traversée par le fleuve Chao Phraya, s'appelle en thaï Krung Thep, « la cité des anges ».",
+    "source": "Wikipédia (Bangkok)",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-055",
+    "category": "geo",
+    "question": "Quelle est la capitale de la Corée du Sud ?",
+    "answers": ["Busan", "Pyongyang", "Séoul", "Incheon"],
+    "correctIndex": 2,
+    "explanation": "Séoul, traversée par le fleuve Han, est aussi la plus grande ville du pays ; elle a accueilli les Jeux olympiques d'été de 1988.",
+    "source": "Wikipédia (Séoul)",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-056",
+    "category": "geo",
+    "question": "Dans quel pays se trouve le temple d'Angkor Vat ?",
+    "answers": ["La Thaïlande", "Le Laos", "Le Vietnam", "Le Cambodge"],
+    "correctIndex": 3,
+    "explanation": "Angkor, inscrit au patrimoine mondial de l'Unesco en 1992, conserve les vestiges des capitales de l'Empire khmer du IXe au XVe siècle.",
+    "source": "Unesco",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-057",
+    "category": "geo",
+    "question": "Quelle ville est le chef-lieu de la Nouvelle-Calédonie ?",
+    "answers": ["Nouméa", "Papeete", "Mata-Utu", "Port-Vila"],
+    "correctIndex": 0,
+    "explanation": "Nouméa est le chef-lieu de la Nouvelle-Calédonie et de sa province Sud ; son agglomération compte environ 174 000 habitants.",
+    "source": "Wikipédia (Nouméa)",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-058",
+    "category": "geo",
+    "question": "Quelle est la capitale du Vietnam ?",
+    "answers": ["Hô Chi Minh-Ville", "Hanoï", "Hué", "Da Nang"],
+    "correctIndex": 1,
+    "explanation": "Hanoï, sur les rives du fleuve Rouge, est la capitale ; la plus grande ville du pays est Hô Chi Minh-Ville, l'ancienne Saïgon.",
+    "source": "Wikipédia (Hanoï)",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-059",
+    "category": "geo",
+    "question": "Quelle est la plus grande île de la Polynésie française ?",
+    "answers": ["Bora-Bora", "Moorea", "Tahiti", "Raiatea"],
+    "correctIndex": 2,
+    "explanation": "Avec environ 1 042 km², Tahiti représente à elle seule plus d'un quart des terres émergées de la Polynésie française.",
+    "source": "Larousse (Tahiti)",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-060",
+    "category": "geo",
+    "question": "Quel est le pays le plus peuplé d'Asie du Sud-Est ?",
+    "answers": ["Les Philippines", "Le Vietnam", "La Thaïlande", "L'Indonésie"],
+    "correctIndex": 3,
+    "explanation": "Avec environ 280 millions d'habitants, l'Indonésie est aussi le quatrième pays le plus peuplé du monde.",
+    "source": "Wikipédia (Indonésie)",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-061",
+    "category": "geo",
+    "question": "Le long de quel État australien s'étend la Grande Barrière de corail ?",
+    "answers": ["Le Queensland", "La Nouvelle-Galles du Sud", "L'Australie-Occidentale", "Le Victoria"],
+    "correctIndex": 0,
+    "explanation": "Inscrite au patrimoine mondial de l'Unesco en 1981, elle longe la côte nord-est de l'Australie sur plus de 2 300 km.",
+    "source": "Wikipédia (Grande Barrière de corail)",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-062",
+    "category": "geo",
+    "question": "Quel pays d'Océanie, ancien condominium franco-britannique, compte le français parmi ses langues officielles ?",
+    "answers": ["Les Fidji", "Les Samoa", "Les Tonga", "Le Vanuatu"],
+    "correctIndex": 3,
+    "explanation": "Les Nouvelles-Hébrides, gérées ensemble par la France et le Royaume-Uni, sont devenues indépendantes en 1980 sous le nom de Vanuatu ; le bichelamar, l'anglais et le français y sont officiels.",
+    "source": "Britannica (Vanuatu)",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-063",
+    "category": "geo",
+    "question": "Quel détroit sépare la péninsule Malaise de l'île indonésienne de Sumatra ?",
+    "answers": ["Le détroit de Malacca", "Le détroit de la Sonde", "Le détroit de Torrès", "Le détroit d'Ormuz"],
+    "correctIndex": 0,
+    "explanation": "Long d'environ 800 km, il relie la mer d'Andaman à la mer de Chine méridionale et compte parmi les routes maritimes les plus fréquentées du monde.",
+    "source": "Britannica (Strait of Malacca)",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-054",
+    "category": "sciences",
+    "question": "Quel est l'animal terrestre le plus rapide du monde ?",
+    "answers": ["Le lion", "L'antilope", "Le guépard", "Le lévrier"],
+    "correctIndex": 2,
+    "explanation": "Le guépard peut dépasser 100 km/h, mais seulement sur quelques centaines de mètres ; ses griffes peu rétractiles lui servent de crampons.",
+    "source": "Britannica (cheetah)",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-055",
+    "category": "sciences",
+    "question": "Comment appelle-t-on la transformation d'une chenille en papillon ?",
+    "answers": ["La mue", "La germination", "La métamorphose", "La mitose"],
+    "correctIndex": 2,
+    "explanation": "La métamorphose est le passage brusque d'une forme larvaire à la forme adulte, comme du têtard à la grenouille.",
+    "source": "Wikipédia (Métamorphose)",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-056",
+    "category": "sciences",
+    "question": "De quelle plante se nourrit presque exclusivement le panda géant ?",
+    "answers": ["Le bambou", "L'eucalyptus", "Le riz", "La fougère"],
+    "correctIndex": 0,
+    "explanation": "Le bambou représente l'essentiel de son régime ; comme il est peu nourrissant, le panda doit en manger de grandes quantités chaque jour.",
+    "source": "WWF",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-057",
+    "category": "sciences",
+    "question": "Quel mammifère est le seul capable de voler activement, et non simplement de planer ?",
+    "answers": ["L'écureuil volant", "Le colugo", "Le phalanger volant", "La chauve-souris"],
+    "correctIndex": 3,
+    "explanation": "Les ailes des chauves-souris sont une membrane tendue sur les os très allongés du bras et de la main ; écureuils volants et colugos ne font que planer.",
+    "source": "Britannica (bat)",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-058",
+    "category": "sciences",
+    "question": "Quel oiseau incapable de voler, disparu au XVIIe siècle, vivait uniquement sur l'île Maurice ?",
+    "answers": ["Le moa", "Le dodo", "Le grand pingouin", "L'émeu"],
+    "correctIndex": 1,
+    "explanation": "Découvert par les Européens en 1598, le dodo a disparu moins d'un siècle plus tard, victime de la chasse et des animaux introduits.",
+    "source": "Muséum national d'histoire naturelle",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-059",
+    "category": "sciences",
+    "question": "Quel naturaliste français a proposé une théorie de l'évolution des espèces en 1809, avant Darwin ?",
+    "answers": ["Georges Cuvier", "Buffon", "Jean-Baptiste de Lamarck", "Louis Pasteur"],
+    "correctIndex": 2,
+    "explanation": "Dans sa Philosophie zoologique, Lamarck défend la transformation des espèces, qu'il explique notamment par l'hérédité des caractères acquis.",
+    "source": "Larousse (Lamarck)",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-060",
+    "category": "sciences",
+    "question": "Quel élément de la cellule produit l'essentiel de son énergie ?",
+    "answers": ["Le noyau", "La mitochondrie", "Le ribosome", "La membrane"],
+    "correctIndex": 1,
+    "explanation": "Surnommées les « centrales énergétiques » de la cellule, les mitochondries fabriquent l'ATP et possèdent leur propre ADN.",
+    "source": "Wikipédia (Mitochondrie)",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-061",
+    "category": "sciences",
+    "question": "Quelle baleine blanche vit toute l'année dans l'estuaire du Saint-Laurent, au Québec ?",
+    "answers": ["Le narval", "L'orque", "Le rorqual commun", "Le béluga"],
+    "correctIndex": 3,
+    "explanation": "Cette population isolée de bélugas, qui vit dans l'estuaire toute l'année, est évaluée « en voie de disparition » par le COSEPAC depuis 2014 ; elle a ce statut dans la Loi sur les espèces en péril depuis 2017.",
+    "source": "Gouvernement du Canada (COSEPAC)",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-062",
+    "category": "sciences",
+    "question": "Quelle plante d'Asie du Sud-Est produit la plus grande fleur individuelle du monde, d'environ un mètre de diamètre ?",
+    "answers": ["La Rafflesia arnoldii", "L'arum titan", "Le lotus sacré", "La Victoria amazonica"],
+    "correctIndex": 0,
+    "explanation": "Cette plante parasite pousse dans les forêts de Sumatra et de Bornéo ; sa fleur peut peser jusqu'à 11 kg.",
+    "source": "Britannica (Rafflesia)",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-063",
+    "category": "sciences",
+    "question": "Quel naturaliste suédois a généralisé le nom scientifique en deux mots, comme Homo sapiens ?",
+    "answers": ["Anders Celsius", "Carl von Linné", "Alfred Nobel", "Charles Darwin"],
+    "correctIndex": 1,
+    "explanation": "Linné applique systématiquement cette nomenclature binominale dans Species Plantarum (1753), qui reste la référence pour nommer les plantes.",
+    "source": "Britannica (Species Plantarum)",
+    "difficulty": 3
+  },
+  {
+    "id": "art-054",
+    "category": "arts",
+    "question": "Quel groupe britannique a sorti la chanson « Bohemian Rhapsody » en 1975 ?",
+    "answers": ["Queen", "The Beatles", "The Rolling Stones", "Pink Floyd"],
+    "correctIndex": 0,
+    "explanation": "Écrite par Freddie Mercury, elle figure sur l'album A Night at the Opera.",
+    "source": "Wikipédia (Bohemian Rhapsody)",
+    "difficulty": 1
+  },
+  {
+    "id": "art-055",
+    "category": "arts",
+    "question": "Quel chanteur belge a connu un succès mondial avec « Alors on danse » en 2009 ?",
+    "answers": ["Angèle", "Stromae", "Jacques Brel", "Arno"],
+    "correctIndex": 1,
+    "explanation": "Le titre est extrait de Cheese, le premier album de Stromae, sorti en 2010.",
+    "source": "Wikipédia (Alors on danse)",
+    "difficulty": 1
+  },
+  {
+    "id": "art-056",
+    "category": "arts",
+    "question": "Quel chanteur est surnommé « le King » ou « le roi du rock'n'roll » ?",
+    "answers": ["Chuck Berry", "Johnny Cash", "Little Richard", "Elvis Presley"],
+    "correctIndex": 3,
+    "explanation": "Né en 1935 à Tupelo, dans le Mississippi, Elvis Presley est mort en 1977 dans sa maison de Graceland, à Memphis.",
+    "source": "Wikipédia (Elvis Presley)",
+    "difficulty": 1
+  },
+  {
+    "id": "art-057",
+    "category": "arts",
+    "question": "Quelle chanteuse québécoise interprète « My Heart Will Go On », la chanson du film Titanic ?",
+    "answers": ["Ginette Reno", "Isabelle Boulay", "Céline Dion", "Lara Fabian"],
+    "correctIndex": 2,
+    "explanation": "Composée par James Horner, la chanson a reçu l'Oscar de la meilleure chanson originale.",
+    "source": "Wikipédia (My Heart Will Go On)",
+    "difficulty": 1
+  },
+  {
+    "id": "art-058",
+    "category": "arts",
+    "question": "Quel compositeur français a écrit le Boléro, créé à l'Opéra de Paris en 1928 ?",
+    "answers": ["Claude Debussy", "Maurice Ravel", "Erik Satie", "Camille Saint-Saëns"],
+    "correctIndex": 1,
+    "explanation": "Ce ballet est une commande de la danseuse Ida Rubinstein, qui souhaitait une œuvre au caractère espagnol.",
+    "source": "Wikipédia (Boléro)",
+    "difficulty": 2
+  },
+  {
+    "id": "art-059",
+    "category": "arts",
+    "question": "Quel compositeur né en Pologne, installé à Paris en 1831, a écrit des nocturnes, des polonaises et des mazurkas pour piano ?",
+    "answers": ["Franz Liszt", "Robert Schumann", "Sergueï Rachmaninov", "Frédéric Chopin"],
+    "correctIndex": 3,
+    "explanation": "Fils d'un père français, Chopin a passé près de la moitié de sa vie à Paris, où il est mort en 1849 ; son œuvre est presque entièrement pour piano.",
+    "source": "Wikipédia (Frédéric Chopin)",
+    "difficulty": 2
+  },
+  {
+    "id": "art-060",
+    "category": "arts",
+    "question": "De quelle ville anglaise sont originaires les Beatles ?",
+    "answers": ["Londres", "Manchester", "Liverpool", "Birmingham"],
+    "correctIndex": 2,
+    "explanation": "Le groupe s'est produit près de 300 fois au Cavern Club de Liverpool, où Brian Epstein, leur futur manager, les a découverts en 1961.",
+    "source": "Wikipédia (The Beatles)",
+    "difficulty": 2
+  },
+  {
+    "id": "art-061",
+    "category": "arts",
+    "question": "Quel duo français de musique électronique se produisait avec des casques de robots ?",
+    "answers": ["Daft Punk", "Justice", "Air", "Cassius"],
+    "correctIndex": 0,
+    "explanation": "Formé à Paris par Thomas Bangalter et Guy-Manuel de Homem-Christo, le duo a remporté cinq Grammy Awards pour Random Access Memories avant de se séparer en 2021.",
+    "source": "Wikipédia (Daft Punk)",
+    "difficulty": 2
+  },
+  {
+    "id": "art-062",
+    "category": "arts",
+    "question": "Quel compositeur a écrit L'Anneau du Nibelung, cycle de quatre opéras créé en entier à Bayreuth en 1876 ?",
+    "answers": ["Giuseppe Verdi", "Richard Strauss", "Richard Wagner", "Gustav Mahler"],
+    "correctIndex": 2,
+    "explanation": "Le cycle réunit L'Or du Rhin, La Walkyrie, Siegfried et Le Crépuscule des dieux.",
+    "source": "Wikipédia (L'Anneau du Nibelung)",
+    "difficulty": 3
+  },
+  {
+    "id": "art-063",
+    "category": "arts",
+    "question": "De quel instrument jouait Django Reinhardt, légende du jazz née en Belgique en 1910 ?",
+    "answers": ["Le violon", "Le saxophone", "La trompette", "La guitare"],
+    "correctIndex": 3,
+    "explanation": "Brûlé à la main gauche à 18 ans, il invente une technique avec deux doigts valides et fonde en 1934 le Quintette du Hot Club de France avec Stéphane Grappelli.",
+    "source": "Wikipédia (Django Reinhardt)",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-054",
+    "category": "sport",
+    "question": "Quel joueur détient le record de titres en simple messieurs à Roland-Garros, avec 14 victoires ?",
+    "answers": ["Novak Djokovic", "Rafael Nadal", "Björn Borg", "Roger Federer"],
+    "correctIndex": 1,
+    "explanation": "Rafael Nadal a remporté son premier Roland-Garros en 2005 et son quatorzième en 2022 ; il a pris sa retraite fin 2024.",
+    "source": "Wikipédia (Rafael Nadal)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-055",
+    "category": "sport",
+    "question": "Sur quelle avenue parisienne le Tour de France s'achève-t-il traditionnellement ?",
+    "answers": ["Le boulevard Haussmann", "L'avenue Foch", "Les Champs-Élysées", "L'avenue de l'Opéra"],
+    "correctIndex": 2,
+    "explanation": "La dernière étape arrive sur les Champs-Élysées depuis 1975.",
+    "source": "Wikipédia (Tour de France)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-056",
+    "category": "sport",
+    "question": "Au tennis, comment appelle-t-on un service que l'adversaire ne parvient pas à toucher ?",
+    "answers": ["Un let", "Un lob", "Un smash", "Un ace"],
+    "correctIndex": 3,
+    "explanation": "Le serveur marque directement le point ; au Québec, on dit aussi un « as ».",
+    "source": "Wikipédia (Ace)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-057",
+    "category": "sport",
+    "question": "Quel tournoi du Grand Chelem de tennis ouvre la saison, en janvier ?",
+    "answers": ["L'Open d'Australie", "Roland-Garros", "Wimbledon", "L'US Open"],
+    "correctIndex": 0,
+    "explanation": "Il se joue à Melbourne sur surface dure, dans la seconde moitié de janvier.",
+    "source": "Wikipédia (Open d'Australie)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-058",
+    "category": "sport",
+    "question": "Sur le Tour de France, à quoi ressemble le maillot du meilleur grimpeur ?",
+    "answers": ["Vert", "Blanc à pois rouges", "Blanc", "Rouge à pois blancs"],
+    "correctIndex": 1,
+    "explanation": "Ce maillot à pois est porté depuis 1975, alors que le classement de la montagne existe depuis 1933.",
+    "source": "Wikipédia (Classement de la montagne)",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-059",
+    "category": "sport",
+    "question": "Quel Français a remporté cinq fois le Tour de France, la dernière en 1985 ?",
+    "answers": ["Jacques Anquetil", "Laurent Fignon", "Bernard Hinault", "Louison Bobet"],
+    "correctIndex": 2,
+    "explanation": "Surnommé « le Blaireau », Bernard Hinault a gagné le Tour en 1978, 1979, 1981, 1982 et 1985.",
+    "source": "Wikipédia (Bernard Hinault)",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-060",
+    "category": "sport",
+    "question": "Quel joueur suisse détient le record masculin de huit titres en simple à Wimbledon ?",
+    "answers": ["Stan Wawrinka", "Marc Rosset", "Pete Sampras", "Roger Federer"],
+    "correctIndex": 3,
+    "explanation": "Roger Federer a gagné Wimbledon de 2003 à 2007, puis en 2009, 2012 et 2017.",
+    "source": "Wikipédia (Roger Federer)",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-061",
+    "category": "sport",
+    "question": "Quel coureur belge, surnommé « le Cannibale », a remporté cinq Tours de France ?",
+    "answers": ["Eddy Merckx", "Tom Boonen", "Rik Van Looy", "Lucien Van Impe"],
+    "correctIndex": 0,
+    "explanation": "Eddy Merckx a gagné le Tour en 1969, 1970, 1971, 1972 et 1974 ; son surnom vient de son appétit insatiable de victoires.",
+    "source": "Wikipédia (Eddy Merckx)",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-062",
+    "category": "sport",
+    "question": "En quelle année a eu lieu le premier Tour de France ?",
+    "answers": ["1889", "1903", "1919", "1936"],
+    "correctIndex": 1,
+    "explanation": "Henri Desgrange et Géo Lefèvre l'ont créé pour augmenter les ventes du journal L'Auto.",
+    "source": "Wikipédia (Tour de France)",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-063",
+    "category": "sport",
+    "question": "Quelle joueuse belge a remporté quatre fois Roland-Garros, en 2003, 2005, 2006 et 2007 ?",
+    "answers": ["Kim Clijsters", "Elise Mertens", "Justine Henin", "Sabine Appelmans"],
+    "correctIndex": 2,
+    "explanation": "Justine Henin compte sept titres du Grand Chelem en simple, dont quatre à Roland-Garros.",
+    "source": "Wikipédia (Justine Henin)",
+    "difficulty": 3
+  },
+  {
+    "id": "act-054",
+    "category": "actu",
+    "question": "En 2026, quel pays a remporté la Coupe du monde de football ?",
+    "answers": ["L'Argentine", "La France", "L'Angleterre", "L'Espagne"],
+    "correctIndex": 3,
+    "explanation": "L'Espagne a battu l'Argentine 1-0 après prolongation le 19 juillet 2026, près de New York ; c'est sa deuxième étoile.",
+    "source": "FIFA",
+    "difficulty": 1
+  },
+  {
+    "id": "act-055",
+    "category": "actu",
+    "question": "En 2026, quel joueur français a terminé meilleur buteur de la Coupe du monde de football ?",
+    "answers": ["Kylian Mbappé", "Ousmane Dembélé", "Michael Olise", "Marcus Thuram"],
+    "correctIndex": 0,
+    "explanation": "Avec 10 buts, Mbappé obtient un deuxième Soulier d'or et devient le meilleur buteur de l'histoire du Mondial, avec 22 buts.",
+    "source": "Euronews",
+    "difficulty": 1
+  },
+  {
+    "id": "act-056",
+    "category": "actu",
+    "question": "En 2026, quel pays a terminé en tête du tableau des médailles aux Jeux olympiques d'hiver de Milan-Cortina ?",
+    "answers": ["Les États-Unis", "La Norvège", "L'Italie", "L'Allemagne"],
+    "correctIndex": 1,
+    "explanation": "La Norvège a fini première avec 41 médailles, dont 18 en or.",
+    "source": "Francs Jeux",
+    "difficulty": 1
+  },
+  {
+    "id": "act-057",
+    "category": "actu",
+    "question": "En avril 2026, autour de quel astre la mission Artemis II a-t-elle emmené quatre astronautes ?",
+    "answers": ["Mars", "La Station spatiale internationale", "La Lune", "Vénus"],
+    "correctIndex": 2,
+    "explanation": "Partis le 1er avril 2026, trois astronautes de la NASA et le Canadien Jeremy Hansen ont survolé la Lune, une première depuis plus de 50 ans.",
+    "source": "NASA",
+    "difficulty": 1
+  },
+  {
+    "id": "act-058",
+    "category": "actu",
+    "question": "En 2026, quel pays a remporté pour la première fois le concours Eurovision de la chanson, organisé à Vienne ?",
+    "answers": ["La Bulgarie", "La Roumanie", "La Grèce", "La Croatie"],
+    "correctIndex": 0,
+    "explanation": "La chanteuse DARA s'est imposée avec « Bangaranga », offrant à la Bulgarie sa toute première victoire.",
+    "source": "Union européenne de radio-télévision",
+    "difficulty": 2
+  },
+  {
+    "id": "act-059",
+    "category": "actu",
+    "question": "En mars 2026, qui a été élu maire de Paris, succédant à Anne Hidalgo ?",
+    "answers": ["Rachida Dati", "Sophia Chikirou", "Ian Brossat", "Emmanuel Grégoire"],
+    "correctIndex": 3,
+    "explanation": "Élu par le Conseil de Paris le 29 mars 2026, après la victoire de sa liste aux municipales, il succède à Anne Hidalgo.",
+    "source": "Ville de Paris",
+    "difficulty": 2
+  },
+  {
+    "id": "act-060",
+    "category": "actu",
+    "question": "En octobre 2026, quel parti a remporté les élections générales au Québec ?",
+    "answers": ["La Coalition avenir Québec", "Le Parti libéral du Québec", "Le Parti québécois", "Québec solidaire"],
+    "correctIndex": 2,
+    "explanation": "Le Parti québécois de Paul St-Pierre Plamondon a gagné le scrutin du 5 octobre 2026 et forme un gouvernement minoritaire.",
+    "source": "Le Soleil",
+    "difficulty": 2
+  },
+  {
+    "id": "act-061",
+    "category": "actu",
+    "question": "En 2026, quel joueur a remporté Roland-Garros, son premier titre du Grand Chelem ?",
+    "answers": ["Jannik Sinner", "Alexander Zverev", "Carlos Alcaraz", "Flavio Cobolli"],
+    "correctIndex": 1,
+    "explanation": "L'Allemand a battu l'Italien Flavio Cobolli en cinq sets le 7 juin 2026, après trois finales de Grand Chelem perdues.",
+    "source": "Roland-Garros (site officiel)",
+    "difficulty": 2
+  },
+  {
+    "id": "act-062",
+    "category": "actu",
+    "question": "En 2026, quel réalisateur roumain a remporté sa deuxième Palme d'or à Cannes avec le film Fjord ?",
+    "answers": ["Cristian Mungiu", "Radu Jude", "Corneliu Porumboiu", "Cristi Puiu"],
+    "correctIndex": 0,
+    "explanation": "Cristian Mungiu avait déjà obtenu la Palme d'or en 2007 pour 4 mois, 3 semaines, 2 jours.",
+    "source": "Screen Daily",
+    "difficulty": 3
+  },
+  {
+    "id": "act-063",
+    "category": "actu",
+    "question": "En novembre 2026, quel écrivain a reçu le prix Goncourt pour L'Inconnue du quai de Javel ?",
+    "answers": ["Sylvain Prudhomme", "François-Henri Désérable", "Laurent Mauvignier", "Philippe Jaenada"],
+    "correctIndex": 3,
+    "explanation": "Ce roman enquête sur le meurtre non élucidé d'une jeune femme retrouvée au bord de la Seine à Paris en 1949.",
+    "source": "Livres Hebdo",
+    "difficulty": 3
+  },
+  {
+    "id": "div-054",
+    "category": "divers",
+    "question": "Dans la mythologie grecque, qui est le roi des dieux de l'Olympe ?",
+    "answers": ["Zeus", "Poséidon", "Hadès", "Apollon"],
+    "correctIndex": 0,
+    "explanation": "Dieu du ciel, Zeus a pour attribut principal la foudre ; les Romains l'appellent Jupiter.",
+    "source": "Wikipédia (Zeus)",
+    "difficulty": 1
+  },
+  {
+    "id": "div-055",
+    "category": "divers",
+    "question": "Dans quel conte de Charles Perrault l'héroïne perd-elle une pantoufle de verre ?",
+    "answers": ["La Belle au bois dormant", "Le Petit Chaperon rouge", "Cendrillon", "Peau d'Âne"],
+    "correctIndex": 2,
+    "explanation": "Le conte paraît en 1697 sous le titre Cendrillon ou la Petite Pantoufle de verre ; l'idée d'une pantoufle « de vair », en fourrure, est un débat né au XIXe siècle.",
+    "source": "Wikipédia (Cendrillon)",
+    "difficulty": 1
+  },
+  {
+    "id": "div-056",
+    "category": "divers",
+    "question": "Quel dieu nordique manie le marteau Mjöllnir ?",
+    "answers": ["Odin", "Thor", "Loki", "Freyr"],
+    "correctIndex": 1,
+    "explanation": "Forgé par des nains, le marteau du dieu du tonnerre a la capacité de revenir dans la main de celui qui le lance.",
+    "source": "Wikipédia (Mjöllnir)",
+    "difficulty": 1
+  },
+  {
+    "id": "div-057",
+    "category": "divers",
+    "question": "Quelle créature mi-homme mi-taureau était enfermée dans le labyrinthe de Crète ?",
+    "answers": ["Le centaure", "Le cyclope", "La chimère", "Le Minotaure"],
+    "correctIndex": 3,
+    "explanation": "Le labyrinthe avait été conçu par Dédale ; Thésée tue le Minotaure et retrouve la sortie grâce au fil d'Ariane.",
+    "source": "Wikipédia (Minotaure)",
+    "difficulty": 1
+  },
+  {
+    "id": "div-058",
+    "category": "divers",
+    "question": "Dans la mythologie égyptienne, quel dieu à tête de chacal veille sur l'embaumement des morts ?",
+    "answers": ["Anubis", "Horus", "Thot", "Sobek"],
+    "correctIndex": 0,
+    "explanation": "Dieu funéraire et maître des nécropoles, Anubis protège les embaumeurs et veille à la momification des corps.",
+    "source": "Wikipédia (Anubis)",
+    "difficulty": 2
+  },
+  {
+    "id": "div-059",
+    "category": "divers",
+    "question": "Quel symbole des rois de France figure aussi sur le drapeau du Québec ?",
+    "answers": ["L'aigle", "Le coq", "La fleur de lys", "L'abeille"],
+    "correctIndex": 2,
+    "explanation": "Emblème des rois de France depuis le Moyen Âge, la fleur de lys orne le drapeau du Québec adopté le 21 janvier 1948.",
+    "source": "Wikipédia (Fleur de lys)",
+    "difficulty": 2
+  },
+  {
+    "id": "div-060",
+    "category": "divers",
+    "question": "Dans la mythologie grecque, quel héros a tranché la tête de la Gorgone Méduse ?",
+    "answers": ["Héraclès", "Thésée", "Achille", "Persée"],
+    "correctIndex": 3,
+    "explanation": "Pour éviter son regard pétrifiant, Persée s'aide d'un bouclier poli comme un miroir ; le cheval ailé Pégase naît du cou tranché de Méduse.",
+    "source": "Wikipédia (Méduse)",
+    "difficulty": 2
+  },
+  {
+    "id": "div-061",
+    "category": "divers",
+    "question": "Quel héros légendaire suisse aurait tiré à l'arbalète une pomme posée sur la tête de son fils ?",
+    "answers": ["Arnold de Winkelried", "Guillaume Tell", "Nicolas de Flue", "Robin des Bois"],
+    "correctIndex": 1,
+    "explanation": "Selon la légende, le bailli Gessler lui impose cette épreuve à Altdorf, dans le canton d'Uri ; Rossini en a tiré un opéra en 1829.",
+    "source": "Wikipédia (Guillaume Tell)",
+    "difficulty": 2
+  },
+  {
+    "id": "div-062",
+    "category": "divers",
+    "question": "Dans la légende québécoise de la chasse-galerie, à bord de quoi les bûcherons volent-ils dans le ciel ?",
+    "answers": ["Un traîneau", "Un balai", "Un canot", "Un tonneau"],
+    "correctIndex": 2,
+    "explanation": "Ils passent un pacte avec le diable : ne pas blasphémer, ne toucher aucune croix et rentrer avant six heures du matin. La version la plus connue est celle d'Honoré Beaugrand (1892).",
+    "source": "Wikipédia (Chasse-galerie)",
+    "difficulty": 3
+  },
+  {
+    "id": "div-063",
+    "category": "divers",
+    "question": "Dans la mythologie nordique, comment s'appelle l'arbre-monde qui relie les neuf mondes ?",
+    "answers": ["Yggdrasil", "Valhalla", "Bifröst", "Ragnarök"],
+    "correctIndex": 0,
+    "explanation": "Il est généralement représenté comme un frêne gigantesque, dont les racines relient notamment Ásgard, Midgard et Niflheim.",
+    "source": "Wikipédia (Yggdrasil)",
+    "difficulty": 3
   }
 ]
