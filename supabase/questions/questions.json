@@ -4198,5 +4198,705 @@
     "explanation": "Il est généralement représenté comme un frêne gigantesque, dont les racines relient notamment Ásgard, Midgard et Niflheim.",
     "source": "Wikipédia (Yggdrasil)",
     "difficulty": 3
+  },
+  {
+    "id": "his-064",
+    "category": "histoire",
+    "question": "Sur quelle île Napoléon Ier est-il mort en exil, en 1821 ?",
+    "answers": ["Sainte-Hélène", "L'île d'Elbe", "La Corse", "Malte"],
+    "correctIndex": 0,
+    "explanation": "Exilé après Waterloo, Napoléon meurt le 5 mai 1821 à Longwood, sur l'île de Sainte-Hélène, dans l'Atlantique Sud. Son corps est ramené à Paris en 1840.",
+    "source": "Fondation Napoléon",
+    "difficulty": 1
+  },
+  {
+    "id": "his-065",
+    "category": "histoire",
+    "question": "Pour quel événement la tour Eiffel a-t-elle été construite à Paris ?",
+    "answers": ["L'Exposition universelle de 1900", "Les Jeux olympiques de 1900", "L'Exposition coloniale de 1931", "L'Exposition universelle de 1889"],
+    "correctIndex": 3,
+    "explanation": "Surnommée d'abord « tour de 300 mètres », elle a été construite pour l'Exposition universelle de 1889, qui célébrait le centenaire de la Révolution française.",
+    "source": "Site officiel de la tour Eiffel",
+    "difficulty": 1
+  },
+  {
+    "id": "his-066",
+    "category": "histoire",
+    "question": "À quel pays la Russie a-t-elle vendu l'Alaska en 1867 ?",
+    "answers": ["Le Canada", "Le Royaume-Uni", "Les États-Unis", "Le Japon"],
+    "correctIndex": 2,
+    "explanation": "Négocié par le secrétaire d'État William Seward, l'achat a coûté 7,2 millions de dollars, soit environ deux cents l'acre.",
+    "source": "Office of the Historian, U.S. State Dept",
+    "difficulty": 1
+  },
+  {
+    "id": "his-067",
+    "category": "histoire",
+    "question": "Comment appelle-t-on en français la guerre civile américaine de 1861 à 1865 ?",
+    "answers": ["La guerre d'Indépendance", "La guerre de Sécession", "La guerre hispano-américaine", "La guerre de 1812"],
+    "correctIndex": 1,
+    "explanation": "Elle oppose l'Union aux onze États du Sud qui avaient fait sécession après l'élection d'Abraham Lincoln pour former les États confédérés. Le Nord l'emporte en 1865.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "his-068",
+    "category": "histoire",
+    "question": "Quel roi des Belges a possédé l'État indépendant du Congo à titre personnel, de 1885 à 1908 ?",
+    "answers": ["Léopold Ier", "Léopold II", "Albert Ier", "Baudouin Ier"],
+    "correctIndex": 1,
+    "explanation": "Ce territoire était la propriété du roi, pas de la Belgique. Devenu tristement célèbre pour le sort infligé aux Congolais, il est annexé par la Belgique en 1908 sous le nom de Congo belge.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-069",
+    "category": "histoire",
+    "question": "Quel pays a été le premier pays autonome à accorder aux femmes le droit de vote aux élections législatives, en 1893 ?",
+    "answers": ["La Nouvelle-Zélande", "L'Australie", "La Finlande", "Le Royaume-Uni"],
+    "correctIndex": 0,
+    "explanation": "La loi électorale est signée le 19 septembre 1893 après une campagne de pétitions menée par Kate Sheppard. Les Néo-Zélandaises votent pour la première fois le 28 novembre 1893.",
+    "source": "NZHistory (gouvernement néo-zélandais)",
+    "difficulty": 2
+  },
+  {
+    "id": "his-070",
+    "category": "histoire",
+    "question": "Comment appelle-t-on l'insurrection parisienne qui a duré du 18 mars au 28 mai 1871 ?",
+    "answers": ["La Fronde", "Les Trois Glorieuses", "La révolution de Février", "La Commune de Paris"],
+    "correctIndex": 3,
+    "explanation": "Née après la défaite face à la Prusse et la chute du Second Empire, la Commune est écrasée par les troupes de Versailles lors de la « Semaine sanglante ».",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-071",
+    "category": "histoire",
+    "question": "En 1803, quel immense territoire d'Amérique du Nord Napoléon Bonaparte a-t-il vendu aux États-Unis ?",
+    "answers": ["La Louisiane", "La Floride", "Le Texas", "L'Alaska"],
+    "correctIndex": 0,
+    "explanation": "Les émissaires américains pensaient seulement négocier l'achat de La Nouvelle-Orléans ; la France leur a proposé tout le territoire pour 15 millions de dollars.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "his-072",
+    "category": "histoire",
+    "question": "Quel chef métis a mené la résistance de la rivière Rouge en 1869-1870, à l'origine de la province du Manitoba ?",
+    "answers": ["Gabriel Dumont", "Louis-Joseph Papineau", "Louis Riel", "Honoré Mercier"],
+    "correctIndex": 2,
+    "explanation": "Né à Saint-Boniface, Louis Riel prend la tête d'un gouvernement provisoire en 1869. Après la rébellion du Nord-Ouest de 1885, il est jugé pour trahison et pendu à Regina.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 3
+  },
+  {
+    "id": "his-073",
+    "category": "histoire",
+    "question": "Quelle conférence de 1884-1885 a fixé les règles du partage de l'Afrique entre les puissances européennes ?",
+    "answers": ["Le congrès de Vienne", "La conférence de Berlin", "La conférence d'Algésiras", "Le congrès de Paris"],
+    "correctIndex": 1,
+    "explanation": "Organisée par le chancelier Bismarck, elle fixe les règles de la colonisation de l'Afrique, sans aucun représentant africain. Son acte final est signé le 26 février 1885.",
+    "source": "Herodote.net",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-064",
+    "category": "geo",
+    "question": "Quelle est la capitale d'Haïti ?",
+    "answers": ["Port-au-Prince", "Cap-Haïtien", "Saint-Domingue", "Port-de-Paix"],
+    "correctIndex": 0,
+    "explanation": "Haïti occupe le tiers ouest de l'île d'Hispaniola, ainsi que quelques îles voisines comme la Gonâve et la Tortue.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-065",
+    "category": "geo",
+    "question": "Quelle est la ville la plus peuplée du Québec ?",
+    "answers": ["Québec", "Laval", "Gatineau", "Montréal"],
+    "correctIndex": 3,
+    "explanation": "Deuxième ville la plus peuplée du Canada après Toronto, Montréal compte à elle seule plus d'un cinquième de la population québécoise.",
+    "source": "L'Encyclopédie canadienne",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-066",
+    "category": "geo",
+    "question": "Quel canal, ouvert en 1914, relie l'océan Atlantique à l'océan Pacifique ?",
+    "answers": ["Le canal de Suez", "Le canal Érié", "Le canal de Kiel", "Le canal de Panama"],
+    "correctIndex": 3,
+    "explanation": "Ce canal à écluses traverse l'isthme de Panama sur environ 65 km de côte à côte. Il a été ouvert le 15 août 1914.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-067",
+    "category": "geo",
+    "question": "Quelle chaîne de montagnes longe tout l'ouest de l'Amérique du Sud ?",
+    "answers": ["Les Rocheuses", "La Sierra Madre", "Les Andes", "Les Appalaches"],
+    "correctIndex": 2,
+    "explanation": "Les Andes s'étirent sur environ 8 900 km du nord au sud et s'élèvent souvent tout près de la côte pacifique.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-068",
+    "category": "geo",
+    "question": "Quel est le chef-lieu de la Guyane ?",
+    "answers": ["Kourou", "Cayenne", "Saint-Laurent-du-Maroni", "Paramaribo"],
+    "correctIndex": 1,
+    "explanation": "Cayenne accueille la préfecture de la Guyane. Selon l'Insee, elle concentrait près de 30 % de la population guyanaise en 2006.",
+    "source": "Insee",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-069",
+    "category": "geo",
+    "question": "Quel est le plus haut sommet du continent américain ?",
+    "answers": ["L'Aconcagua", "Le Denali", "Le Chimborazo", "Le Huascarán"],
+    "correctIndex": 0,
+    "explanation": "Situé dans les Andes argentines, l'Aconcagua culmine à environ 6 960 m. C'est le plus haut sommet de l'hémisphère occidental.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-070",
+    "category": "geo",
+    "question": "Quelle île des Antilles est partagée entre la France et les Pays-Bas ?",
+    "answers": ["Saint-Martin", "Saint-Barthélemy", "Curaçao", "La Dominique"],
+    "correctIndex": 0,
+    "explanation": "Depuis 1648, le nord de l'île est français et le sud, Sint Maarten, est aujourd'hui un pays autonome du royaume des Pays-Bas.",
+    "source": "Encyclopædia Universalis",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-071",
+    "category": "geo",
+    "question": "Dans quel pays se trouve le désert d'Atacama, l'une des régions les plus arides du monde ?",
+    "answers": ["Le Mexique", "Le Brésil", "La Colombie", "Le Chili"],
+    "correctIndex": 3,
+    "explanation": "Ce désert du nord du Chili s'étend sur environ 1 000 km du nord au sud. Certaines stations météo n'y ont jamais enregistré de pluie.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-072",
+    "category": "geo",
+    "question": "Quelle ville est le chef-lieu (préfecture) de la Guadeloupe ?",
+    "answers": ["Pointe-à-Pitre", "Les Abymes", "Basse-Terre", "Le Gosier"],
+    "correctIndex": 2,
+    "explanation": "Basse-Terre accueille la préfecture, mais c'est Pointe-à-Pitre qui est le principal port et le centre économique de l'archipel.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "geo-073",
+    "category": "geo",
+    "question": "Quelle ville est la capitale constitutionnelle de la Bolivie ?",
+    "answers": ["La Paz", "Sucre", "Santa Cruz de la Sierra", "Cochabamba"],
+    "correctIndex": 1,
+    "explanation": "La Bolivie a deux capitales : Sucre, capitale constitutionnelle et siège du pouvoir judiciaire, et La Paz, siège du gouvernement depuis 1899.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-064",
+    "category": "sciences",
+    "question": "Quel gaz peu dense et ininflammable sert à gonfler les ballons qui s'envolent ?",
+    "answers": ["L'hydrogène", "L'hélium", "Le néon", "L'argon"],
+    "correctIndex": 1,
+    "explanation": "Grâce à sa faible densité, l'hélium gonfle ballons de fête, ballons-sondes et dirigeables. L'hydrogène, autrefois utilisé, est dangereusement réactif.",
+    "source": "Royal Society of Chemistry",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-065",
+    "category": "sciences",
+    "question": "Quelle unité sert à mesurer la puissance ?",
+    "answers": ["Le watt", "Le volt", "Le joule", "L'ohm"],
+    "correctIndex": 0,
+    "explanation": "Un watt correspond à un joule par seconde. L'unité rend hommage à l'ingénieur écossais James Watt.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-066",
+    "category": "sciences",
+    "question": "Selon une célèbre anecdote, la chute de quel fruit aurait fait réfléchir Isaac Newton à la gravitation ?",
+    "answers": ["Une poire", "Une orange", "Une noix", "Une pomme"],
+    "correctIndex": 3,
+    "explanation": "Newton a lui-même raconté à son ami William Stukeley avoir vu tomber une pomme dans le jardin familial de Woolsthorpe, en 1666. Elle ne lui est pas tombée sur la tête.",
+    "source": "Scientific American",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-067",
+    "category": "sciences",
+    "question": "Quel savant grec se serait écrié « Eurêka ! » en prenant son bain ?",
+    "answers": ["Pythagore", "Euclide", "Archimède", "Thalès"],
+    "correctIndex": 2,
+    "explanation": "Selon la légende, le roi Hiéron II de Syracuse lui avait demandé de vérifier qu'une couronne était en or pur. Le niveau de l'eau qui montait dans son bain lui aurait donné l'idée.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-068",
+    "category": "sciences",
+    "question": "Quel élément chimique a pour symbole K ?",
+    "answers": ["Le krypton", "Le calcium", "Le potassium", "Le cobalt"],
+    "correctIndex": 2,
+    "explanation": "Le symbole K vient de « kalium », le nom que préférait le chimiste suédois Berzelius, inventeur du système international des symboles chimiques.",
+    "source": "Royal Society of Chemistry",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-069",
+    "category": "sciences",
+    "question": "Quel savant français a donné son nom à l'unité d'intensité du courant électrique ?",
+    "answers": ["Charles-Augustin de Coulomb", "André-Marie Ampère", "Blaise Pascal", "Sadi Carnot"],
+    "correctIndex": 1,
+    "explanation": "L'ampère honore ce pionnier de l'électrodynamique. Il est devenu une unité de base du Système international en 1954.",
+    "source": "Éduscol et BIPM",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-070",
+    "category": "sciences",
+    "question": "Quel physicien français a découvert la radioactivité en 1896 ?",
+    "answers": ["Henri Becquerel", "Pierre Curie", "Paul Langevin", "Jean Perrin"],
+    "correctIndex": 0,
+    "explanation": "Il remarque que des sels d'uranium voilent une plaque photographique protégée par du papier opaque. Il partage le prix Nobel de physique 1903 avec Pierre et Marie Curie.",
+    "source": "Fondation Nobel",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-071",
+    "category": "sciences",
+    "question": "Quel chimiste français, guillotiné en 1794, est souvent présenté comme le père de la chimie moderne ?",
+    "answers": ["Claude Berthollet", "Joseph Louis Gay-Lussac", "Louis Pasteur", "Antoine Lavoisier"],
+    "correctIndex": 3,
+    "explanation": "Lavoisier a nommé l'oxygène et aidé à fonder la nomenclature chimique. Fermier général, il est exécuté le 8 mai 1794 avec d'autres collecteurs d'impôts.",
+    "source": "Science History Institute",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-072",
+    "category": "sciences",
+    "question": "À combien de degrés Celsius correspond le zéro absolu (0 kelvin) ?",
+    "answers": ["−100 °C", "−459,67 °C", "−373,15 °C", "−273,15 °C"],
+    "correctIndex": 3,
+    "explanation": "Le kelvin, unité de base du Système international, part de ce zéro absolu, alors que le zéro de l'échelle Celsius est fixé arbitrairement.",
+    "source": "OQLF et CNRS",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-073",
+    "category": "sciences",
+    "question": "Quel élément chimique a été découvert en 1939 par la Française Marguerite Perey ?",
+    "answers": ["Le polonium", "Le gallium", "Le francium", "Le radium"],
+    "correctIndex": 2,
+    "explanation": "Assistante à l'Institut du radium, Marguerite Perey l'a nommé francium en l'honneur de la France.",
+    "source": "American Physical Society",
+    "difficulty": 3
+  },
+  {
+    "id": "art-064",
+    "category": "arts",
+    "question": "Quels frères ont présenté leur Cinématographe lors d'une célèbre séance publique et payante au Grand Café, à Paris, en décembre 1895 ?",
+    "answers": ["Les frères Pathé", "Les frères Lumière", "Les frères Goncourt", "Les frères Warner"],
+    "correctIndex": 1,
+    "explanation": "Le 28 décembre 1895, au Salon indien du Grand Café, 35 spectateurs découvrent dix courts films, dont La Sortie de l'usine Lumière à Lyon.",
+    "source": "Herodote.net",
+    "difficulty": 1
+  },
+  {
+    "id": "art-065",
+    "category": "arts",
+    "question": "Qui a réalisé le film Titanic, sorti en 1997 ?",
+    "answers": ["James Cameron", "Steven Spielberg", "Ridley Scott", "Robert Zemeckis"],
+    "correctIndex": 0,
+    "explanation": "Nommé à 14 Oscars, le film en a remporté 11, dont ceux du meilleur film et du meilleur réalisateur, égalant le record de Ben-Hur.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "art-066",
+    "category": "arts",
+    "question": "Quelle récompense suprême décerne le Festival de Cannes ?",
+    "answers": ["La Palme d'or", "L'Ours d'or", "Le Lion d'or", "L'Oscar"],
+    "correctIndex": 0,
+    "explanation": "Créée en 1955, la Palme d'or a remplacé le Grand Prix du festival. La première a été remise à Marty, de Delbert Mann.",
+    "source": "Festival de Cannes",
+    "difficulty": 1
+  },
+  {
+    "id": "art-067",
+    "category": "arts",
+    "question": "Quel film d'animation de Disney, sorti en 1994, raconte l'histoire du lionceau Simba ?",
+    "answers": ["Le Livre de la jungle", "Tarzan", "Bambi", "Le Roi lion"],
+    "correctIndex": 3,
+    "explanation": "Réalisé par Roger Allers et Rob Minkoff, Le Roi lion est devenu l'un des films ayant rapporté le plus de recettes de l'histoire du cinéma.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "art-068",
+    "category": "arts",
+    "question": "Dans quel film de Jean-Pierre Jeunet (2001) l'héroïne est-elle serveuse dans un café de Montmartre ?",
+    "answers": ["Delicatessen", "La Cité des enfants perdus", "Le Fabuleux Destin d'Amélie Poulain", "Un long dimanche de fiançailles"],
+    "correctIndex": 2,
+    "explanation": "Amélie travaille au café des 2 Moulins, rue Lepic : un vrai café parisien, devenu un lieu de visite pour les fans du film.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-069",
+    "category": "arts",
+    "question": "Quel film muet en noir et blanc de Michel Hazanavicius a remporté l'Oscar du meilleur film en 2012 ?",
+    "answers": ["Intouchables", "The Artist", "La Môme", "OSS 117 : Le Caire, nid d'espions"],
+    "correctIndex": 1,
+    "explanation": "Il remporte cinq Oscars, dont celui du meilleur acteur pour Jean Dujardin. C'est le premier film muet sacré depuis Les Ailes, lauréat en 1929.",
+    "source": "NPR",
+    "difficulty": 2
+  },
+  {
+    "id": "art-070",
+    "category": "arts",
+    "question": "Dans quelle série un professeur de chimie atteint d'un cancer se met-il à fabriquer de la méthamphétamine ?",
+    "answers": ["Ozark", "Breaking Bad", "The Wire", "Les Soprano"],
+    "correctIndex": 1,
+    "explanation": "Diffusée de 2008 à 2013 sur AMC, la série suit Walter White à Albuquerque, associé à son ancien élève Jesse Pinkman.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "art-071",
+    "category": "arts",
+    "question": "Quel réalisateur québécois a signé le film Dune, sorti en 2021 ?",
+    "answers": ["Denis Villeneuve", "Xavier Dolan", "Jean-Marc Vallée", "Denys Arcand"],
+    "correctIndex": 0,
+    "explanation": "Né en 1967 au Québec, Denis Villeneuve a aussi réalisé la suite, Dune : deuxième partie, sortie en 2024.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "art-072",
+    "category": "arts",
+    "question": "Quels cinéastes belges ont remporté deux fois la Palme d'or, avec Rosetta (1999) puis L'Enfant (2005) ?",
+    "answers": ["Les frères Coen", "Les frères Taviani", "Les frères Larrieu", "Les frères Dardenne"],
+    "correctIndex": 3,
+    "explanation": "Jean-Pierre et Luc Dardenne sont les seuls cinéastes belges lauréats de la Palme d'or. Rosetta a aussi valu un prix d'interprétation à Émilie Dequenne.",
+    "source": "Festival de Cannes",
+    "difficulty": 3
+  },
+  {
+    "id": "art-073",
+    "category": "arts",
+    "question": "Quel film a reçu le tout premier Oscar du meilleur film, en 1929 ?",
+    "answers": ["Metropolis", "Le Chanteur de jazz", "Les Ailes", "Autant en emporte le vent"],
+    "correctIndex": 2,
+    "explanation": "Ce film muet est récompensé le 16 mai 1929 lors de la première cérémonie, qui distinguait les films sortis entre août 1927 et août 1928.",
+    "source": "Académie des Oscars",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-064",
+    "category": "sport",
+    "question": "Quelle équipe nationale de rugby est surnommée les All Blacks ?",
+    "answers": ["L'Afrique du Sud", "L'Australie", "La Nouvelle-Zélande", "Les Fidji"],
+    "correctIndex": 2,
+    "explanation": "Le surnom s'est popularisé lors de la tournée de 1905 en Grande-Bretagne, mais son origine exacte reste discutée.",
+    "source": "Te Ara (encyclopédie néo-zélandaise)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-065",
+    "category": "sport",
+    "question": "Au football américain, combien de points rapporte un touchdown ?",
+    "answers": ["3", "6", "5", "7"],
+    "correctIndex": 1,
+    "explanation": "Le touchdown vaut 6 points, le field goal 3 et le safety 2. Après un touchdown, l'équipe peut tenter de marquer des points supplémentaires.",
+    "source": "NFL (règlement officiel)",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-066",
+    "category": "sport",
+    "question": "Quel basketteur français a été choisi en première position de la draft NBA 2023 ?",
+    "answers": ["Victor Wembanyama", "Rudy Gobert", "Evan Fournier", "Nicolas Batum"],
+    "correctIndex": 0,
+    "explanation": "Sélectionné par les San Antonio Spurs, il est le premier Français choisi en n° 1 de l'histoire de la draft NBA.",
+    "source": "NBA.com",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-067",
+    "category": "sport",
+    "question": "Comment s'appelle la finale du championnat de football américain (NFL) ?",
+    "answers": ["Les World Series", "Le Final Four", "La coupe Stanley", "Le Super Bowl"],
+    "correctIndex": 3,
+    "explanation": "Disputé pour la première fois le 15 janvier 1967, il oppose chaque année les champions des conférences AFC et NFC, en janvier ou en février.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "spo-068",
+    "category": "sport",
+    "question": "Au rugby à XV, combien de points rapporte une pénalité réussie ?",
+    "answers": ["2", "1", "4", "3"],
+    "correctIndex": 3,
+    "explanation": "La pénalité et le drop valent 3 points, la transformation 2 et l'essai 5.",
+    "source": "World Rugby",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-069",
+    "category": "sport",
+    "question": "Quel trophée est remis au vainqueur de la Coupe du monde de rugby ?",
+    "answers": ["Le bouclier de Brennus", "La Calcutta Cup", "Le trophée Webb-Ellis", "La Bledisloe Cup"],
+    "correctIndex": 2,
+    "explanation": "Il porte le nom de William Webb Ellis, l'élève de l'école de Rugby à qui la légende attribue l'invention du jeu en 1823. La Nouvelle-Zélande l'a soulevé la première, en 1987.",
+    "source": "World Rugby",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-070",
+    "category": "sport",
+    "question": "Quel surnom porte l'équipe de France masculine de handball depuis son titre olympique de 2008 ?",
+    "answers": ["Les Barjots", "Les Experts", "Les Bronzés", "Les Costauds"],
+    "correctIndex": 1,
+    "explanation": "Il reprend le titre français de la série télévisée CSI. L'équipe avait d'abord été surnommée les Bronzés après sa médaille olympique de 1992, puis les Barjots.",
+    "source": "Olympics.com et Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-071",
+    "category": "sport",
+    "question": "Quel professeur d'origine canadienne a inventé le basket-ball en 1891 ?",
+    "answers": ["James Naismith", "William Morgan", "Walter Camp", "Abner Doubleday"],
+    "correctIndex": 0,
+    "explanation": "Né en Ontario, il imagine ce jeu au collège de la YMCA de Springfield, dans le Massachusetts, avec deux paniers à pêches en guise de buts.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "spo-072",
+    "category": "sport",
+    "question": "Quel meneur français a été élu MVP des finales NBA en 2007 ?",
+    "answers": ["Tony Parker", "Boris Diaw", "Joakim Noah", "Tariq Abdul-Wahad"],
+    "correctIndex": 0,
+    "explanation": "Avec San Antonio, vainqueur 4-0 de Cleveland, il devient le premier joueur européen élu meilleur joueur des finales NBA.",
+    "source": "Guinness World Records",
+    "difficulty": 3
+  },
+  {
+    "id": "spo-073",
+    "category": "sport",
+    "question": "Au rugby à XV, quel numéro porte traditionnellement le demi d'ouverture ?",
+    "answers": ["9", "12", "15", "10"],
+    "correctIndex": 3,
+    "explanation": "Principal organisateur de l'attaque, il est appelé « fly-half » en anglais et « first five-eighth » en Nouvelle-Zélande.",
+    "source": "World Rugby (rugbyworldcup.com)",
+    "difficulty": 3
+  },
+  {
+    "id": "act-064",
+    "category": "actu",
+    "question": "Dans quelle ville se trouve le siège de l'Organisation des Nations unies ?",
+    "answers": ["Genève", "Washington", "New York", "Vienne"],
+    "correctIndex": 2,
+    "explanation": "Le siège de l'ONU se trouve à Manhattan, au bord de l'East River. Le site a été choisi par l'Assemblée générale en décembre 1946.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-065",
+    "category": "actu",
+    "question": "Combien d'étoiles figurent sur le drapeau européen ?",
+    "answers": ["27", "12", "15", "10"],
+    "correctIndex": 1,
+    "explanation": "Ce nombre est invariable et ne dépend pas du nombre d'États membres. Le drapeau a d'abord été adopté par le Conseil de l'Europe, en 1955.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-066",
+    "category": "actu",
+    "question": "Quel pays a quitté l'Union européenne le 31 janvier 2020 ?",
+    "answers": ["La Norvège", "Le Royaume-Uni", "La Suisse", "Le Danemark"],
+    "correctIndex": 1,
+    "explanation": "Le Brexit avait été décidé par référendum le 23 juin 2016, avec près de 52 % des voix. Le Royaume-Uni est le premier État à avoir quitté l'UE.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "act-067",
+    "category": "actu",
+    "question": "Quelle est la monnaie officielle de la Suisse ?",
+    "answers": ["Le franc suisse", "L'euro", "La couronne suisse", "Le mark suisse"],
+    "correctIndex": 0,
+    "explanation": "La Banque nationale suisse détient le monopole d'émission des billets de banque en Suisse.",
+    "source": "Banque nationale suisse",
+    "difficulty": 1
+  },
+  {
+    "id": "act-068",
+    "category": "actu",
+    "question": "Dans quelle ville se trouve le siège de l'OTAN ?",
+    "answers": ["Genève", "Washington", "Strasbourg", "Bruxelles"],
+    "correctIndex": 3,
+    "explanation": "Le siège a quitté Paris pour Bruxelles en 1967, après la décision de la France, en 1966, de quitter le commandement militaire intégré de l'Alliance.",
+    "source": "OTAN",
+    "difficulty": 2
+  },
+  {
+    "id": "act-069",
+    "category": "actu",
+    "question": "Quel pays est devenu le 21e membre de la zone euro le 1er janvier 2026 ?",
+    "answers": ["La Roumanie", "La Croatie", "La Bulgarie", "La Pologne"],
+    "correctIndex": 2,
+    "explanation": "Le taux de conversion a été fixé à 1,95583 lev pour 1 euro. Après un mois de double circulation, l'euro a seul cours légal depuis le 1er février 2026.",
+    "source": "Banque de France",
+    "difficulty": 2
+  },
+  {
+    "id": "act-070",
+    "category": "actu",
+    "question": "Dans quelle ville se tiennent les sessions plénières mensuelles du Parlement européen ?",
+    "answers": ["Bruxelles", "Luxembourg", "Strasbourg", "Francfort"],
+    "correctIndex": 2,
+    "explanation": "Les députés y siègent environ quatre jours par mois, au bâtiment Louise-Weiss. Les commissions et groupes politiques travaillent surtout à Bruxelles.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "act-071",
+    "category": "actu",
+    "question": "Quelle organisation est devenue membre permanent du G20 en septembre 2023 ?",
+    "answers": ["L'ASEAN", "L'Union africaine", "Le Mercosur", "La Ligue arabe"],
+    "correctIndex": 1,
+    "explanation": "Annoncée au sommet de New Delhi, cette adhésion en fait la deuxième organisation régionale membre permanent du G20, après l'Union européenne.",
+    "source": "Forum économique mondial",
+    "difficulty": 2
+  },
+  {
+    "id": "act-072",
+    "category": "actu",
+    "question": "Dans quelle ville siège la Cour internationale de justice, principal organe judiciaire de l'ONU ?",
+    "answers": ["La Haye", "Genève", "New York", "Strasbourg"],
+    "correctIndex": 0,
+    "explanation": "Instituée en 1945 par la Charte des Nations unies, elle siège au Palais de la Paix et règle les différends juridiques entre États.",
+    "source": "Cour internationale de justice",
+    "difficulty": 3
+  },
+  {
+    "id": "act-073",
+    "category": "actu",
+    "question": "En 2025, qui était secrétaire générale de l'Organisation internationale de la Francophonie ?",
+    "answers": ["Michaëlle Jean", "Ngozi Okonjo-Iweala", "Amina Mohammed", "Louise Mushikiwabo"],
+    "correctIndex": 3,
+    "explanation": "Ancienne ministre des Affaires étrangères du Rwanda, elle dirige l'OIF depuis janvier 2019 et a été réélue en 2022 au sommet de Djerba.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "div-064",
+    "category": "divers",
+    "question": "Combien d'étoiles figurent sur le drapeau des États-Unis ?",
+    "answers": ["13", "51", "48", "50"],
+    "correctIndex": 3,
+    "explanation": "Chaque étoile représente un État, et les 13 bandes rappellent les treize colonies fondatrices. La version à 50 étoiles date de 1960, après l'entrée d'Hawaï.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-065",
+    "category": "divers",
+    "question": "Quelle est la monnaie du Royaume-Uni ?",
+    "answers": ["L'euro", "Le dollar", "La livre sterling", "La couronne"],
+    "correctIndex": 2,
+    "explanation": "Son code est GBP. Elle est divisée en 100 pence depuis le « Decimal Day » du 15 février 1971.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-066",
+    "category": "divers",
+    "question": "Quelles sont les couleurs du drapeau de la Belgique ?",
+    "answers": ["Bleu, blanc et rouge", "Noir, jaune et rouge", "Vert, blanc et rouge", "Bleu, jaune et rouge"],
+    "correctIndex": 1,
+    "explanation": "Ses trois bandes verticales, noir côté hampe, reprennent les couleurs du duché de Brabant : un lion d'or sur fond noir, griffé et lampassé de rouge.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-067",
+    "category": "divers",
+    "question": "Au Canada, comment surnomme-t-on la pièce de 1 dollar ?",
+    "answers": ["Le huard", "Le castor", "L'érable", "L'orignal"],
+    "correctIndex": 0,
+    "explanation": "Elle représente un plongeon huard, un oiseau aquatique, d'où son surnom anglais « loonie ». Elle a remplacé le billet de 1 dollar en 1987.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-068",
+    "category": "divers",
+    "question": "Quel pays possède le seul drapeau national qui n'est ni rectangulaire ni carré ?",
+    "answers": ["Le Népal", "Le Bhoutan", "Le Sri Lanka", "Le Laos"],
+    "correctIndex": 0,
+    "explanation": "Il est formé de deux fanions triangulaires superposés, ornés de la Lune et du Soleil, qui évoquent notamment l'Himalaya.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-069",
+    "category": "divers",
+    "question": "Combien mesure exactement un pouce ?",
+    "answers": ["2,45 cm", "3 cm", "2,5 cm", "2,54 cm"],
+    "correctIndex": 3,
+    "explanation": "Depuis un accord international de 1959, le pouce vaut exactement 2,54 cm. Un pied compte 12 pouces.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-070",
+    "category": "divers",
+    "question": "Quel pays a un drapeau carré, rouge à croix blanche ?",
+    "answers": ["Le Danemark", "L'Autriche", "La Suisse", "Malte"],
+    "correctIndex": 2,
+    "explanation": "Contrairement à la plupart des drapeaux nationaux, le drapeau suisse est carré, et sa forme est protégée par la loi.",
+    "source": "Wikipédia",
+    "difficulty": 1
+  },
+  {
+    "id": "div-071",
+    "category": "divers",
+    "question": "Quelle est la monnaie du Maroc ?",
+    "answers": ["Le dinar", "Le dirham", "La livre", "Le riyal"],
+    "correctIndex": 1,
+    "explanation": "Émis par Bank Al-Maghrib et divisé en 100 centimes, le dirham a été rétabli en 1959, après l'indépendance, à la place du franc marocain.",
+    "source": "Wikipédia",
+    "difficulty": 2
+  },
+  {
+    "id": "div-072",
+    "category": "divers",
+    "question": "Combien de litres contient environ un gallon américain ?",
+    "answers": ["4,5 L", "3,8 L", "2,5 L", "5 L"],
+    "correctIndex": 1,
+    "explanation": "Le gallon américain vaut exactement 3,785 411 784 litres, alors que le gallon impérial britannique en vaut 4,546 09.",
+    "source": "Wikipédia",
+    "difficulty": 3
+  },
+  {
+    "id": "div-073",
+    "category": "divers",
+    "question": "Quelle est la monnaie officielle d'Haïti ?",
+    "answers": ["La gourde", "Le peso", "Le colón", "Le balboa"],
+    "correctIndex": 0,
+    "explanation": "Divisée en 100 centimes (code HTG), la gourde est la monnaie officielle d'Haïti depuis 1813, où elle a remplacé la livre haïtienne.",
+    "source": "Wikipédia",
+    "difficulty": 3
   }
 ]
