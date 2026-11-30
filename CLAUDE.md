@@ -9,7 +9,7 @@ Développeur : Fares Haouari (full stack, à l'aise en React/Node/Flutter). Proj
 - Mobile : **Flutter** (une seule base de code iOS + Android), dev sous VS Code, Mac
 - Back-end : **Supabase** région Paris (auth, questions, classement) — voir `docs/decisions/0001-backend.md`
 - Pubs : Google AdMob (`google_mobile_ads`) + consentement UMP (RGPD) + ATT sur iOS
-- Achat "sans pub" : RevenueCat ou achats natifs (StoreKit / Play Billing)
+- Achat "sans pub" : RevenueCat (achat unique non consommable), voir `docs/decisions/0002-sans-pub.md`
 - Analytics : PostHog ou Firebase Analytics
 
 ## Fonctionnalités MVP
@@ -40,7 +40,7 @@ Après publication : ligues hebdo (groupes de 30, montée/descente), badges (voi
 ## Monétisation
 - Bannière sur l'accueil et les résultats ; interstitiel entre deux quiz, jamais pendant un quiz, fréquence plafonnée
 - Pub récompensée facultative (choisie par le joueur) pour obtenir un gel de série
-- Option "Supprimer les pubs" (achat unique ou abonnement : à trancher, prix à définir)
+- Option "Supprimer les pubs" : achat unique à 3,99 € (ADR 0002)
 - Consentement avant toute pub personnalisée
 
 ## Contenu
@@ -71,9 +71,9 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
   - `source` : libellé court sans URL, révélé seulement après la réponse
   - Défi n° 1 = jour de publication (`challengeStartDay`, à ajuster avant la sortie)
   - Non-répétition des questions : étape 2, après 500+ questions
+- « Sans pub » (2026-11-30, ADR 0002) : achat unique non consommable à 3,99 €, RevenueCat, droit vérifié côté Supabase ; partage familial Apple désactivé au lancement
 
 ## Questions ouvertes
-- "Sans pub" : achat unique ou abonnement, et prix
 - Analytics : PostHog (UE) ou Firebase Analytics
 - Google Play : un compte personnel récent exige en général un test fermé avant publication (vérifier les conditions actuelles)
 
