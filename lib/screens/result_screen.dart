@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import '../engagement/paris_day.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -127,7 +128,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final perfect = outcome.xp.perfect;
     // Jour figé au début du quiz (jour serveur pour le défi), pas
     // aujourd'hui : un quiz fini après minuit garde son jour.
-    final day = s.day ?? dayOf(ref.watch(clockProvider)());
+    final day = s.day ?? parisDayOf(ref.watch(clockProvider)());
     final animate = !context.reduceMotion;
 
     return PopScope(

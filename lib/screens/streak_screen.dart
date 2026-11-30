@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../engagement/paris_day.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -137,7 +138,8 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
                           onPressed: () => launchQuiz(
                             context,
                             ref,
-                            category: progress.challengePlayedOn(today)
+                            category: progress.challengePlayedOn(
+                                    parisDayOf(ref.read(clockProvider)()))
                                 ? mixCategory
                                 : null,
                             replace: true,

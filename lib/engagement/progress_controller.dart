@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'paris_day.dart';
 import '../data/progress_repository.dart';
 import '../models/player_progress.dart';
 import 'dates.dart';
@@ -47,8 +48,10 @@ class QuizOutcome {
   required bool isDailyChallenge,
   required int score,
   required int total,
+  DateTime? challengeDay,
 }) {
   final today = dayOf(now);
+  final cDay = dayOf(challengeDay ?? parisDayOf(now));
   final played = recordQuizPlayed(p.streak, today);
   final quizzesBefore = p.quizzesOn(today);
   final quizzesToday = quizzesBefore + 1;
@@ -59,9 +62,9 @@ class QuizOutcome {
     quizzesDay: today,
     quizzesCount: quizzesToday,
   );
-  if (isDailyChallenge && !p.challengePlayedOn(today)) {
+  if (isDailyChallenge && !p.challengePlayedOn(cDay)) {
     next = next.copyWith(
-      challengeDay: today,
+      challengeDay: cDay,
       challengeScore: score,
       challengeTotal: total,
     );
@@ -147,6 +150,7 @@ class ProgressController extends Notifier<PlayerProgress> {
     required bool isDailyChallenge,
     required int score,
     required int total,
+    DateTime? challengeDay,
   }) {
     final result = applyQuizCompleted(
       state,
@@ -155,6 +159,7 @@ class ProgressController extends Notifier<PlayerProgress> {
       isDailyChallenge: isDailyChallenge,
       score: score,
       total: total,
+      challengeDay: challengeDay,
     );
     _set(result.progress);
     return result.outcome;
@@ -164,7 +169,7 @@ class ProgressController extends Notifier<PlayerProgress> {
   /// effacé) : l'accueil l'affiche comme joué, avec le score s'il est connu.
   /// XP, série et compteur du jour viennent du sync avec le serveur.
   void markChallengePlayed({int? score, int? total}) {
-    final today = dayOf(_now());
+    final today = parisDayOf(_now());
     if (state.challengePlayedOn(today)) return;
     _set(state.copyWith(
       challengeDay: today,

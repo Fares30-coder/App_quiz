@@ -62,6 +62,21 @@ void main() {
       expect(again.progress.challengeScore, 7);
     });
 
+    test('défi du jour : jour du serveur (Paris) gardé, pas le jour local',
+        () {
+      final paris = DateTime(2026, 11, 26);
+      final r = applyQuizCompleted(const PlayerProgress(), xpOf(6),
+          now: now,
+          isDailyChallenge: true,
+          score: 6,
+          total: 10,
+          challengeDay: paris);
+      expect(r.progress.challengePlayedOn(paris), isTrue);
+      expect(r.progress.challengePlayedOn(today), isFalse);
+      // Série et objectif restent sur le jour local.
+      expect(r.progress.quizzesOn(today), 1);
+    });
+
     test('le compteur de quiz repart à 0 le lendemain', () {
       final p = PlayerProgress(quizzesDay: addDays(today, -1), quizzesCount: 3);
       expect(p.quizzesOn(today), 0);
