@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quizzeo/ads/ad_load.dart';
 import 'package:quizzeo/ads/banner_ads.dart';
 import 'package:quizzeo/ads/consent_service.dart';
 import 'package:quizzeo/theme/app_theme.dart';

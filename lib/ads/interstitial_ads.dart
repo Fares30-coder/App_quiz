@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../engagement/progress_controller.dart';
 import '../quiz/quiz_controller.dart';
+import 'ad_load.dart';
 import 'ad_unit_id.dart';
 import 'banner_ads.dart';
 import 'consent_service.dart';
@@ -69,18 +70,30 @@ class GoogleInterstitialLoader implements InterstitialLoader {
   @override
   Future<LoadedInterstitial?> load() {
     final done = Completer<LoadedInterstitial?>();
-    InterstitialAd.load(
-      adUnitId: interstitialAdUnitId(),
-      request: const AdRequest(),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) => done.complete(_GoogleInterstitial(ad)),
-        onAdFailedToLoad: (error) {
-          if (kDebugMode) debugPrint('Interstitiel non chargé : $error');
-          done.complete(null);
-        },
+    // Rien à libérer au délai : la pub n'existe qu'à onAdLoaded, qui libère
+    // elle-même une pub arrivée trop tard.
+    return awaitAdLoad(
+      done,
+      () => InterstitialAd.load(
+        adUnitId: interstitialAdUnitId(),
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdLoaded: (ad) {
+            if (done.isCompleted) {
+              ad.dispose();
+              return;
+            }
+            done.complete(_GoogleInterstitial(ad));
+          },
+          onAdFailedToLoad: (error) {
+            if (done.isCompleted) return;
+            if (kDebugMode) debugPrint('Interstitiel non chargé : $error');
+            done.complete(null);
+          },
+        ),
       ),
+      () {},
     );
-    return done.future;
   }
 }
 
@@ -160,6 +173,14 @@ class InterstitialController extends Notifier<bool> {
     ref.listen<bool>(interstitialAllowedProvider, (_, allowed) {
       allowed ? _load() : _release();
     }, fireImmediately: true);
+    // Choix de confidentialité modifiés : la pub préchargée suivait l'ancien
+    // consentement, on la remplace.
+    ref.listen<int>(consentChoicesVersionProvider, (_, __) {
+      if (_showing) return;
+      _release();
+      _failedAt = null;
+      _load();
+    });
     // Quiz terminé (pas un abandon) : résultat qui apparaît.
     ref.listen<QuizOutcome?>(quizControllerProvider.select((s) => s.outcome),
         (previous, next) {

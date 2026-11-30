@@ -250,7 +250,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"$CONFIGURATION\" = \"Release\" ]; then\n  case \"$ADMOB_APP_ID\" in\n    *3940256099942544*)\n      echo \"error: App ID AdMob de test en Release (voir README, AdMob : ios/Flutter/Admob.xcconfig)\"\n      exit 1\n      ;;\n  esac\nfi\n";
+			shellScript = "case \"$CONFIGURATION\" in\n  Release*)\n    case \"$ADMOB_APP_ID\" in\n      *3940256099942544*)\n        echo \"error: App ID AdMob de test en Release (voir README, AdMob : ios/Flutter/Admob.xcconfig)\"\n        exit 1\n        ;;\n    esac\n    ;;\nesac\n";
 		};
 		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
 			isa = PBXShellScriptBuildPhase;

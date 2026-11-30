@@ -58,6 +58,7 @@ class FakeInterstitialLoader implements InterstitialLoader {
 
 final _ready = StateProvider<bool>((ref) => false);
 final _removed = StateProvider<bool>((ref) => false);
+final _choices = StateProvider<int>((ref) => 0);
 
 /// Laisse passer les `await` des faux chargements.
 Future<void> settle() async {
@@ -80,6 +81,7 @@ class Harness {
       adsReadyProvider.overrideWith((ref) => ref.watch(_ready)),
       adsRemovedProvider.overrideWith((ref) => ref.watch(_removed)),
       interstitialLoaderProvider.overrideWithValue(loader),
+      consentChoicesVersionProvider.overrideWith((ref) => ref.watch(_choices)),
       clockProvider.overrideWithValue(() => now),
     ]);
     container.read(_ready.notifier).state = ready;
@@ -98,6 +100,7 @@ class Harness {
 
   set ready(bool value) => container.read(_ready.notifier).state = value;
   set removed(bool value) => container.read(_removed.notifier).state = value;
+  void changeChoices() => container.read(_choices.notifier).state++;
 
   void completeQuizzes(int n) {
     for (var i = 0; i < n; i++) {
@@ -231,6 +234,20 @@ void main() {
   });
 
   group('InterstitialController', () {
+    test('choix de confidentialité modifiés : pub préchargée remplacée',
+        () async {
+      final h = harness();
+      await settle();
+      expect(h.loader.loads, 1);
+      final first = h.loader.ads.single;
+
+      h.changeChoices();
+      await settle();
+      expect(first.disposed, isTrue);
+      expect(h.loader.loads, 2);
+      expect(h.loaded, isTrue);
+    });
+
     test('sans consentement : aucune requête à la régie', () async {
       final h = harness(ready: false);
       await settle();

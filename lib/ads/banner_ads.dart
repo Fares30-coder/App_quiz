@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'ad_load.dart';
 import 'ad_unit_id.dart';
 import 'consent_service.dart';
 
@@ -84,39 +85,16 @@ class GoogleBannerLoader implements BannerLoader {
           if (!done.isCompleted) done.complete(_GoogleBanner(ad as BannerAd));
         },
         onAdFailedToLoad: (ad, error) {
+          // Après le délai, la pub a déjà été libérée par awaitAdLoad.
+          if (done.isCompleted) return;
           ad.dispose();
           if (kDebugMode) debugPrint('Bannière non chargée : $error');
-          if (!done.isCompleted) done.complete(null);
+          done.complete(null);
         },
       ),
     );
     return awaitAdLoad(done, ad.load, ad.dispose);
   }
-}
-
-/// Au-delà, un chargement de pub est abandonné (SDK sans réponse).
-const adLoadTimeout = Duration(seconds: 30);
-
-/// Lance [load] et attend [done], complété par les callbacks du SDK.
-/// `null` si [load] lève ou si rien n'arrive avant [timeout] : la pub est
-/// alors libérée par [dispose]. Les callbacks doivent ignorer une réponse
-/// tardive (`done.isCompleted`). Même règle pour les pubs de T22.
-Future<T?> awaitAdLoad<T>(
-  Completer<T?> done,
-  Future<void> Function() load,
-  void Function() dispose, {
-  Duration timeout = adLoadTimeout,
-}) {
-  void giveUp(String reason) {
-    if (done.isCompleted) return;
-    if (kDebugMode) debugPrint('Pub non chargée : $reason');
-    dispose();
-    done.complete(null);
-  }
-
-  final timer = Timer(timeout, () => giveUp('délai dépassé'));
-  Future<void>.sync(load).catchError((Object e) => giveUp('$e'));
-  return done.future.whenComplete(timer.cancel);
 }
 
 class _GoogleBanner implements LoadedBanner {
