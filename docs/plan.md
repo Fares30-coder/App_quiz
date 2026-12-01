@@ -79,7 +79,7 @@ Fait hors plan initial (top 3 de différenciation, `marketing/strategie-produit.
 
 | # | Statut | Tâche | Objectif | Livrable / critère de fin | Dépend de | Agent(s) | Sécu | Taille |
 |---|---|---|---|---|---|---|---|---|
-| T31 | à faire | Lancer TikTok « Tu as X/10 ? » | Construire une audience avant la sortie | Compte créé (nom réservé aussi sur Instagram) ; 10 scripts prêts ; rythme tenu de 3 vidéos/semaine pendant 4 semaines ; questions tirées du **lot hors ligne ou de questions retirées**, jamais du lot serveur actif | — | scripts-tiktok, marketing-design | non | M (continu) |
+| T31 | en cours (PR « T31 ») : `marketing/tiktok/lot-01.md`, 10 scripts « Tu as X/5 ? » (50 questions du lot hors ligne, toutes différentes), calendrier 4 semaines et checklist de tournage. **Reste (Fares)** : comptes TikTok et Instagram, tournage et rythme de 3 vidéos/semaine | Lancer TikTok « Tu as X/5 ? » | Construire une audience avant la sortie | Compte créé (nom réservé aussi sur Instagram) ; 10 scripts prêts ; rythme tenu de 3 vidéos/semaine pendant 4 semaines ; questions tirées du **lot hors ligne ou de questions retirées**, jamais du lot serveur actif | — | scripts-tiktok, marketing-design | non | M (continu) |
 
 ## Après publication (nice to have)
 

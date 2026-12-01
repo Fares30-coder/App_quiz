@@ -42,7 +42,7 @@ Chaque question est un objet :
 - Pas de doublon : vérifier avec Grep que la question (ou le même fait) n'existe pas déjà.
 - Éviter les faits qui vieillissent vite (records, « actuel président »…) sauf en catégorie actu, et alors dater la question (« En 2025, … »).
 - Vérifier chaque fait avec WebSearch si tu as le moindre doute ; sinon ne pas l'écrire.
-- Ton accessible, adapté à des vidéos TikTok « Tu as X/10 ? ».
+- Ton accessible, adapté à des vidéos TikTok « Tu as X/5 ? ».
 
 ## Après ajout
 1. Régénérer le seed (`dart run tool/generate_seed.dart`), puis lancer `flutter test test/questions_test.dart` et corriger jusqu'à ce que ça passe.
