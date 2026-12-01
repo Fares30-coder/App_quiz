@@ -29,7 +29,8 @@
     <li>Ta progression (XP, série, scores) est hébergée en France, à Paris.</li>
     <li>Les autres joueurs ne voient que ton pseudo et ton XP de la semaine, dans le classement.</li>
     <li>La pub personnalisée n'est utilisée que si tu l'acceptes. Tu peux changer d'avis à tout moment.</li>
-    <li>Pas de localisation, pas de contacts, pas de mesure d'audience.</li>
+    <li>Pas de localisation, pas de contacts.</li>
+    <li>Une mesure d'audience anonyme et des rapports de plantage, hébergés dans l'Union européenne, que tu peux couper dans Profil.</li>
   </ul>
 </div>
 
@@ -109,6 +110,18 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
       <td>Intérêt légitime (sécurité du service)</td>
       <td>7 jours (offre Pro de Supabase ; 1 jour en offre gratuite), puis effacés automatiquement</td>
     </tr>
+    <tr>
+      <td><strong>Mesure d'audience</strong> (PostHog) : identifiant aléatoire propre à l'installation de l'app (jamais lié à ton compte), ouverture de l'app, début et fin de quiz (mode, catégorie, score), jour de série validé, achat « sans pub » ; modèle, fabricant et version du système du téléphone, langue, fuseau horaire, taille d'écran, type de connexion (wifi ou mobile), version de l'app, identifiant de session. Ni pseudo, ni compte, ni localisation (l'adresse IP n'est pas conservée)</td>
+      <td>Statistiques anonymes de fréquentation : combien de joueurs reviennent, quels modes sont joués, pour améliorer l'app</td>
+      <td>Mesure d'audience exemptée de consentement (art. 82 de la loi Informatique et Libertés, lignes directrices de la CNIL) ; tu peux t'y opposer à tout moment : <strong>Profil → Statistiques anonymes</strong></td>
+      <td>13 mois maximum</td>
+    </tr>
+    <tr>
+      <td><strong>Rapports de plantage</strong> (Sentry) : type d'erreur et pile d'appels (sans le message d'erreur), modèle, fabricant et version du système du téléphone, langue, fuseau horaire, mémoire et stockage disponibles, version de l'app, identifiant aléatoire de l'installation, sessions d'utilisation (début, fin, plantage ou non). Ni pseudo, ni compte, ni capture d'écran</td>
+      <td>Corriger les plantages et les erreurs</td>
+      <td>Nécessaire au bon fonctionnement et à la sécurité de l'app (intérêt légitime, art. 6.1.f RGPD) ; tu peux t'y opposer avec le même réglage : <strong>Profil → Statistiques anonymes</strong></td>
+      <td>90 jours maximum, puis effacés automatiquement</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -153,7 +166,7 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
 <h2>7. Ce que Pigé ne fait pas</h2>
 <ul>
   <li>Pas de localisation, pas d'accès à tes contacts, ton micro ou ta caméra.</li>
-  <li>Pas de mesure d'audience ni d'outil de suivi d'utilisation pour l'instant.</li>
+  <li>Pas de suivi de ton utilisation à des fins publicitaires en dehors de la pub elle-même (section 5) : la mesure d'audience sert seulement à des statistiques anonymes, n'est partagée avec personne et n'est jamais reliée à ton compte.</li>
   <li>Pas de vente de tes données contre de l'argent. Au sens de certaines lois américaines (Californie notamment), la pub personnalisée peut toutefois être considérée comme une « vente » ou un « partage » de données : tu peux la refuser comme indiqué en section 5.</li>
 </ul>
 <p>Si l'un de ces points change, cette politique sera mise à jour avant.</p>
@@ -165,7 +178,10 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
   <li><strong>RevenueCat, Inc.</strong> (États-Unis) : gestion de l'achat « sans pub » (vérification auprès d'Apple ou de Google, restauration). RevenueCat agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne pour le transfert vers les États-Unis. Il ne reçoit ni ton nom, ni ton e-mail, ni tes moyens de paiement.</li>
   <li><strong>Apple</strong> (App Store) et <strong>Google</strong> (Google Play) : paiement de l'achat « sans pub », selon leurs propres politiques de confidentialité ; Pigé ne voit jamais tes coordonnées bancaires.</li>
   <li><strong>Cloudflare, Inc.</strong> : hébergement de ce site web uniquement (pas de l'app) ; Cloudflare traite ton adresse IP pour afficher ce site et le protéger des attaques.</li>
+  <li><strong>PostHog, Inc.</strong> (États-Unis) : mesure d'audience, hébergée dans l'Union européenne (Francfort, Allemagne). PostHog agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne.</li>
+  <li><strong>Functional Software, Inc.</strong> (Sentry, États-Unis) : rapports de plantage, hébergés dans l'Union européenne (Francfort, Allemagne). Sentry agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne.</li>
 </ul>
+<p>PostHog et Sentry sont aussi des sociétés américaines, soumises au CLOUD Act décrit ci-dessous ; les données qu'elles reçoivent ne permettent pas de t'identifier directement.</p>
 <p><strong>CLOUD Act</strong> : Supabase fait partie d'un groupe américain, et RevenueCat est une société américaine. La loi américaine (CLOUD Act) peut obliger une telle société à remettre des données aux autorités américaines, même si elles sont stockées en Europe. Pour limiter ce risque, Pigé collecte le moins de données possible : ni e-mail, ni nom, ni contact.</p>
 
 <h2>9. Sécurité</h2>

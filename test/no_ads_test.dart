@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quizzeo/ads/banner_ads.dart';
 import 'package:quizzeo/ads/consent_service.dart';
+import 'package:quizzeo/analytics/analytics.dart';
 import 'package:quizzeo/backend/auth_service.dart';
 import 'package:quizzeo/data/progress_repository.dart';
 import 'package:quizzeo/purchases/no_ads_controller.dart';
@@ -12,6 +13,8 @@ import 'package:quizzeo/purchases/purchase_backend.dart';
 import 'package:quizzeo/screens/no_ads_screen.dart';
 import 'package:quizzeo/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fakes.dart';
 
 /// Faux SDK d'achat : droit en mémoire, résultat d'achat réglable.
 class FakePurchaseBackend implements PurchaseBackend {
@@ -72,6 +75,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late FakePurchaseBackend backend;
+  late FakeAnalyticsBackend analytics;
 
   Future<ProviderContainer> container({
     String? key = 'appl_test',
@@ -85,6 +89,7 @@ void main() {
       revenueCatKeyProvider.overrideWithValue(key),
       authUserIdProvider.overrideWithValue(userId),
       adsReadyProvider.overrideWithValue(true),
+      analyticsBackendProvider.overrideWithValue(analytics),
     ]);
     addTearDown(c.dispose);
     c.listen(noAdsControllerProvider, (_, __) {});
@@ -92,7 +97,10 @@ void main() {
     return c;
   }
 
-  setUp(() => backend = FakePurchaseBackend());
+  setUp(() {
+    backend = FakePurchaseBackend();
+    analytics = FakeAnalyticsBackend();
+  });
 
   group('clé RevenueCat', () {
     test('clé publique de la bonne plateforme seulement', () {
@@ -187,6 +195,8 @@ void main() {
       expect(outcome, PurchaseOutcome.success);
       expect(c.read(adsRemovedProvider), isTrue);
       expect(c.read(noAdsControllerProvider).busy, isFalse);
+      expect(analytics.names, ['purchase']);
+      expect(analytics.events.single.$2, {'product': 'sans_pub'});
     });
 
     test('achat annulé : pubs gardées', () async {
@@ -194,6 +204,7 @@ void main() {
       final c = await container();
       await c.read(noAdsControllerProvider.notifier).purchase();
       expect(c.read(adsRemovedProvider), isFalse);
+      expect(analytics.events, isEmpty, reason: 'achat annulé : rien mesuré');
     });
 
     test('double appui : un seul achat', () async {

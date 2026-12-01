@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ads/banner_ads.dart';
+import 'analytics/analytics.dart';
+import 'analytics/crash_reports.dart';
 import 'ads/consent_service.dart';
 import 'ads/interstitial_ads.dart';
 import 'ads/rewarded_ads.dart';
@@ -41,27 +43,40 @@ Future<void> main() async {
   final initialSession = supabase?.auth.currentSession;
   // Préchargement en arrière-plan : ne retarde pas le démarrage.
   final sounds = AudioplayersSoundService()..preload();
-  runApp(
-    ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        soundServiceProvider.overrideWithValue(sounds),
-        supabaseClientProvider.overrideWithValue(supabase),
-        sessionStorageProvider.overrideWithValue(sessionStorage),
-        initialSessionProvider.overrideWithValue(initialSession),
-        // Pubs : rien n'est appelé avant le consentement (ConsentController).
-        adsPlatformProvider.overrideWithValue(GoogleAdsPlatform()),
-        // Bannières : chargées seulement si `bannerAllowedProvider` (AdSlot).
-        bannerLoaderProvider.overrideWithValue(const GoogleBannerLoader()),
-        // Interstitiel : préchargé seulement si `interstitialAllowedProvider`.
-        interstitialLoaderProvider
-            .overrideWithValue(const GoogleInterstitialLoader()),
-        // Pub récompensée (gel) : chargée seulement à l'ouverture de l'offre.
-        rewardedLoaderProvider.overrideWithValue(const GoogleRewardedLoader()),
-      ],
-      child: const QuizzeoApp(),
-    ),
-  );
+  // Mesure d'audience et plantages (UE) : rien sans clé, rien si le joueur a
+  // coupé « Statistiques anonymes » (voir lib/analytics/).
+  final analyticsEnabled = analyticsEnabledIn(prefs);
+  const analytics =
+      postHogApiKey == '' ? NoopAnalyticsBackend() : PostHogAnalyticsBackend();
+  if (analytics is PostHogAnalyticsBackend) {
+    await PostHogAnalyticsBackend.setup(enabled: analyticsEnabled);
+  }
+  await CrashReports.run(
+      enabled: analyticsEnabled,
+      () => runApp(
+            ProviderScope(
+              overrides: [
+                sharedPreferencesProvider.overrideWithValue(prefs),
+                soundServiceProvider.overrideWithValue(sounds),
+                supabaseClientProvider.overrideWithValue(supabase),
+                sessionStorageProvider.overrideWithValue(sessionStorage),
+                initialSessionProvider.overrideWithValue(initialSession),
+                // Pubs : rien n'est appelé avant le consentement (ConsentController).
+                adsPlatformProvider.overrideWithValue(GoogleAdsPlatform()),
+                // Bannières : chargées seulement si `bannerAllowedProvider` (AdSlot).
+                bannerLoaderProvider
+                    .overrideWithValue(const GoogleBannerLoader()),
+                // Interstitiel : préchargé seulement si `interstitialAllowedProvider`.
+                interstitialLoaderProvider
+                    .overrideWithValue(const GoogleInterstitialLoader()),
+                // Pub récompensée (gel) : chargée seulement à l'ouverture de l'offre.
+                rewardedLoaderProvider
+                    .overrideWithValue(const GoogleRewardedLoader()),
+                analyticsBackendProvider.overrideWithValue(analytics),
+              ],
+              child: const QuizzeoApp(),
+            ),
+          ));
 }
 
 class QuizzeoApp extends ConsumerWidget {

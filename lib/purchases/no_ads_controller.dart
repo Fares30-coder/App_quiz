@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../analytics/analytics.dart';
 import '../backend/auth_service.dart';
 import '../data/progress_repository.dart';
 import '../engagement/progress_sync.dart';
@@ -127,6 +128,11 @@ class NoAdsController extends Notifier<NoAdsState> {
     state = state.copyWith(busy: true);
     try {
       final outcome = await _backend.purchase();
+      if (outcome == PurchaseOutcome.success) {
+        ref
+            .read(analyticsProvider)
+            .track(AnalyticsEvent.purchase, {'product': 'sans_pub'});
+      }
       if (generation != _generation) return outcome;
       if (outcome == PurchaseOutcome.success) {
         state = state.copyWith(purchased: true);

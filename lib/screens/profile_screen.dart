@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ads/banner_ads.dart';
 import '../ads/consent_service.dart';
+import '../analytics/analytics.dart';
 import '../backend/account_deletion.dart';
 import '../engagement/dates.dart';
 import '../engagement/progress_controller.dart';
@@ -151,6 +152,15 @@ class ProfileScreen extends ConsumerWidget {
                   onChanged: ref
                       .read(progressControllerProvider.notifier)
                       .setSoundEnabled,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(Icons.insights_outlined),
+                  title: const Text('Statistiques anonymes'),
+                  subtitle: const Text(
+                      'Mesure d\'audience et rapports de plantage, sans compte ni pub'),
+                  value: ref.watch(analyticsEnabledProvider),
+                  onChanged: ref.read(analyticsEnabledProvider.notifier).set,
                 ),
               ],
             ),

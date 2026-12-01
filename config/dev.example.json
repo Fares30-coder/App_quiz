@@ -2,5 +2,7 @@
   "SUPABASE_URL": "https://votre-ref-projet.supabase.co",
   "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_remplacer_par_la_cle_publique",
   "REVENUECAT_IOS_KEY": "appl_remplacer_par_la_cle_publique_ios",
-  "REVENUECAT_ANDROID_KEY": "goog_remplacer_par_la_cle_publique_android"
+  "REVENUECAT_ANDROID_KEY": "goog_remplacer_par_la_cle_publique_android",
+  "POSTHOG_API_KEY": "phc_remplacer_par_la_cle_du_projet_ue",
+  "SENTRY_DSN": "https://remplacer@o0.ingest.de.sentry.io/0"
 }
