@@ -473,7 +473,8 @@ repéré ou masqué).
 
 Procédure (chaque semaine avec le tri des signalements, ou si un score
 paraît anormal), dans le SQL Editor du Dashboard ou avec
-`supabase db query --remote` :
+`supabase db query --remote` (pas `--read-only` : le rôle lecture seule n'a
+pas le droit d'exécuter `suspicious_players`) :
 
 ```sql
 -- 1. Repérer (ajuster les seuils si besoin).
