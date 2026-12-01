@@ -29,8 +29,8 @@ anonymous sign-ins » activé ; limites de débit dans Authentication > Rate Lim
 
 ### Anti-abus des comptes anonymes (T14)
 
-Réglages du Dashboard (projet Paris, Authentication > Rate Limits), à
-vérifier avant le test fermé :
+Réglages du Dashboard (projet Paris, Authentication > Rate Limits),
+**faits** (vérifié le 2026-12-01) :
 
 | Limite | Valeur | Pourquoi |
 |---|---|---|
@@ -55,10 +55,24 @@ sinon (activité = création, connexion, rafraîchissement de session,
 dernier quiz). Jamais purgés : comptes liés à Apple/Google (T12, plus
 anonymes) et acheteurs « sans pub » (ligne dans `entitlements`). Données
 supprimées en cascade comme pour `delete_account()`, 5 000 comptes au
-plus par nuit. Côté app, une session refusée (compte purgé, ou
-toute erreur 4xx au rafraîchissement, d'où la limite relevée ci-dessus)
-est effacée et `AuthService` recrée un compte anonyme ; la progression affichée reste
-locale jusqu'au prochain quiz, puis repart de celle du nouveau compte.
+plus par nuit. Côté app (`AuthService`), quand le rafraîchissement de
+session est refusé, la dernière session connue est retentée : erreur
+passagère (429, réseau, 5xx) → compte gardé, session remise dans le
+stockage, mode local et nouvel essai au premier plan ou au lancement
+suivant ; autre refus (compte purgé : `refresh_token_not_found`,
+`session_not_found`, `user_not_found`…) → la session est effacée et un
+nouveau compte anonyme est créé ; la progression affichée reste locale
+jusqu'au prochain quiz, puis repart de celle du nouveau compte.
+
+Tri volontairement prudent : tout autre 4xx (page d'erreur d'un proxy,
+`refresh_token_already_used` hors de la fenêtre de réutilisation) compte
+comme définitif et recrée un compte. Suppression du compte pendant
+l'attente : la session est d'abord récupérée pour appeler `delete_account` ;
+compte introuvable (seulement `refresh_token_not_found`,
+`session_not_found`, `user_not_found`) → rien à supprimer sur le serveur ;
+sinon erreur « réessaie » et rien n'est effacé en local. La remise en
+stockage repose sur l'ordre des écouteurs (supabase_flutter avant
+`AuthService`) : à revérifier à chaque mise à jour de supabase_flutter.
 
 RevenueCat (Project settings > Restore behavior) : « Transfer to new App
 User ID », pour qu'un acheteur dont le webhook n'a pas abouti (pas de ligne
@@ -168,6 +182,28 @@ au plus 2 s de recherche par question) et 3 s avant le temps écoulé (une
 réponse donnée à 29 s sur un réseau lent reste valable). Un script ne voit
 plus qu'une question à la fois et ne peut plus chercher les réponses avant
 de jouer.
+
+Vérification réseau lent (T11, 2026-11-27) : simulateur iPhone 15 Pro (iOS,
+Xcode 27.2) + Network Link Conditioner sur le Mac, profil **3G** (~100 ms de
+délai, ~780 kbit/s), projet Supabase distant : réponses en moins de 10 s,
+**bonus rapidité accordé** par `submit_quiz`, aucun message de refus.
+Mesure (T11, 2026-12-01) : simulateur iPhone (Network Link Conditioner) et
+émulateur Android 14 (`-netspeed umts -netdelay umts`), réseau lent, projet
+distant, 20 réponses : délai réseau **médiane 111 ms, p95 279 ms, pire cas
+286 ms**, 0 bonus perdu. Tolérance de 2 s gardée. Même requête pendant le
+test fermé (T29) sur les sessions des testeurs, en remplaçant le filtre par
+la période voulue (`supabase db query --remote --read-only "…"`) :
+
+```sql
+-- Délai réseau par réponse = temps serveur - temps déclaré (sessions < 2 j).
+select count(*) as reponses,
+       percentile_cont(0.5)  within group (order by elapsed_ms - time_ms) as mediane_ms,
+       percentile_cont(0.95) within group (order by elapsed_ms - time_ms) as p95_ms,
+       max(elapsed_ms - time_ms) as pire_ms,
+       count(*) filter (where time_ms < 10000 and elapsed_ms > 12000) as bonus_perdus
+  from public.quiz_session_questions
+ where answered_at > now() - interval '1 hour' and time_ms < 30000;
+```
 
 Le serveur recalcule score, XP (barème de `CLAUDE.md`), série et gels
 (jour calendaire **Europe/Paris**), compteur du jour et `last_quiz_at`, puis
