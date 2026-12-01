@@ -181,6 +181,28 @@ réponse donnée à 29 s sur un réseau lent reste valable). Un script ne voit
 plus qu'une question à la fois et ne peut plus chercher les réponses avant
 de jouer.
 
+Vérification réseau lent (T11, 2026-11-27) : simulateur iPhone 15 Pro (iOS,
+Xcode 27.2) + Network Link Conditioner sur le Mac, profil **3G** (~100 ms de
+délai, ~780 kbit/s), projet Supabase distant : réponses en moins de 10 s,
+**bonus rapidité accordé** par `submit_quiz`, aucun message de refus.
+Mesure (T11, 2026-12-01) : simulateur iPhone (Network Link Conditioner) et
+émulateur Android 14 (`-netspeed umts -netdelay umts`), réseau lent, projet
+distant, 20 réponses : délai réseau **médiane 111 ms, p95 279 ms, pire cas
+286 ms**, 0 bonus perdu. Tolérance de 2 s gardée. Même requête pendant le
+test fermé (T29) sur les sessions des testeurs, en remplaçant le filtre par
+la période voulue (`supabase db query --remote --read-only "…"`) :
+
+```sql
+-- Délai réseau par réponse = temps serveur - temps déclaré (sessions < 2 j).
+select count(*) as reponses,
+       percentile_cont(0.5)  within group (order by elapsed_ms - time_ms) as mediane_ms,
+       percentile_cont(0.95) within group (order by elapsed_ms - time_ms) as p95_ms,
+       max(elapsed_ms - time_ms) as pire_ms,
+       count(*) filter (where time_ms < 10000 and elapsed_ms > 12000) as bonus_perdus
+  from public.quiz_session_questions
+ where answered_at > now() - interval '1 hour' and time_ms < 30000;
+```
+
 Le serveur recalcule score, XP (barème de `CLAUDE.md`), série et gels
 (jour calendaire **Europe/Paris**), compteur du jour et `last_quiz_at`, puis
 renvoie `{ score, total, xp_gained, xp_capped, duplicate, profile }`. Le
