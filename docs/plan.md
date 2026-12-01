@@ -6,7 +6,7 @@
 
 - **Date** : 2026-12-01 — `main` à jour, PR #1 à #59 mergées (sauf #31, docs/t11-reseau-lent, ouverte).
 - **Étape en cours** : **2 (back-end + comptes + classement)**, T1 à T7 et T10 faites, plus le top 3 de différenciation (partage sans spoiler, signalement, source, ancrage francophone). Migrations `question_reports` et `source_explication` appliquées en distant, seed exécuté.
-- **Reste en étape 2** : comptes (T12 liaison, T13 suppression : comptes anonymes faits, reste révocation Apple après T12 et page web), anti-abus (T14 et T15 faits ; reste les réglages manuels de T14), contenu (T16 fait : 560 questions en distant ; T17), petits correctifs (T9, T39, T40), non-répétition (T38 fait), tri des signalements (T41, continu).
+- **Reste en étape 2** : comptes (T12 liaison, T13 suppression : comptes anonymes faits, reste révocation Apple après T12 et page web), anti-abus (T14 et T15 faits ; reste les réglages manuels de T14), contenu (T16 fait : 560 questions en distant ; T17), petits correctifs (T39, T40 ; T9 fait), non-répétition (T38 fait), tri des signalements (T41, continu).
 - **Étape 3** : pubs faites et testées sur iPhone (T19 à T22, ID de test) ; restent les 6 vrais ID de bloc AdMob (Fares, injectés en T26), la décision « sans pub » (T18) puis l'achat (T23), et T24.
 - **Étape 1** : terminée (quiz local, série, XP, niveaux, objectif, sons, rappel, partage, app en français).
 - **Étape 5 (TikTok)** : pas commencée, à lancer maintenant en parallèle.
@@ -37,7 +37,7 @@ Fait hors plan initial (top 3 de différenciation, `marketing/strategie-produit.
 | # | Statut | Tâche | Objectif | Livrable / critère de fin | Dépend de | Agent(s) | Sécu | Taille |
 |---|---|---|---|---|---|---|---|---|
 | T8 | à faire | Comptes développeur **[MH]** | Ouvrir Apple Developer (99 $/an) et Google Play Console (25 $) | Comptes validés (identité vérifiée), bundle ID / applicationId réservés, contrat « apps payantes » Apple + profil marchand Google signés | Décision D5 | Fares (admin) | non | S (mais délais de validation de plusieurs jours) |
-| T9 | à faire | Bandeau « Mode local » | Rendre visible en debug que l'app tourne sans Supabase ; noter les pièges CLI | Bandeau affiché en debug seulement si config absente ; test widget ; `supabase/README.md` : `db query --remote -f supabase/seed.sql` pour un seed modifié, toujours `--remote` | — | dev-flutter, relecteur-code | non | S |
+| T9 | fait (PR #63) | Bandeau « Mode local » | Rendre visible en debug que l'app tourne sans Supabase ; noter les pièges CLI | Bandeau affiché en debug seulement si config absente ; test widget ; `supabase/README.md` : `db query --remote -f supabase/seed.sql` pour un seed modifié, toujours `--remote` | — | dev-flutter, relecteur-code | non | S |
 | T10 | fait (PR #22) | Série hors ligne préservée **[MH]** | Un quiz hors ligne qui valide la journée ne doit plus être écrasé par le profil serveur | RPC qui valide uniquement le jour (pas d'XP, pas de classement), appelée à la reconnexion ; test pgTAP + test Dart du scénario « hors ligne puis synchro » ; série intacte | — | dev-flutter | **oui** | M |
 | T11 | fait (2026-12-01 : iOS + Android en réseau lent, pire cas 286 ms, tolérance de 2 s gardée) | Bonus rapidité en 4G lente **[MH]** | Vérifier la tolérance de 2 s de `submit_quiz` sur réseau dégradé | Simulateur iOS + Network Link Conditioner, profils 3G **et** « Very Bad Network » (pertes de paquets), réponses données vers 8-9 s ; délai réseau (`elapsed_ms − time_ms`) lu en base, médiane et pire cas notés dans `supabase/README.md` ; émulateur Android en réseau lent ; tolérance ajustée si le pire cas dépasse ~1,5 s. Vrai téléphone : contrôle SQL sur les sessions des testeurs pendant le test fermé (après T8), pas bloquant pour T11 | — | dev-flutter | oui si tolérance modifiée | S |
 | T12 | à faire | Liaison compte anonyme → Apple / Google | Ne pas perdre la progression (changement de téléphone, réinstallation) | `linkIdentityWithIdToken` : Sign in with Apple (iOS), Google (iOS + Android) ; écran Profil « Sauvegarder ma progression » ; cas « identité déjà liée à un autre compte » géré ; tests | T8 (capability Sign in with Apple), D3 | dev-flutter | **oui** | L |
@@ -101,7 +101,7 @@ Priorité juste après la sortie (avant, l'agrégat n'a pas de sens : ~15 testeu
 ## Ordre recommandé et parallélisme
 
 Piste **dev** (séquentielle, une PR à la fois) :
-1. T9 → T39 + T40 (petits correctifs, sans dépendance externe ; T10 et T11 faits)
+1. T39 + T40 (petits correctifs, sans dépendance externe ; T9, T10 et T11 faits)
 2. ~~T19 → T20 → T21 → T22~~ fait (pubs avec ID de test, testées sur iPhone le 2026-11-30)
 3. T12 → T13 (dès que le compte Apple est actif)
 4. T14 → T15 → T38 (T38 dès que T16 atteint 500)
@@ -132,7 +132,7 @@ Compter au moins **3 semaines** entre le début de T29 et la sortie (14 jours de
 
 Fortement recommandé mais non bloquant côté stores : liaison Apple/Google (T12), analytics + plantages (T24), lot hors ligne dédié (T17).
 
-Nice to have : T9, T39, T40, T32 à T37, T43, T44.
+Nice to have : T39, T40, T32 à T37, T43, T44.
 
 ## Décisions ouvertes
 

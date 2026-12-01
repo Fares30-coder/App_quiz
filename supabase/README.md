@@ -12,7 +12,9 @@ Structure générée par le CLI Supabase 3.x (`config.jsonc`, `migrations/`).
 3. Lancer : `flutter run --dart-define-from-file=config/dev.json`
    (ou la configuration « Quizzéo (dev, Supabase) » dans VS Code).
 
-Sans `config/dev.json`, l'app démarre en mode 100 % local.
+Sans `config/dev.json`, l'app démarre en mode 100 % local. En debug, un
+bandeau « Mode local » (coin haut gauche) le signale : pas de classement, pas
+de synchro, questions du lot hors ligne. Jamais affiché en release.
 
 ## Connexion anonyme
 
@@ -825,10 +827,20 @@ CLI : `brew install supabase/tap/supabase` (ou `npx supabase ...`).
 ```sh
 supabase login                              # ouvre le navigateur
 supabase link --project-ref <ref-projet>    # ref = sous-domaine de SUPABASE_URL
-supabase db push --dry-run                  # vérifier ce qui sera appliqué
-supabase db push                            # appliquer les migrations au projet distant
+supabase db push --remote --dry-run         # vérifier ce qui sera appliqué
+supabase db push --remote                   # appliquer les migrations au projet distant
 supabase db query --remote -f supabase/seed.sql   # questions (seed.sql), à relancer après chaque génération
 ```
+
+Pièges du CLI :
+- Toujours `--remote` pour viser le projet distant : sans lui, `db push` et
+  `db query` visent la base locale (Docker), et échouent ou modifient la
+  mauvaise base.
+- Seed modifié (`dart run tool/generate_seed.dart`) : `supabase db query
+  --remote -f supabase/seed.sql`. `db push --include-seed` ne relance pas un
+  seed déjà exécuté.
+- Le nom du projet dans le Dashboard peut différer de « Quizzéo » : se fier
+  à la ref (sous-domaine de `SUPABASE_URL`) avant `supabase link`.
 
 En local (Docker requis) : `supabase start`, `supabase db reset`, `supabase stop`.
 
