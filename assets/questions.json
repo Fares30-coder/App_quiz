@@ -27,6 +27,76 @@
     "difficulty": 1
   },
   {
+    "id": "off-his-004",
+    "category": "histoire",
+    "question": "Quel pharaon a fait construire la Grande Pyramide de Gizeh ?",
+    "answers": ["Khéops", "Ramsès II", "Akhenaton", "Thoutmôsis III"],
+    "correctIndex": 0,
+    "explanation": "La Grande Pyramide de Gizeh a été bâtie pour Khéops, il y a plus de 4 500 ans.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-his-005",
+    "category": "histoire",
+    "question": "Quel serment les députés du tiers état ont-ils prêté en juin 1789 dans une salle de jeu de paume à Versailles ?",
+    "answers": ["Le serment du Jeu de paume", "Le serment de Strasbourg", "Le serment d'Hippocrate", "Le serment des Horaces"],
+    "correctIndex": 0,
+    "explanation": "Ils ont juré de ne pas se séparer avant d'avoir donné une Constitution à la France.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-his-006",
+    "category": "histoire",
+    "question": "Quelle bataille de 1805, remportée par Napoléon, est surnommée « la bataille des Trois Empereurs » ?",
+    "answers": ["Austerlitz", "Waterloo", "Iéna", "Wagram"],
+    "correctIndex": 0,
+    "explanation": "À Austerlitz, Napoléon a battu les armées russe et autrichienne, dont les empereurs étaient présents.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-his-007",
+    "category": "histoire",
+    "question": "Quelle cité grecque de l'Antiquité était réputée pour l'éducation militaire très dure de ses citoyens ?",
+    "answers": ["Sparte", "Corinthe", "Thèbes", "Délos"],
+    "correctIndex": 0,
+    "explanation": "À Sparte, les garçons étaient formés très jeunes à la vie de soldat, d'où l'adjectif « spartiate ».",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "off-his-008",
+    "category": "histoire",
+    "question": "Quel Premier ministre britannique a mené le Royaume-Uni pendant la majeure partie de la Seconde Guerre mondiale ?",
+    "answers": ["Winston Churchill", "Neville Chamberlain", "Clement Attlee", "Margaret Thatcher"],
+    "correctIndex": 0,
+    "explanation": "Winston Churchill est devenu Premier ministre en mai 1940 et a incarné la résistance britannique face à l'Allemagne nazie.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-his-009",
+    "category": "histoire",
+    "question": "En quelle année la Première République française a-t-elle été proclamée ?",
+    "answers": ["1792", "1789", "1804", "1830"],
+    "correctIndex": 0,
+    "explanation": "La monarchie est abolie le 21 septembre 1792 ; la République est proclamée le lendemain.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-his-010",
+    "category": "histoire",
+    "question": "Quel traité, signé en 1919 dans la galerie des Glaces, a imposé ses conditions à l'Allemagne après la Première Guerre mondiale ?",
+    "answers": ["Le traité de Versailles", "Le traité de Trianon", "Le traité de Sèvres", "Le traité de Brest-Litovsk"],
+    "correctIndex": 0,
+    "explanation": "Le traité de Versailles a été signé le 28 juin 1919 au château de Versailles.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
     "id": "geo-001",
     "category": "geo",
     "question": "Quelle est la capitale de l'Australie ?",
@@ -54,6 +124,76 @@
     "difficulty": 1
   },
   {
+    "id": "off-geo-004",
+    "category": "geo",
+    "question": "Quelle est la capitale du Japon ?",
+    "answers": ["Tokyo", "Kyoto", "Osaka", "Nagoya"],
+    "correctIndex": 0,
+    "explanation": "Tokyo est la capitale du Japon et l'une des plus grandes agglomérations du monde.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-geo-005",
+    "category": "geo",
+    "question": "Quel pays d'Afrique, dont la capitale est Libreville, est traversé par l'équateur ?",
+    "answers": ["Le Gabon", "Le Togo", "Le Bénin", "Le Burkina Faso"],
+    "correctIndex": 0,
+    "explanation": "L'équateur traverse le Gabon, qui est un pays francophone d'Afrique centrale.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-geo-006",
+    "category": "geo",
+    "question": "Quelle est la capitale de la Belgique ?",
+    "answers": ["Bruxelles", "Anvers", "Liège", "Gand"],
+    "correctIndex": 0,
+    "explanation": "Bruxelles est la capitale de la Belgique et accueille aussi de nombreuses institutions européennes.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-geo-007",
+    "category": "geo",
+    "question": "De quel pays Nairobi est-elle la capitale ?",
+    "answers": ["Le Kenya", "L'Ouganda", "La Tanzanie", "L'Éthiopie"],
+    "correctIndex": 0,
+    "explanation": "Nairobi est la capitale et la plus grande ville du Kenya, en Afrique de l'Est.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-geo-008",
+    "category": "geo",
+    "question": "Quel est le plus petit des cinq océans ?",
+    "answers": ["L'océan Arctique", "L'océan Indien", "L'océan Austral", "L'océan Atlantique"],
+    "correctIndex": 0,
+    "explanation": "L'océan Arctique, autour du pôle Nord, est le plus petit et le moins profond des océans.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-geo-009",
+    "category": "geo",
+    "question": "Quelle est la capitale de la Tunisie ?",
+    "answers": ["Tunis", "Sfax", "Sousse", "Kairouan"],
+    "correctIndex": 0,
+    "explanation": "Tunis est la capitale de la Tunisie, pays où l'arabe et le français sont très présents.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-geo-010",
+    "category": "geo",
+    "question": "Quel est le plus long fleuve d'Asie ?",
+    "answers": ["Le Yangzi Jiang", "Le Mékong", "Le Gange", "L'Indus"],
+    "correctIndex": 0,
+    "explanation": "Le Yangzi Jiang (fleuve Bleu), en Chine, mesure environ 6 300 km.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
     "id": "sci-001",
     "category": "sciences",
     "question": "Quel est le symbole chimique de l'or ?",
@@ -78,6 +218,76 @@
     "answers": ["L'azote", "L'oxygène", "Le dioxyde de carbone", "L'argon"],
     "correctIndex": 0,
     "explanation": "L'azote représente environ 78 % de l'air, l'oxygène environ 21 %.",
+    "difficulty": 2
+  },
+  {
+    "id": "off-sci-004",
+    "category": "sciences",
+    "question": "Combien d'os compte le squelette d'un adulte ?",
+    "answers": ["206", "106", "306", "412"],
+    "correctIndex": 0,
+    "explanation": "Un bébé naît avec environ 300 os, dont certains se soudent pour atteindre 206 chez l'adulte.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-sci-005",
+    "category": "sciences",
+    "question": "Quelle est la planète la plus éloignée du Soleil dans le système solaire ?",
+    "answers": ["Neptune", "Uranus", "Saturne", "Jupiter"],
+    "correctIndex": 0,
+    "explanation": "Neptune est la huitième et dernière planète du système solaire depuis le Soleil.",
+    "source": "NASA",
+    "difficulty": 2
+  },
+  {
+    "id": "off-sci-006",
+    "category": "sciences",
+    "question": "Quel minéral est le plus dur sur l'échelle de Mohs ?",
+    "answers": ["Le diamant", "Le quartz", "Le corindon", "La topaze"],
+    "correctIndex": 0,
+    "explanation": "Le diamant, du carbone cristallisé, est classé 10 sur l'échelle de Mohs, le maximum.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-sci-007",
+    "category": "sciences",
+    "question": "Quelle particule du noyau de l'atome porte une charge électrique positive ?",
+    "answers": ["Le proton", "L'électron", "Le neutron", "Le photon"],
+    "correctIndex": 0,
+    "explanation": "Le noyau est formé de protons, chargés positivement, et de neutrons, sans charge.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-sci-008",
+    "category": "sciences",
+    "question": "Quel élément chimique Pierre et Marie Curie ont-ils découvert en 1898, après le polonium ?",
+    "answers": ["Le radium", "Le francium", "L'uranium", "Le radon"],
+    "correctIndex": 0,
+    "explanation": "Le radium, fortement radioactif, a été annoncé fin 1898 par Pierre et Marie Curie et Gustave Bémont. Le métal pur n'a été isolé qu'en 1910.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "off-sci-009",
+    "category": "sciences",
+    "question": "Combien de cavités (oreillettes et ventricules) compte le cœur humain ?",
+    "answers": ["4", "2", "3", "6"],
+    "correctIndex": 0,
+    "explanation": "Le cœur humain a deux oreillettes et deux ventricules, soit quatre cavités.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-sci-010",
+    "category": "sciences",
+    "question": "Quel est le pH de l'eau pure à 25 °C ?",
+    "answers": ["7", "1", "10", "14"],
+    "correctIndex": 0,
+    "explanation": "Un pH de 7 est neutre : en dessous la solution est acide, au-dessus elle est basique.",
+    "source": "Britannica",
     "difficulty": 2
   },
   {
@@ -108,6 +318,76 @@
     "difficulty": 2
   },
   {
+    "id": "off-art-004",
+    "category": "arts",
+    "question": "Quel écrivain français est l'auteur de Madame Bovary, paru en 1857 ?",
+    "answers": ["Gustave Flaubert", "Honoré de Balzac", "Guy de Maupassant", "Émile Zola"],
+    "correctIndex": 0,
+    "explanation": "Madame Bovary a valu un procès à Flaubert pour atteinte aux bonnes mœurs ; il a été acquitté.",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "off-art-005",
+    "category": "arts",
+    "question": "Quel peintre impressionniste français est célèbre pour ses nombreuses représentations de danseuses ?",
+    "answers": ["Edgar Degas", "Claude Monet", "Camille Pissarro", "Alfred Sisley"],
+    "correctIndex": 0,
+    "explanation": "Edgar Degas a peint et sculpté de nombreuses danseuses de l'Opéra de Paris.",
+    "source": "Musée d'Orsay",
+    "difficulty": 2
+  },
+  {
+    "id": "off-art-006",
+    "category": "arts",
+    "question": "Quel poète grec de l'Antiquité est traditionnellement considéré comme l'auteur de l'Odyssée ?",
+    "answers": ["Homère", "Virgile", "Sophocle", "Hésiode"],
+    "correctIndex": 0,
+    "explanation": "L'Odyssée raconte le long retour d'Ulysse chez lui après la guerre de Troie ; on l'attribue à Homère.",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-art-007",
+    "category": "arts",
+    "question": "Quel peintre espagnol du XVIIe siècle a réalisé Les Ménines ?",
+    "answers": ["Diego Vélasquez", "Francisco de Goya", "El Greco", "Bartolomé Murillo"],
+    "correctIndex": 0,
+    "explanation": "Les Ménines (1656) est exposé au musée du Prado, à Madrid.",
+    "source": "Musée du Prado",
+    "difficulty": 2
+  },
+  {
+    "id": "off-art-008",
+    "category": "arts",
+    "question": "Quel musée parisien est installé dans une ancienne gare construite pour l'Exposition universelle de 1900 ?",
+    "answers": ["Le musée d'Orsay", "Le musée du Louvre", "Le Centre Pompidou", "Le musée Rodin"],
+    "correctIndex": 0,
+    "explanation": "La gare d'Orsay, inaugurée en 1900, est devenue musée en 1986.",
+    "source": "Musée d'Orsay",
+    "difficulty": 2
+  },
+  {
+    "id": "off-art-009",
+    "category": "arts",
+    "question": "Quel écrivain français est l'auteur du roman Germinal, sur la vie des mineurs ?",
+    "answers": ["Émile Zola", "Victor Hugo", "Alphonse Daudet", "Jules Vallès"],
+    "correctIndex": 0,
+    "explanation": "Germinal (1885) fait partie de la série des Rougon-Macquart.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-art-010",
+    "category": "arts",
+    "question": "Quel peintre néerlandais est célèbre pour ses compositions de lignes noires et de carrés de couleurs primaires ?",
+    "answers": ["Piet Mondrian", "Vincent van Gogh", "Johannes Vermeer", "Kazimir Malevitch"],
+    "correctIndex": 0,
+    "explanation": "Piet Mondrian est un pionnier de l'art abstrait et du mouvement De Stijl.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
     "id": "spo-001",
     "category": "sport",
     "question": "Combien de joueurs par équipe sont sur le terrain au football ?",
@@ -133,6 +413,76 @@
     "correctIndex": 0,
     "explanation": "Le maillot jaune récompense le leader du classement général. Le vert est pour les points, le blanc pour le meilleur jeune, les pois pour la montagne.",
     "difficulty": 1
+  },
+  {
+    "id": "off-spo-004",
+    "category": "sport",
+    "question": "Quelle équipe a remporté la Coupe du monde de football 2014, au Brésil ?",
+    "answers": ["L'Allemagne", "L'Argentine", "Les Pays-Bas", "Le Brésil"],
+    "correctIndex": 0,
+    "explanation": "L'Allemagne a battu l'Argentine 1-0 en finale, à Rio, après un but de Mario Götze en prolongation.",
+    "source": "FIFA",
+    "difficulty": 1
+  },
+  {
+    "id": "off-spo-005",
+    "category": "sport",
+    "question": "Au golf, que signifie un « birdie » ?",
+    "answers": ["Un coup sous le par du trou", "Deux coups sous le par du trou", "Un coup au-dessus du par du trou", "Un trou joué exactement au par"],
+    "correctIndex": 0,
+    "explanation": "Un birdie est un score inférieur d'un coup au par du trou, c'est-à-dire au nombre de coups attendu d'un bon joueur.",
+    "source": "Britannica",
+    "difficulty": 2
+  },
+  {
+    "id": "off-spo-006",
+    "category": "sport",
+    "question": "Quelle nageuse française a remporté le 400 m nage libre aux Jeux olympiques d'Athènes, en 2004 ?",
+    "answers": ["Laure Manaudou", "Camille Muffat", "Coralie Balmy", "Malia Metella"],
+    "correctIndex": 0,
+    "explanation": "Laure Manaudou a décroché l'or sur 400 m nage libre à Athènes, et aussi l'argent sur 800 m et le bronze sur 100 m dos.",
+    "source": "Wikipédia (Laure Manaudou)",
+    "difficulty": 3
+  },
+  {
+    "id": "off-spo-007",
+    "category": "sport",
+    "question": "Dans quelle ville canadienne s'est joué en 1875 le premier match de hockey sur glace organisé en salle ?",
+    "answers": ["Montréal", "Toronto", "Québec", "Halifax"],
+    "correctIndex": 0,
+    "explanation": "Le 3 mars 1875, une partie a été jouée à la patinoire Victoria de Montréal, sous l'impulsion de James Creighton.",
+    "source": "Britannica",
+    "difficulty": 3
+  },
+  {
+    "id": "off-spo-008",
+    "category": "sport",
+    "question": "Dans quel pays la Football Association a-t-elle fixé en 1863 les premières règles communes du football moderne ?",
+    "answers": ["L'Angleterre", "La France", "Le Brésil", "L'Allemagne"],
+    "correctIndex": 0,
+    "explanation": "La Football Association a été fondée à Londres en 1863 et a adopté les premières lois communes du football, rédigées par Ebenezer Cobb Morley.",
+    "source": "Wikipédia (Football Association)",
+    "difficulty": 1
+  },
+  {
+    "id": "off-spo-009",
+    "category": "sport",
+    "question": "Combien de joueurs, gardien compris, une équipe de water-polo aligne-t-elle dans l'eau ?",
+    "answers": ["7", "6", "8", "11"],
+    "correctIndex": 0,
+    "explanation": "Une équipe de water-polo compte sept joueurs dans l'eau, dont le gardien de but.",
+    "source": "World Aquatics",
+    "difficulty": 2
+  },
+  {
+    "id": "off-spo-010",
+    "category": "sport",
+    "question": "Quel footballeur français a reçu le Ballon d'or en 1998, après la victoire des Bleus à la Coupe du monde ?",
+    "answers": ["Zinédine Zidane", "Michel Platini", "Thierry Henry", "Didier Deschamps"],
+    "correctIndex": 0,
+    "explanation": "Zinédine Zidane a reçu le Ballon d'or France Football 1998, l'année de son doublé en finale contre le Brésil.",
+    "source": "France Football",
+    "difficulty": 2
   },
   {
     "id": "act-001",
@@ -162,6 +512,76 @@
     "difficulty": 2
   },
   {
+    "id": "off-act-004",
+    "category": "actu",
+    "question": "En quelle année l'accord de Paris sur le climat a-t-il été adopté lors de la COP21 ?",
+    "answers": ["2015", "2012", "2017", "2019"],
+    "correctIndex": 0,
+    "explanation": "L'accord de Paris a été adopté le 12 décembre 2015 à la COP21, pour limiter le réchauffement bien en dessous de 2 °C.",
+    "source": "CCNUCC (UNFCCC)",
+    "difficulty": 2
+  },
+  {
+    "id": "off-act-005",
+    "category": "actu",
+    "question": "En quelle année les Britanniques ont-ils voté par référendum pour quitter l'Union européenne ?",
+    "answers": ["2016", "2014", "2018", "2020"],
+    "correctIndex": 0,
+    "explanation": "Le référendum du 23 juin 2016 a donné environ 52 % des voix au « Leave ».",
+    "source": "Britannica",
+    "difficulty": 1
+  },
+  {
+    "id": "off-act-006",
+    "category": "actu",
+    "question": "Quel pays a accueilli la Coupe du monde de football 2018 ?",
+    "answers": ["La Russie", "Le Qatar", "Le Brésil", "L'Allemagne"],
+    "correctIndex": 0,
+    "explanation": "La Russie a organisé le Mondial 2018, remporté par la France en finale à Moscou.",
+    "source": "FIFA",
+    "difficulty": 1
+  },
+  {
+    "id": "off-act-007",
+    "category": "actu",
+    "question": "En quelle année se sont tenus les Jeux olympiques de Tokyo, reportés à cause du Covid-19 ?",
+    "answers": ["2021", "2020", "2022", "2019"],
+    "correctIndex": 0,
+    "explanation": "Prévus en 2020, les Jeux de Tokyo ont eu lieu du 23 juillet au 8 août 2021, en grande partie sans spectateurs.",
+    "source": "Olympics.com",
+    "difficulty": 2
+  },
+  {
+    "id": "off-act-008",
+    "category": "actu",
+    "question": "Quel pays a remporté sa première Coupe d'Afrique des nations de football en février 2022 ?",
+    "answers": ["Le Sénégal", "L'Égypte", "Le Cameroun", "Le Maroc"],
+    "correctIndex": 0,
+    "explanation": "Le Sénégal a battu l'Égypte aux tirs au but en finale, à Yaoundé, au Cameroun.",
+    "source": "CAF",
+    "difficulty": 2
+  },
+  {
+    "id": "off-act-009",
+    "category": "actu",
+    "question": "Quel pays a accueilli la Coupe du monde de rugby 2019 ?",
+    "answers": ["Le Japon", "L'Afrique du Sud", "L'Australie", "L'Angleterre"],
+    "correctIndex": 0,
+    "explanation": "Le Japon a organisé la première Coupe du monde de rugby en Asie, remportée par l'Afrique du Sud.",
+    "source": "World Rugby",
+    "difficulty": 2
+  },
+  {
+    "id": "off-act-010",
+    "category": "actu",
+    "question": "Comment s'appelle le rover de la NASA qui s'est posé sur Mars en février 2021 ?",
+    "answers": ["Perseverance", "Curiosity", "Opportunity", "Spirit"],
+    "correctIndex": 0,
+    "explanation": "Perseverance a atterri dans le cratère Jezero le 18 février 2021, avec le petit hélicoptère Ingenuity.",
+    "source": "NASA",
+    "difficulty": 3
+  },
+  {
     "id": "div-001",
     "category": "divers",
     "question": "Combien de côtés a un hexagone ?",
@@ -187,5 +607,75 @@
     "correctIndex": 0,
     "explanation": "Un adulte a 206 os. Un nouveau-né en a davantage, certains fusionnant pendant la croissance.",
     "difficulty": 2
+  },
+  {
+    "id": "off-div-004",
+    "category": "divers",
+    "question": "Quel animal figure sur le logo de la marque Lacoste ?",
+    "answers": ["Un crocodile", "Un alligator", "Un lézard", "Un cheval"],
+    "correctIndex": 0,
+    "explanation": "René Lacoste, champion de tennis français, était surnommé « le Crocodile », d'où l'emblème de la marque fondée en 1933.",
+    "source": "Lacoste",
+    "difficulty": 1
+  },
+  {
+    "id": "off-div-005",
+    "category": "divers",
+    "question": "Quel est l'ingrédient principal du pesto génois ?",
+    "answers": ["Le basilic", "Le persil", "La roquette", "L'épinard"],
+    "correctIndex": 0,
+    "explanation": "Le pesto génois se prépare avec du basilic, de l'huile d'olive, des pignons, de l'ail et du fromage.",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "off-div-006",
+    "category": "divers",
+    "question": "Combien de cordes compte une guitare classique ?",
+    "answers": ["6", "4", "5", "8"],
+    "correctIndex": 0,
+    "explanation": "La guitare classique a six cordes, accordées en mi, la, ré, sol, si, mi.",
+    "source": "Larousse",
+    "difficulty": 1
+  },
+  {
+    "id": "off-div-007",
+    "category": "divers",
+    "question": "Quelle grandeur mesure un baromètre ?",
+    "answers": ["La pression atmosphérique", "La température", "L'humidité de l'air", "La vitesse du vent"],
+    "correctIndex": 0,
+    "explanation": "Le baromètre mesure la pression de l'air, utile pour prévoir le temps.",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-div-008",
+    "category": "divers",
+    "question": "Au Québec, que signifie couramment le verbe « magasiner » ?",
+    "answers": ["Faire des achats", "Garder un magasin", "Ranger des marchandises", "Livrer une commande"],
+    "correctIndex": 0,
+    "explanation": "« Magasiner » est un usage courant au Québec : l'Office québécois de la langue française le préfère à « faire du shopping » pour visiter des magasins ou y faire des achats.",
+    "source": "OQLF, Vitrine linguistique",
+    "difficulty": 2
+  },
+  {
+    "id": "off-div-009",
+    "category": "divers",
+    "question": "Combien d'arêtes compte un cube ?",
+    "answers": ["12", "8", "6", "10"],
+    "correctIndex": 0,
+    "explanation": "Un cube a 6 faces carrées, 8 sommets et 12 arêtes : chaque face a 4 côtés, partagés entre 2 faces (6 × 4 ÷ 2 = 12).",
+    "source": "Larousse",
+    "difficulty": 2
+  },
+  {
+    "id": "off-div-010",
+    "category": "divers",
+    "question": "Quelle couleur obtient-on en mélangeant de la peinture bleue et de la peinture jaune ?",
+    "answers": ["Le vert", "L'orange", "Le violet", "Le marron"],
+    "correctIndex": 0,
+    "explanation": "En synthèse soustractive, le mélange de bleu et de jaune donne du vert.",
+    "source": "Larousse",
+    "difficulty": 1
   }
 ]
