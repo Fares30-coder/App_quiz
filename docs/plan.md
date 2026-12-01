@@ -6,7 +6,7 @@
 
 - **Date** : 2026-12-01 — `main` à jour, PR #1 à #59 mergées (sauf #31, docs/t11-reseau-lent, ouverte).
 - **Étape en cours** : **2 (back-end + comptes + classement)**, T1 à T7 et T10 faites, plus le top 3 de différenciation (partage sans spoiler, signalement, source, ancrage francophone). Migrations `question_reports` et `source_explication` appliquées en distant, seed exécuté.
-- **Reste en étape 2** : comptes (T12 liaison, T13 suppression : comptes anonymes faits, reste révocation Apple après T12 et page web), anti-abus (T14 et T15 faits ; reste les réglages manuels de T14), contenu (T16 fait : 560 questions en distant ; T17), petits correctifs (T39, T40 ; T9 fait), non-répétition (T38 fait), tri des signalements (T41, continu).
+- **Reste en étape 2** : comptes (T12 liaison, T13 suppression : comptes anonymes faits, reste révocation Apple après T12 et page web), anti-abus (T14 et T15 faits ; reste les réglages manuels de T14), contenu (T16 fait : 560 questions en distant ; T17), petits correctifs (T39, T40 et T9 faits), non-répétition (T38 fait), tri des signalements (T41, continu).
 - **Étape 3** : pubs faites et testées sur iPhone (T19 à T22, ID de test) ; restent les 6 vrais ID de bloc AdMob (Fares, injectés en T26), la décision « sans pub » (T18) puis l'achat (T23), et T24.
 - **Étape 1** : terminée (quiz local, série, XP, niveaux, objectif, sons, rappel, partage, app en français).
 - **Étape 5 (TikTok)** : pas commencée, à lancer maintenant en parallèle.
@@ -48,7 +48,7 @@ Fait hors plan initial (top 3 de différenciation, `marketing/strategie-produit.
 | T17 | à faire | Lot hors ligne dédié | Avoir 10 questions/catégorie jouables hors ligne | `assets/questions.json` à 70 questions (21 aujourd'hui), disjointes du serveur (`test/questions_test.dart` vert) | — | redacteur-questions, verificateur-faits | non | M |
 | T38 | fait (PR #58, durcissement D11 en PR #59 ; migrations appliquées en distant le 2026-12-01, droits vérifiés, job `purge-question-history` actif) : `private.question_history` remplie par un déclencheur quand une question est servie (`served_at`), tirage de `start_quiz` (mix, catégorie) : non vues ou vues il y a plus de 30 j d'abord, puis les plus anciennes ; défi du jour inchangé ; purge pg_cron 03:45 UTC ; procédure et suivi dans `supabase/README.md` § Non-répétition ; test `supabase/tests/non_repetition_test.sql` | Non-répétition sur 30 jours | Ne pas resservir une question vue il y a moins de 30 jours (décision top 3 n° 4) | Table `question_history` (user_id, question_id, date de vue) remplie côté serveur au service des questions ; tirage prioritaire des questions non vues, repli sur les plus anciennes si le stock est épuisé ; défi du jour inchangé (même quiz pour tous) ; purge pg_cron > 30 j ; RLS sans accès client ; tests pgTAP | T16 (≥ 500 questions) | dev-flutter, securite | **oui** | M |
 | T39 | fait (PR « T39 ») : `lib/engagement/paris_day.dart` (jour de Paris calculé depuis l'heure UTC, règle d'heure d'été européenne) ; accueil (carte défi, compte à rebours jusqu'à minuit de Paris, légende de l'objectif), écran Série, lanceur, résultats et enregistrement du défi joué ; série et objectif restent sur le jour local ; tests `test/paris_day_test.dart`, `progress_test`, `widget_test` | Accueil : jour du défi serveur | Supprimer l'incohérence de date accueil / résultats pour un joueur hors fuseau de Paris (mineur) | L'accueil (carte défi, « joué aujourd'hui ») utilise le jour serveur (Europe/Paris) quand il est connu, sinon le jour local ; test Dart avec une horloge décalée | — | dev-flutter, relecteur-code | non | S |
-| T40 | à faire | Test widget Résultats (mineur) | Verrouiller que date et partage de l'écran Résultats viennent de `s.day` | Test widget : session dont `day` ≠ jour local → date affichée et texte partagé sur `s.day` (peut aller dans la PR de T39) | — | dev-flutter | non | S |
+| T40 | fait (PR « T40 ») : `test/result_screen_test.dart` (session au 12 déc. de Paris, horloge locale au 11 : date « Sam. 12 déc. », partage « DÉFI DU JOUR · 12 DÉC. » et « Défi n° 12 ») | Test widget Résultats (mineur) | Verrouiller que date et partage de l'écran Résultats viennent de `s.day` | Test widget : session dont `day` ≠ jour local → date affichée et texte partagé sur `s.day` (peut aller dans la PR de T39) | — | dev-flutter | non | S |
 | T41 | en continu | Tri des signalements | Corriger vite les questions signalées (notes store) | Chaque semaine : requête de tri de `supabase/README.md` (§ Signalements) ; question fautive corrigée ou désactivée dans `questions.json` via une PR `content/…` relue par `verificateur-faits`, seed exécuté en distant ; rythme noté dans le README | PR #25 | Fares, verificateur-faits, redacteur-questions | non | S (récurrent) |
 
 ## Étape 3 — Pubs, consentement, achat « sans pub »
@@ -101,7 +101,7 @@ Priorité juste après la sortie (avant, l'agrégat n'a pas de sens : ~15 testeu
 ## Ordre recommandé et parallélisme
 
 Piste **dev** (séquentielle, une PR à la fois) :
-1. T39 + T40 (petits correctifs, sans dépendance externe ; T9, T10 et T11 faits)
+1. ~~T39 + T40~~ fait (petits correctifs ; T9, T10 et T11 faits)
 2. ~~T19 → T20 → T21 → T22~~ fait (pubs avec ID de test, testées sur iPhone le 2026-11-30)
 3. T12 → T13 (dès que le compte Apple est actif)
 4. T14 → T15 → T38 (T38 dès que T16 atteint 500)
