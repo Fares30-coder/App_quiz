@@ -60,3 +60,9 @@ config/*.json
 
 # Sortie générée par graphify
 graphify-out/
+
+# Captures d'écran de `flutter screenshot` (racine)
+/flutter_*.png
+
+# Verrou des skills installés en local
+skills-lock.json
