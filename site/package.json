@@ -1,5 +1,5 @@
 {
   "name": "legal",
   "private": true,
-  "description": "Pages légales de Quizzéo (site statique). Déploiement : cd site && cf deploy public"
+  "description": "Pages légales de Pigé (site statique). Déploiement : cd site && cf deploy public"
 }

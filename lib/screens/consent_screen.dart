@@ -51,7 +51,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                       style: context.text.headlineMedium),
                   const SizedBox(height: AppSpacing.s),
                   Text(
-                    'Quizzéo est gratuit grâce à la pub. Selon ton pays, tu peux choisir comment elle utilise tes données.',
+                    'Pigé est gratuit grâce à la pub. Selon ton pays, tu peux choisir comment elle utilise tes données.',
                     textAlign: TextAlign.center,
                     style: context.text.bodyMedium?.copyWith(fontSize: 16),
                   ),

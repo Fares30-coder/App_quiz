@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Thème unique de Quizzéo, tiré de `design/charte.md` (§ 2, 3, 6, 7 bis, 8).
+/// Thème unique de Pigé, tiré de `design/charte.md` (§ 2, 3, 6, 7 bis, 8).
 
 abstract final class AppFonts {
   /// Titres, scores, chiffres, logo (700, 800).

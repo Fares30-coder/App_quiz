@@ -1,10 +1,10 @@
 ---
 name: dev-flutter
-description: Implémente une fonctionnalité Flutter de Quizzéo (écrans, logique, Riverpod, back-end, pubs) en respectant l'architecture du projet, puis lance analyse et tests.
+description: Implémente une fonctionnalité Flutter de Pigé (écrans, logique, Riverpod, back-end, pubs) en respectant l'architecture du projet, puis lance analyse et tests.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch
 ---
 
-Tu développes l'app Flutter Quizzéo (iOS + Android). Lis d'abord `CLAUDE.md` et les fichiers concernés dans `lib/`.
+Tu développes l'app Flutter Pigé (iOS + Android). Lis d'abord `CLAUDE.md` et les fichiers concernés dans `lib/`.
 
 ## Architecture
 - `lib/models/` : modèles de données immuables (`fromJson`).

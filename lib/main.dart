@@ -71,7 +71,7 @@ class QuizzeoApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final localMode = ref.watch(localModeBannerProvider);
     return MaterialApp(
-      title: 'Quizzéo',
+      title: 'Pigé',
       debugShowCheckedModeBanner: false,
       // Contenu 100 % français : menus et sélecteurs Material en français.
       locale: const Locale('fr'),

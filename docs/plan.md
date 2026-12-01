@@ -144,7 +144,7 @@ Nice to have : T39, T40, T32 à T37, T43, T44.
 | D4 | CAPTCHA sur la connexion anonyme | T14 | **Limites de débit + purge d'abord** ; CAPTCHA (Turnstile/hCaptcha, nécessite une vue web dans Flutter) seulement si des abus apparaissent. |
 | D5 | Compte Google Play : personnel ou organisation | T8 (maintenant) | **Personnel** sauf structure existante avec numéro D-U-N-S ; accepter le test fermé 12 × 14 j et recruter tôt. |
 | D6 | Classement public au lancement | T30 | Ouvert **seulement si 500+ questions serveur** et T15 fait ; sinon onglet masqué ou « bientôt ». |
-| D7 | Marque « Quizzéo » | T28 | Recherche d'antériorité INPI/EUIPO (classes 9 et 41) avant de payer les visuels définitifs ; dépôt si la voie est libre. |
+| D7 | Marque | T28 | **Tranchée le 2026-12-01 : l'app s'appelle « Pigé »** (« Quizzéo » abandonné : enseigne « QUIZEO » de Tamarin Education, phonétiquement identique). Pigé : rien en FR/EM/WO sur TMview, aucune société ni app iOS du même nom. **Reste (Fares)** : vérifier Google Play à la main, réserver domaine et comptes TikTok/Instagram, déposer « Pigé » à l'INPI (classes 9 et 41), renommer l'app dans AdMob (messages UMP) ; déployer le site légal renommé (`cd site && cf deploy public`). |
 | D8 | Ligues et badges | après publication | Repoussés après la sortie (T35, T36) ; CLAUDE.md mis à jour. |
 | D9 | Seuil et forme de la comparaison sociale (« mieux que X % ») | T43 | **Défi du jour seulement**, affiché à partir de **50 joueurs** ce jour-là, arrondi à 5 % ; jamais sur les quiz libres. |
 | D10 | Date de sortie (= défi n° 1) | T42 | Fixer la date une fois T29 lancé (≥ 3 semaines avant), plutôt un lundi ou mardi pour profiter de la semaine TikTok. |

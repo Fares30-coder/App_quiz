@@ -148,7 +148,7 @@ class NoAdsScreen extends ConsumerWidget {
             const _Benefit(
               icon: Icons.favorite_border,
               title: 'Tu soutiens un dev indépendant',
-              text: 'Quizzéo est fait par une seule personne.',
+              text: 'Pigé est fait par une seule personne.',
             ),
             const SizedBox(height: 2),
             Container(

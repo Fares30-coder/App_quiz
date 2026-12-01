@@ -12,7 +12,7 @@
 		<string>en</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Quizzeo</string>
+	<string>Pigé</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -20,7 +20,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>quizzeo</string>
+	<string>Pigé</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -59,7 +59,7 @@
 	<string>$(ADMOB_APP_ID)</string>
 	<!-- ATT : affichée par UMP après le message « IDFA explainer » (console AdMob). -->
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Autorises-tu Quizzéo à utiliser ton identifiant publicitaire pour te montrer des pubs adaptées et mesurer leur efficacité, y compris dans d'autres apps et sites ? Le jeu reste le même dans tous les cas.</string>
+	<string>Autorises-tu Pigé à utiliser ton identifiant publicitaire pour te montrer des pubs adaptées et mesurer leur efficacité, y compris dans d'autres apps et sites ? Le jeu reste le même dans tous les cas.</string>
 	<!-- SKAdNetwork : Google (cstr6suwn9) puis acheteurs tiers recommandés par
 	     Google (doc AdMob iOS « Update your Info.plist », 50 ID, relevés le 2026-11-27).
 	     À resynchroniser avant chaque publication si Google met la liste à jour. -->

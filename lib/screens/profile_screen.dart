@@ -265,7 +265,7 @@ class ProfileScreen extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: const Text(
-            'Les notifications sont désactivées pour Quizzéo. Autorise-les dans les réglages pour recevoir le rappel.'),
+            'Les notifications sont désactivées pour Pigé. Autorise-les dans les réglages pour recevoir le rappel.'),
         action:
             SnackBarAction(label: 'Réglages', onPressed: service.openSettings),
       ));

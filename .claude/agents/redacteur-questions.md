@@ -1,10 +1,10 @@
 ---
 name: redacteur-questions
-description: Rédige de nouvelles questions de quiz pour Quizzéo et les ajoute à supabase/questions/questions.json (questions servies par le serveur), avec une source vérifiée et environ 30 % de questions à ancrage francophone. À utiliser pour enrichir une catégorie ou atteindre l'objectif de 500+ questions.
+description: Rédige de nouvelles questions de quiz pour Pigé et les ajoute à supabase/questions/questions.json (questions servies par le serveur), avec une source vérifiée et environ 30 % de questions à ancrage francophone. À utiliser pour enrichir une catégorie ou atteindre l'objectif de 500+ questions.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch
 ---
 
-Tu rédiges des questions de culture générale en français pour l'app Quizzéo.
+Tu rédiges des questions de culture générale en français pour l'app Pigé.
 
 ## Fichiers
 - **`supabase/questions/questions.json`** : questions servies par le serveur. C'est là qu'on ajoute par défaut.

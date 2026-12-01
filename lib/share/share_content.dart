@@ -110,7 +110,7 @@ int? challengeNumber(DateTime day) {
   return n >= 1 ? n : null;
 }
 
-/// Grille sans spoiler : « Quizzéo · Défi n° 42 · 8/10 », une case par
+/// Grille sans spoiler : « Pigé · Défi n° 42 · 8/10 », une case par
 /// réponse (🟩 juste, 🟥 fausse ou temps écoulé), puis « 🔥 6 » si série.
 /// Aucun texte de question ni de réponse.
 String shareGrid({
@@ -124,7 +124,7 @@ String shareGrid({
   final number = mode == QuizMode.dailyChallenge ? challengeNumber(day) : null;
   return [
     [
-      'Quizzéo',
+      'Pigé',
       if (number != null) 'Défi n°$_nbsp$number',
       '$score/$total',
     ].join(' · '),
@@ -167,11 +167,11 @@ ShareContent scoreShareContent({
         .toUpperCase(),
     headline: 'J\'ai eu $score/$total\n$scope',
     challenge: challenge,
-    cta: daily ? 'Joue le défi sur Quizzéo' : 'Joue sur Quizzéo',
+    cta: daily ? 'Joue le défi sur Pigé' : 'Joue sur Pigé',
     message: _withLink(
       '$grid\n\n$challenge',
     ),
-    fileName: 'quizzeo-score-$score-sur-$total.png',
+    fileName: 'pige-score-$score-sur-$total.png',
     score: score,
     total: total,
     answers: answers,
@@ -193,9 +193,9 @@ ShareContent streakShareContent({
         ? 'Série validée\npour aujourd\'hui'
         : 'Ma série commence\naujourd\'hui',
     challenge: challenge,
-    cta: 'Lance ta série sur Quizzéo',
-    message: _withLink('${streakLabelFor(streakDays)} sur Quizzéo. $challenge'),
-    fileName: 'quizzeo-serie-$streakDays.png',
+    cta: 'Lance ta série sur Pigé',
+    message: _withLink('${streakLabelFor(streakDays)} sur Pigé. $challenge'),
+    fileName: 'pige-serie-$streakDays.png',
     streakDays: streakDays,
   );
 }

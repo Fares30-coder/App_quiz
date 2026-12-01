@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/question.dart';
 import '../theme/app_theme.dart';
 
-/// Logotype « quizzéo » : lettres encre, « é » corail (charte § 5).
+/// Logotype « pigé » : lettres encre, « é » corail (charte § 5).
 class QuizzeoLogo extends StatelessWidget {
   const QuizzeoLogo({super.key, this.size = 26});
 
@@ -20,18 +20,17 @@ class QuizzeoLogo extends StatelessWidget {
       color: context.colors.onSurface,
     );
     return Semantics(
-      label: 'Quizzéo',
+      label: 'Pigé',
       child: ExcludeSemantics(
         child: Text.rich(
           TextSpan(
             style: style,
             children: [
-              const TextSpan(text: 'quizz'),
+              const TextSpan(text: 'pig'),
               TextSpan(
                 text: 'é',
                 style: TextStyle(color: context.colors.primary),
               ),
-              const TextSpan(text: 'o'),
             ],
           ),
         ),
