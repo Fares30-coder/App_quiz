@@ -11,6 +11,18 @@ if grep -qE 'sb_secret_|service_role|eyJhbGci' config/*.json 2>/dev/null; then
   echo "ERREUR : clé secrète Supabase dans config/*.json — n'utiliser que la clé sb_publishable_." >&2
   exit 1
 fi
+# RevenueCat : seules les clés publiques (appl_…, goog_…) vont dans l'app.
+# Une clé secrète (sk_…) reste côté serveur (supabase secrets set).
+if grep -qE 'sk_[A-Za-z0-9]{16,}' config/*.json 2>/dev/null; then
+  echo "ERREUR : clé secrète RevenueCat (sk_…) dans config/*.json — n'utiliser que les clés publiques appl_/goog_." >&2
+  exit 1
+fi
+RC_SECRETS=$( { git grep -I --untracked -lE 'sk_[A-Za-z0-9]{16,}' || true; git grep -I --cached -lE 'sk_[A-Za-z0-9]{16,}' || true; } | sort -u)
+if [ -n "$RC_SECRETS" ]; then
+  echo "ERREUR : clé secrète RevenueCat (sk_…) dans le dépôt :" >&2
+  echo "$RC_SECRETS" >&2
+  exit 1
+fi
 # Aucun vrai ID AdMob (ID d'éditeur seul, App ID `…~…` ou ID de bloc `…/…`)
 # dans le dépôt : fichiers suivis, index (git add) et fichiers non suivis non
 # ignorés. Filtre par ID (pas par ligne) : seuls les ID de test Google

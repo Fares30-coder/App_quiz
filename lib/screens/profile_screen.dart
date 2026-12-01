@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ads/banner_ads.dart';
 import '../ads/consent_service.dart';
 import '../backend/account_deletion.dart';
 import '../engagement/dates.dart';
@@ -10,6 +11,7 @@ import '../engagement/progress_controller.dart';
 import '../engagement/xp.dart';
 import '../legal/legal_links.dart';
 import '../models/player_progress.dart';
+import '../purchases/no_ads_controller.dart';
 import '../reminder/reminder_scheduler.dart';
 import '../reminder/notification_service.dart';
 import '../theme/app_theme.dart';
@@ -28,6 +30,9 @@ class ProfileScreen extends ConsumerWidget {
     final reminder = p.reminderMinutes;
     // Exigence Google : entrée affichée seulement si UMP la demande (EEE…).
     final privacyOptions = ref.watch(privacyOptionsRequiredProvider);
+    final noAdsAvailable =
+        ref.watch(noAdsControllerProvider.select((s) => s.available));
+    final adsRemoved = ref.watch(adsRemovedProvider);
 
     void open(Widget screen, {bool fullscreen = false}) =>
         Navigator.of(context).push(MaterialPageRoute<void>(
@@ -111,14 +116,19 @@ class ProfileScreen extends ConsumerWidget {
                   },
                 ),
                 const Divider(height: 1),
-                ListTile(
-                  minTileHeight: 56,
-                  leading: const Icon(Icons.block),
-                  title: const Text('Supprimer les pubs'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => open(const NoAdsScreen(), fullscreen: true),
-                ),
-                const Divider(height: 1),
+                // Proposé seulement si l'achat fonctionne (clé RevenueCat,
+                // session) : pas de bouton d'achat inopérant (App Review).
+                if (noAdsAvailable || adsRemoved) ...[
+                  ListTile(
+                    minTileHeight: 56,
+                    leading: const Icon(Icons.block),
+                    title: const Text('Supprimer les pubs'),
+                    subtitle: adsRemoved ? const Text('Activé, merci !') : null,
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => open(const NoAdsScreen(), fullscreen: true),
+                  ),
+                  const Divider(height: 1),
+                ],
                 if (privacyOptions) ...[
                   ListTile(
                     minTileHeight: 56,

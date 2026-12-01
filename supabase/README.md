@@ -557,13 +557,64 @@ stricte : vérification côté serveur AdMob (SSV : callback signé vers une
 Edge Function, `custom_data` = identifiant d'octroi), qui demande de vrais
 blocs d'annonces.
 
+## Achat « sans pub » (`entitlements`, `claim_weekly_freeze`, webhook RevenueCat)
+
+Migration `*_sans_pub.sql` et Edge Function `functions/revenuecat-webhook`
+(T23, ADR 0002).
+
+- `entitlements (user_id, ads_removed)` : droit « sans pub ». Le client lit
+  sa ligne (RLS), n'écrit jamais. Écrit seulement par
+  `set_ads_removed(uid, ads_removed)` (execute réservé à `service_role`),
+  appelée par le webhook.
+- Webhook `revenuecat-webhook` (`verify_jwt = false`, voir `config.jsonc`) :
+  secret de l'en-tête `Authorization` comparé à temps constant (401 sinon) ;
+  comptes concernés = UUID de l'événement (`app_user_id`, `original_app_user_id`, les deux
+  côtés d'un transfert ; identifiants anonymes RevenueCat ignorés) ; pour
+  chacun, état réel relu dans l'API v2 RevenueCat puis upsert. Idempotent ;
+  500 si la relecture échoue (RevenueCat renvoie l'événement).
+- `claim_weekly_freeze()` : 1 gel offert par semaine ISO (Europe/Paris) si
+  `ads_removed`, 2 en réserve, jours manqués appliqués d'abord (même règle
+  que `grant_rewarded_freeze`), pas de rattrapage ; `full` ne consomme pas
+  la semaine. Renvoie aussi `ads_removed` : l'app l'appelle à chaque sync
+  (files vidées) et garde le droit en cache. Table
+  `weekly_freeze_grants (user_id, week)`, aucun accès client.
+- Suppression de compte : les deux tables suivent `auth.users` (cascade) ;
+  l'app appelle `Purchases.logOut()`. Reste (T13, Edge Function de
+  suppression) : supprimer aussi le client RevenueCat
+  (`DELETE /v2/projects/{projet}/customers/{id}`, clé avec droit d'écriture).
+
+Mise en service (une fois les comptes stores et RevenueCat créés) :
+
+1. RevenueCat : projet, apps iOS et Android, produit `quizzeo_sans_pub`
+   (non consommable / produit unique), droit `sans_pub` lié au produit ;
+   réglage « Restore behavior » = *Transfer to new App User ID* (défaut).
+2. Clé API v2 secrète **en lecture seule** (`customer_information:customers:read`)
+   et identifiant interne du droit (`entl…`).
+3. Secrets (jamais dans le dépôt) :
+   ```sh
+   supabase secrets set REVENUECAT_WEBHOOK_AUTH="Bearer $(openssl rand -hex 32)" \
+     REVENUECAT_API_KEY=sk_… REVENUECAT_PROJECT_ID=… REVENUECAT_ENTITLEMENT_ID=entl…
+   supabase functions deploy revenuecat-webhook --no-verify-jwt
+   ```
+4. RevenueCat > Integrations > Webhooks : URL
+   `https://<ref>.supabase.co/functions/v1/revenuecat-webhook`, en-tête
+   Authorization = la même valeur que `REVENUECAT_WEBHOOK_AUTH` ; envoyer un
+   événement de test (réponse 200 attendue).
+5. App : clés publiques `REVENUECAT_IOS_KEY` (`appl_…`) et
+   `REVENUECAT_ANDROID_KEY` (`goog_…`) dans `config/dev.json` /
+   `config/prod.json`. Sans clé, l'entrée « Supprimer les pubs » est masquée.
+
+Test local du webhook : `supabase functions serve --env-file <fichier>` avec
+`REVENUECAT_API_URL` pointant vers un faux serveur (variable réservée aux
+tests, jamais définie en production).
+
 ## Suppression de compte (`delete_account`)
 
 Migration `*_delete_account.sql` (T13). `delete_account()` (authenticated
 seulement, `42501` sans session) supprime l'utilisateur connecté de
 `auth.users` ; les données suivent par clé étrangère : `profiles`,
 `quiz_results` (donc le classement), `quiz_sessions` et leurs questions,
-`offline_days`, `freeze_grants`, sessions Auth (`on delete cascade`) ; `question_reports`
+`offline_days`, `freeze_grants`, `entitlements`, `weekly_freeze_grants`, sessions Auth (`on delete cascade`) ; `question_reports`
 gardés sans `user_id` (`on delete set null`).
 
 App : Profil > « Supprimer mon compte », avec confirmation

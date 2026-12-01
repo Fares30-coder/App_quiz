@@ -1,4 +1,6 @@
 {
   "SUPABASE_URL": "https://votre-ref-projet.supabase.co",
-  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_remplacer_par_la_cle_publique"
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_remplacer_par_la_cle_publique",
+  "REVENUECAT_IOS_KEY": "appl_remplacer_par_la_cle_publique_ios",
+  "REVENUECAT_ANDROID_KEY": "goog_remplacer_par_la_cle_publique_android"
 }
