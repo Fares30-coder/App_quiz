@@ -51,9 +51,22 @@ class _FakeServer {
   /// Utilisateur supprimé côté serveur : refresh refusé.
   bool refreshRejected = false;
 
+  /// Limite de débit atteinte : refresh refusé en 429.
+  bool rateLimited = false;
+
   late final client = MockClient((request) async {
     requests.add(request);
     if (offline) throw const SocketException('hors ligne');
+    if (rateLimited && request.url.path.endsWith('/token')) {
+      return http.Response(
+        jsonEncode({
+          'code': 429,
+          'error_code': 'over_request_rate_limit',
+          'msg': 'Request rate limit reached',
+        }),
+        429,
+      );
+    }
     if (refreshRejected && request.url.path.endsWith('/token')) {
       return http.Response(
         jsonEncode({
@@ -64,6 +77,9 @@ class _FakeServer {
         400,
       );
     }
+    if (request.url.path.endsWith('/token')) {
+      return http.Response(jsonEncode(_session('existant')), 200);
+    }
     if (request.url.path.endsWith('/signup')) {
       return http.Response(jsonEncode(_session('anonyme-1')), 200);
     }
@@ -72,6 +88,9 @@ class _FakeServer {
 
   int get signUps =>
       requests.where((r) => r.url.path.endsWith('/signup')).length;
+
+  int get refreshes =>
+      requests.where((r) => r.url.path.endsWith('/token')).length;
 }
 
 /// Stockage sécurisé en panne (Keychain verrouillé, Keystore défaillant).
@@ -183,6 +202,80 @@ void main() {
 
       expect(server.signUps, 1);
       expect(service.userId, 'anonyme-1');
+    });
+
+    test('limite de débit (429) : compte gardé, récupéré au nouvel essai',
+        () async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final storage = SecureSessionStorage(key: _key);
+      final server = _FakeServer();
+      final auth = _auth(server);
+      await auth.setInitialSession(jsonEncode(_session('existant')));
+      final service =
+          AuthService(auth, sessionStorage: storage, retryDelay: Duration.zero)
+            ..start();
+      addTearDown(service.dispose);
+      server.rateLimited = true;
+
+      await expectLater(auth.refreshSession(), throwsA(isA<AuthException>()));
+      await pumpEventQueue();
+
+      expect(server.signUps, 0, reason: 'pas de nouveau compte sur un 429');
+      expect(service.userId, isNull, reason: 'mode local en attendant');
+      expect(await storage.accessToken(), contains('existant'),
+          reason: 'session remise dans le stockage pour le prochain lancement');
+
+      // Retour au premier plan, limite levée : même compte.
+      server.rateLimited = false;
+      await service.ensureSignedIn();
+      expect(service.userId, 'existant');
+      expect(server.signUps, 0);
+    });
+
+    test('429 puis nouvel essai trop tôt : pas d\'appel, compte gardé',
+        () async {
+      final server = _FakeServer();
+      final auth = _auth(server);
+      await auth.setInitialSession(jsonEncode(_session('existant')));
+      final service = AuthService(auth, retryDelay: const Duration(hours: 1))
+        ..start();
+      addTearDown(service.dispose);
+      server.rateLimited = true;
+
+      await expectLater(auth.refreshSession(), throwsA(isA<AuthException>()));
+      await pumpEventQueue();
+      final refreshes = server.refreshes;
+
+      await service.ensureSignedIn();
+      expect(server.refreshes, refreshes, reason: 'délai entre deux essais');
+      expect(server.signUps, 0);
+    });
+
+    test('session perdue avant le démarrage du service : retentée', () async {
+      final server = _FakeServer();
+      final auth = _auth(server);
+      final restored = Session.fromJson(_session('existant'))!;
+
+      final service = AuthService(auth, initialSession: restored)..start();
+      addTearDown(service.dispose);
+      await pumpEventQueue();
+
+      expect(service.userId, 'existant');
+      expect(server.signUps, 0);
+    });
+
+    test('session perdue avant le démarrage, compte purgé : nouveau compte',
+        () async {
+      final server = _FakeServer()..refreshRejected = true;
+      final auth = _auth(server);
+      final restored = Session.fromJson(_session('purgé'))!;
+
+      final service = AuthService(auth, initialSession: restored)..start();
+      addTearDown(service.dispose);
+      await pumpEventQueue();
+
+      expect(service.userId, 'anonyme-1');
+      expect(server.signUps, 1);
     });
 
     test('suppression en cours : refresh refusé, pas de nouveau compte',
@@ -382,6 +475,61 @@ void main() {
 
       expect(client.auth.currentSession, isNotNull);
       expect(container.read(progressControllerProvider).totalXp, 50);
+    });
+
+    // Session refusée en 429 : le compte attend d'être récupéré.
+    Future<void> rateLimit(SupabaseClient client, _FakeServer server) async {
+      server.rateLimited = true;
+      await expectLater(
+          client.auth.refreshSession(), throwsA(isA<AuthException>()));
+      await pumpEventQueue();
+    }
+
+    int deleteCalls(_FakeServer server) => server.requests
+        .where((r) => r.url.path.endsWith('/rpc/delete_account'))
+        .length;
+
+    test('429 puis suppression, limite toujours là : erreur, rien effacé',
+        () async {
+      final (container, client, server) = await setUp();
+      await rateLimit(client, server);
+      expect(container.read(authServiceProvider)!.hasPendingRecovery, isTrue);
+
+      await expectLater(container.read(accountDeletionProvider).deleteAccount(),
+          throwsA(isA<AccountDeletionRetryLater>()));
+
+      expect(deleteCalls(server), 0);
+      expect(container.read(progressControllerProvider).totalXp, 50,
+          reason: 'progression locale gardée');
+      expect(server.signUps, 1, reason: 'aucun nouveau compte');
+      expect(container.read(authServiceProvider)!.hasPendingRecovery, isTrue);
+    });
+
+    test('429 puis suppression, limite levée : compte récupéré et supprimé',
+        () async {
+      final (container, client, server) = await setUp();
+      await rateLimit(client, server);
+      server.rateLimited = false;
+
+      await container.read(accountDeletionProvider).deleteAccount();
+
+      expect(deleteCalls(server), 1);
+      expect(container.read(progressControllerProvider).totalXp, 0);
+    });
+
+    test('429 puis suppression, compte introuvable : rien à supprimer',
+        () async {
+      final (container, client, server) = await setUp();
+      await rateLimit(client, server);
+      server
+        ..rateLimited = false
+        ..refreshRejected = true;
+
+      await container.read(accountDeletionProvider).deleteAccount();
+
+      expect(deleteCalls(server), 0);
+      expect(server.signUps, 1, reason: 'pas de compte créé pendant');
+      expect(container.read(progressControllerProvider).totalXp, 0);
     });
   });
 }

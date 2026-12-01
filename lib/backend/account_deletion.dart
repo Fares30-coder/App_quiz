@@ -33,18 +33,40 @@ class AccountDeletion {
   }
 }
 
+/// Compte impossible à joindre pour l'instant (session refusée
+/// temporairement) : rien n'est effacé, réessayer plus tard.
+class AccountDeletionRetryLater implements Exception {
+  const AccountDeletionRetryLater();
+}
+
 final accountDeletionProvider = Provider<AccountDeletion>((ref) {
   return AccountDeletion(
     deleteRemote: () async {
       final client = ref.read(supabaseClientProvider);
-      // Mode local, ou aucun compte créé (jamais connecté) : rien sur le
-      // serveur.
-      if (client == null || client.auth.currentSession == null) return;
+      // Mode local : rien sur le serveur.
+      if (client == null) return;
       final auth = ref.read(authServiceProvider);
-      // Rafraîchissement refusé juste après la suppression : pas de nouveau
-      // compte avant la purge locale (qui rétablit la reconnexion).
+      // Pas de nouveau compte avant la purge locale (qui rétablit la
+      // reconnexion) : ni sur un rafraîchissement refusé juste après la
+      // suppression, ni pendant la récupération ci-dessous.
       auth?.suspendAutoSignIn();
       try {
+        if (client.auth.currentSession == null) {
+          // Session refusée temporairement (429…) : le compte existe sans
+          // doute encore, il faut le récupérer pour le supprimer.
+          final outcome = auth != null && auth.hasPendingRecovery
+              ? await auth.recoverForDeletion()
+              : RecoveryOutcome.none;
+          switch (outcome) {
+            case RecoveryOutcome.none: // jamais connecté
+            case RecoveryOutcome.gone: // déjà supprimé côté serveur
+              return;
+            case RecoveryOutcome.retryLater:
+              throw const AccountDeletionRetryLater();
+            case RecoveryOutcome.recovered:
+              break;
+          }
+        }
         await client.rpc<void>('delete_account');
       } catch (_) {
         auth?.resumeAutoSignIn();

@@ -37,6 +37,8 @@ Future<void> main() async {
     SharedPreferences.getInstance(),
     initBackend(backend, sessionStorage: sessionStorage),
   ).wait;
+  // Session restaurée, avant tout rafraîchissement (voir AuthService).
+  final initialSession = supabase?.auth.currentSession;
   // Préchargement en arrière-plan : ne retarde pas le démarrage.
   final sounds = AudioplayersSoundService()..preload();
   runApp(
@@ -46,6 +48,7 @@ Future<void> main() async {
         soundServiceProvider.overrideWithValue(sounds),
         supabaseClientProvider.overrideWithValue(supabase),
         sessionStorageProvider.overrideWithValue(sessionStorage),
+        initialSessionProvider.overrideWithValue(initialSession),
         // Pubs : rien n'est appelé avant le consentement (ConsentController).
         adsPlatformProvider.overrideWithValue(GoogleAdsPlatform()),
         // Bannières : chargées seulement si `bannerAllowedProvider` (AdSlot).
