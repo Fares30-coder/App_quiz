@@ -260,8 +260,8 @@ tient sur le plan Pro, pas sur le Free (500 Mo au total).
 **Effet sur la récolte des réponses** : sans répétition, un compte voit
 les 560 questions (avec la bonne réponse après chaque réponse) en 56 quiz
 mix, contre ~390 quiz avec un tirage au hasard. Les limites existantes
-(20 quiz validés par heure, 10 abandonnés par jour) imposent environ 3 h à
-un compte. Le volume de questions n'est donc plus la parade principale :
+(20 quiz validés par heure, 10 abandonnés par jour ; un quiz abandonné
+révèle aussi les réponses) imposent environ 2 h 30 à 3 h à un compte. Le volume de questions n'est donc plus la parade principale :
 elle passe au repérage des comptes suspects (T15, avec le critère
 « volume » de D11) et à l'anti-abus (T14). Décision D11 dans `docs/plan.md`.
 
@@ -512,7 +512,10 @@ repéré ou masqué).
 
   Colonnes d'examen : motifs, quiz suspects, chronométrés, parfaits, quiz
   sur 7 jours, médiane des médianes, quiz le plus rapide, écart-type médian
-  (un bot répond à intervalle quasi fixe), dernier quiz, déjà masqué. Tri :
+  (un bot répond à intervalle quasi fixe), dernier quiz (tous quiz
+  confondus, hors fenêtre `since` comprise), déjà masqué. Les colonnes de
+  temps sont vides pour un compte listé seulement pour le volume sans quiz
+  chronométré. La fenêtre « volume » suit `now()`, pas `since`. Tri :
   deux motifs d'abord. Lecture seule, ne masque rien.
 - `private.leaderboard_hidden` : joueurs masqués. `weekly_leaderboard` les
   retire du classement des autres (top et rangs) ; le joueur masqué continue
