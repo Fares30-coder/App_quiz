@@ -171,13 +171,12 @@ Vérification réseau lent (T11, 2026-11-27) : simulateur iPhone 15 Pro (iOS,
 Xcode 27.2) + Network Link Conditioner sur le Mac, profil **3G** (~100 ms de
 délai, ~780 kbit/s), projet Supabase distant : réponses en moins de 10 s,
 **bonus rapidité accordé** par `submit_quiz`, aucun message de refus.
-Essai insuffisant : réponses rapides (marge large), pas de pertes de paquets,
-pas d'Android. **À refaire** : profils 3G puis « Very Bad Network »,
-réponses données vers 8-9 s, émulateur Android en réseau lent, puis noter
-ici la médiane et le pire cas du délai réseau. Tolérance à monter à 3 s si
-le pire cas dépasse ~1,5 s. Même requête pendant le test fermé (T29) sur les
-sessions des testeurs, en remplaçant le filtre par la période voulue
-(`supabase db query --remote --read-only "…"`) :
+Mesure (T11, 2026-12-01) : simulateur iPhone (Network Link Conditioner) et
+émulateur Android 14 (`-netspeed umts -netdelay umts`), réseau lent, projet
+distant, 20 réponses : délai réseau **médiane 111 ms, p95 279 ms, pire cas
+286 ms**, 0 bonus perdu. Tolérance de 2 s gardée. Même requête pendant le
+test fermé (T29) sur les sessions des testeurs, en remplaçant le filtre par
+la période voulue (`supabase db query --remote --read-only "…"`) :
 
 ```sql
 -- Délai réseau par réponse = temps serveur - temps déclaré (sessions < 2 j).
