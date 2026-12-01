@@ -15,6 +15,7 @@ import 'backend/supabase_provider.dart';
 import 'data/progress_repository.dart';
 import 'engagement/progress_controller.dart';
 import 'engagement/progress_sync.dart';
+import 'purchases/no_ads_controller.dart';
 import 'reminder/reminder_scheduler.dart';
 import 'screens/consent_screen.dart';
 import 'screens/shell_screen.dart';
@@ -99,6 +100,9 @@ class RootGate extends ConsumerWidget {
     if (onboardingDone) ref.watch(consentStartupProvider);
     // Interstitiel préchargé dès que les pubs sont autorisées (entre deux quiz).
     ref.watch(interstitialControllerProvider);
+    // Achat « sans pub » : SDK configuré dès la connexion (droit relu au
+    // lancement, pubs coupées sans attendre l'ouverture de l'écran).
+    ref.watch(noAdsControllerProvider);
     return onboardingDone ? const ShellScreen() : const ConsentScreen();
   }
 }

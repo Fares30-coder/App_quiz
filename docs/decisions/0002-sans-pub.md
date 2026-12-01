@@ -1,6 +1,6 @@
 # ADR 0002 — Option « sans pub » : modèle, prix, outil d'achat
 
-- Statut : **proposé** (devient accepté au merge de la PR par Fares)
+- Statut : **accepté** (PR #52 mergée par Fares le 2026-11-30)
 - Date : 2026-11-30
 - Portée : T23 (achat « sans pub »), gel offert chaque semaine aux joueurs « sans pub », `adsRemovedProvider`
 
@@ -82,7 +82,7 @@ Serveur (migration + Edge Function) :
   - pour chaque compte concerné, **relecture de l'état réel** via l'API REST RevenueCat (clé secrète v2 en lecture seule), jamais le contenu de l'événement ; upsert `updated_at = now()`. Le traitement est donc idempotent et indépendant de l'ordre des événements ; réponse 200 même pour un événement déjà traité (sinon RevenueCat le renvoie en boucle) ;
   - **transfert** (`TRANSFER`, restauration sur un autre compte) : relire et mettre à jour **les deux côtés** (`transferred_from` → droit retiré, `transferred_to` → relu), sinon un seul achat donnerait « sans pub » et un gel hebdo à plusieurs comptes. Garder le réglage RevenueCat par défaut « Transfer to new App User ID » : seul le titulaire du compte store peut déclencher un transfert ;
   - remboursement : droit retiré par la même relecture.
-- Gel hebdo : table `weekly_freeze_grants(user_id, week)` unique (comme `freeze_grants`), semaine ISO en `Europe/Paris`. Fonction publique sans paramètre (`auth.uid()`, `now()`) qui délègue à `private.grant_weekly_freeze(uid, as_of)` : lit `ads_removed` dans `entitlements` (jamais un paramètre client), verrouille `profiles … for update`, applique les jours manqués comme `grant_rewarded_freeze`, plafond de 2, **pas de rattrapage** des semaines passées. Appelée au lancement et en fin de quiz.
+- Gel hebdo : table `weekly_freeze_grants(user_id, week)` unique (comme `freeze_grants`), semaine ISO en `Europe/Paris`. Fonction publique sans paramètre (`auth.uid()`, `now()`) qui délègue à `private.claim_weekly_freeze(uid, as_of)` : lit `ads_removed` dans `entitlements` (jamais un paramètre client), verrouille `profiles … for update`, applique les jours manqués comme `grant_rewarded_freeze`, plafond de 2, **pas de rattrapage** des semaines passées. Appelée à chaque synchronisation (lancement, retour au premier plan) et en fin de quiz ; nommée `claim_weekly_freeze` (renvoie aussi le droit).
 - Suppression de compte : `delete_account` supprime `entitlements` et `weekly_freeze_grants` (cascade) et le client RevenueCat (`DELETE /subscribers/{id}`) ; le client appelle `Purchases.logOut()`. À mentionner dans la politique de confidentialité.
 
 Client :
@@ -105,6 +105,7 @@ Tests : sandbox iOS (compte testeur) et licence de test Google ; cas achat, rest
 - **Client modifié qui se déclare « sans pub »** : il ne perd que les pubs (manque à gagner limité) ; le gel offert, lui, n'est accordé que par le serveur.
 - **Faux webhook** : secret dans l'en-tête + relecture de l'état via l'API RevenueCat, donc un appel forgé ne peut rien accorder.
 - **Remboursement** : le droit est retiré via le webhook ; les gels déjà accordés restent (au plus 1 gel la semaine du remboursement, coût négligeable).
+- **Restaurations en va-et-vient** : un même compte store peut restaurer sur un compte A, recevoir le gel de la semaine, puis restaurer sur B et le recevoir à nouveau. Au plus 1 gel par compte et par semaine : accepté.
 - **Achats sandbox** (TestFlight, licence de test Google) : ils donnent un vrai droit en production. Accepté (la revue Apple en a besoin) ; comptes testeurs limités aux proches.
 - **Prix mal calibré** : modifiable dans les consoles sans mise à jour ; suivre la conversion de l'écran « sans pub » (T24).
 - **RevenueCat indisponible ou change ses tarifs** : les achats restent dans les stores ; migration vers `in_app_purchase` possible plus tard (les reçus restent valides).

@@ -16,6 +16,7 @@ import '../models/player_progress.dart';
 import '../models/quiz_submission.dart';
 import '../models/server_profile.dart';
 import '../models/streak.dart';
+import '../purchases/no_ads_controller.dart';
 import 'dates.dart';
 import 'progress_controller.dart';
 
@@ -126,6 +127,34 @@ class ProgressSync {
     } catch (e) {
       _log('synchronisation impossible, mode local', e);
     }
+    try {
+      await _claimWeeklyFreeze(userId);
+    } catch (e) {
+      _log('droit « sans pub » non relu, réessai au prochain sync', e);
+    }
+  }
+
+  /// Droit « sans pub » vu par le serveur (mis en cache) et gel offert de la
+  /// semaine (`claim_weekly_freeze`, T23). Seulement files vidées : la RPC
+  /// applique les jours manqués (même règle que [grantRewardedFreeze]).
+  /// Pour un joueur sans droit, le serveur ne modifie rien.
+  Future<void> _claimWeeklyFreeze(String userId) async {
+    if (!_queue.isEmpty || !_days.isEmpty) return;
+    final result = await _source.claimWeeklyFreeze();
+    if (_ref.read(authUserIdProvider) != userId) return;
+    await _ref
+        .read(serverAdsRemovedProvider.notifier)
+        .record(userId, result.adsRemoved);
+    if (!result.adsRemoved) return;
+    // Quiz terminé pendant l'appel : le profil renvoyé ne le compte pas
+    // encore, il ne doit pas remplacer la progression locale (en avance).
+    // Le gel accordé sera repris au prochain profil serveur.
+    if (!_queue.isEmpty || !_days.isEmpty) return;
+    if (result.profile.lastQuizAt != null) {
+      _apply(result.profile);
+    } else if (result.granted) {
+      _ref.read(progressControllerProvider.notifier).addStreakFreeze();
+    }
   }
 
   /// XP validés par le serveur, par quiz envoyé (lus par [submitQuiz]).
@@ -145,6 +174,14 @@ class ProgressSync {
       await _flush();
     } catch (e) {
       _log('quiz non envoyé, réessai au prochain sync', e);
+    }
+    // Joueur « sans pub » : gel de la semaine demandé aussi en fin de quiz.
+    if (_ref.read(serverAdsRemovedProvider)) {
+      try {
+        await _claimWeeklyFreeze(submission.userId);
+      } catch (e) {
+        _log('gel de la semaine non demandé, réessai au prochain sync', e);
+      }
     }
     return _xpGained.remove(submission.id);
   }

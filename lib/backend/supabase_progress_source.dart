@@ -4,6 +4,7 @@ import '../models/freeze_grant.dart';
 import '../models/offline_day.dart';
 import '../models/quiz_submission.dart';
 import '../models/server_profile.dart';
+import '../models/weekly_freeze.dart';
 
 /// Accès Supabase à la progression : lecture de `profiles`, objectif du
 /// jour (`set_daily_goal`), quiz terminés (`submit_quiz`), journées
@@ -58,6 +59,13 @@ class SupabaseProgressSource {
     final json =
         await _client.rpc<Map<String, dynamic>>('grant_rewarded_freeze');
     return FreezeGrantResult.fromJson(json);
+  }
+
+  /// Gel offert chaque semaine aux joueurs « sans pub » ; renvoie aussi le
+  /// droit vu par le serveur. Lève une erreur en cas d'échec.
+  Future<WeeklyFreezeResult> claimWeeklyFreeze() async {
+    final json = await _client.rpc<Map<String, dynamic>>('claim_weekly_freeze');
+    return WeeklyFreezeResult.fromJson(json);
   }
 }
 

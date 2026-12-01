@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/pending_offline_day_repository.dart';
 import '../data/pending_quiz_repository.dart';
 import '../engagement/progress_controller.dart';
+import '../purchases/no_ads_controller.dart';
 import 'auth_service.dart';
 import 'supabase_provider.dart';
 
@@ -15,6 +16,7 @@ import 'supabase_provider.dart';
 /// 2. Session locale (Keychain / Keystore) et files d'attente.
 /// 3. Progression locale : l'app repart au premier lancement ; un nouveau
 ///    compte anonyme sera créé en arrière-plan.
+/// 4. Achat « sans pub » : SDK RevenueCat détaché, cache du droit effacé.
 class AccountDeletion {
   AccountDeletion({
     required Future<void> Function() deleteRemote,
@@ -45,6 +47,15 @@ final accountDeletionProvider = Provider<AccountDeletion>((ref) {
       await ref.read(pendingQuizRepositoryProvider).clear();
       await ref.read(pendingOfflineDayRepositoryProvider).clear();
       ref.read(progressControllerProvider.notifier).reset();
+      // Achat « sans pub » : détache le compte du SDK RevenueCat et oublie
+      // le droit serveur en cache. L'achat reste lié au compte store : il
+      // pourra être restauré sur le nouveau compte.
+      await ref.read(serverAdsRemovedProvider.notifier).clear();
+      try {
+        await ref.read(purchaseBackendProvider).logOut();
+      } catch (_) {
+        // SDK non configuré ou hors ligne : sans effet sur la suppression.
+      }
     },
   );
 });

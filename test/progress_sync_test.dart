@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:quizzeo/ads/banner_ads.dart';
 import 'package:quizzeo/backend/auth_service.dart';
 import 'package:quizzeo/backend/supabase_provider.dart';
 import 'package:quizzeo/data/pending_offline_day_repository.dart';
@@ -20,6 +21,7 @@ import 'package:quizzeo/models/question.dart';
 import 'package:quizzeo/models/quiz_submission.dart';
 import 'package:quizzeo/models/server_profile.dart';
 import 'package:quizzeo/models/streak.dart';
+import 'package:quizzeo/purchases/no_ads_controller.dart';
 import 'package:quizzeo/quiz/quiz_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -159,8 +161,40 @@ class _FakeServer {
           headers: {'content-type': 'application/json'},
           request: request);
     }
+    if (path == '/rest/v1/rpc/claim_weekly_freeze' &&
+        request.method == 'POST') {
+      if (rpcOffline) throw const SocketException('hors ligne');
+      final p = profile!;
+      String? reason;
+      if (!adsRemoved) {
+        reason = 'not_entitled';
+      } else if (weeklyClaimed) {
+        reason = 'weekly_limit';
+      } else if ((p['freezes'] as int) >= 2) {
+        reason = 'full';
+      } else {
+        weeklyClaimed = true;
+        p['freezes'] = (p['freezes'] as int) + 1;
+      }
+      return http.Response(
+          jsonEncode({
+            'ads_removed': adsRemoved,
+            'granted': reason == null,
+            'reason': reason,
+            'profile': p,
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+          request: request);
+    }
     return http.Response('{"message":"interdit"}', 403, request: request);
   });
+
+  /// Droit « sans pub » côté serveur (`claim_weekly_freeze`, T23).
+  bool adsRemoved = false;
+
+  /// Gel de la semaine déjà offert.
+  bool weeklyClaimed = false;
 
   /// Refus « propre » forcé de `grant_rewarded_freeze` (ex. `daily_limit`).
   String? grantRefusal;
@@ -944,7 +978,10 @@ void main() {
       await sync.sync(force: true);
       final rpcs = [
         for (final p in server.paths)
-          if (p.contains('/rpc/') && !p.endsWith('set_daily_goal')) p
+          if (p.contains('/rpc/') &&
+              !p.endsWith('set_daily_goal') &&
+              !p.endsWith('claim_weekly_freeze'))
+            p
       ];
       expect(rpcs.toSet().toList(), [
         '/rest/v1/rpc/validate_offline_day',
@@ -1071,6 +1108,85 @@ void main() {
       await expectLater(c.read(progressSyncProvider)!.grantRewardedFreeze(),
           throwsA(anything));
       expect(c.read(progressControllerProvider).streak.freezes, 0);
+    });
+  });
+
+  group('claimWeeklyFreeze (sans pub, T23)', () {
+    test('sans droit : profil inchangé, droit serveur faux', () async {
+      server.profile = _profile(lastQuizAt: '2026-11-25T18:00:00+00:00')
+        ..['freezes'] = 0;
+      final c = await container();
+      await c.read(progressSyncProvider)!.sync(force: true);
+
+      expect(server.paths, contains('/rest/v1/rpc/claim_weekly_freeze'));
+      expect(c.read(serverAdsRemovedProvider), isFalse);
+      expect(c.read(progressControllerProvider).streak.freezes, 0);
+    });
+
+    test('sans pub : gel offert appliqué, droit mis en cache', () async {
+      server
+        ..profile =
+            (_profile(lastQuizAt: '2026-11-25T18:00:00+00:00')..['freezes'] = 0)
+        ..adsRemoved = true;
+      final c = await container();
+      await c.read(progressSyncProvider)!.sync(force: true);
+
+      expect(c.read(serverAdsRemovedProvider), isTrue);
+      expect(c.read(progressControllerProvider).streak.freezes, 1);
+      expect(
+          c
+              .read(sharedPreferencesProvider)
+              .getString(ServerAdsRemoved.storageKey),
+          'joueur-1');
+      expect(c.read(adsRemovedProvider), isTrue);
+    });
+
+    test('remboursement : droit retiré du cache', () async {
+      server
+        ..profile = _profile(lastQuizAt: '2026-11-25T18:00:00+00:00')
+        ..adsRemoved = true;
+      final c = await container();
+      final sync = c.read(progressSyncProvider)!;
+      await sync.sync(force: true);
+      expect(c.read(serverAdsRemovedProvider), isTrue);
+
+      server.adsRemoved = false;
+      await sync.sync(force: true);
+      expect(c.read(serverAdsRemovedProvider), isFalse);
+      expect(
+          c
+              .read(sharedPreferencesProvider)
+              .getString(ServerAdsRemoved.storageKey),
+          isNull);
+    });
+
+    test('quiz en attente non envoyé : gel non demandé', () async {
+      server
+        ..profile = _profile(lastQuizAt: '2026-11-25T18:00:00+00:00')
+        ..adsRemoved = true
+        ..submitError = 'PT429';
+      final c = await container();
+      await c.read(pendingQuizRepositoryProvider).add(QuizSubmission(
+          id: 'quiz-1',
+          userId: 'joueur-1',
+          playedAt: _now.subtract(const Duration(minutes: 5))));
+      await c.read(progressSyncProvider)!.sync(force: true);
+
+      expect(server.paths, isNot(contains('/rest/v1/rpc/claim_weekly_freeze')));
+    });
+
+    test('droit en cache pour un autre compte : ignoré', () async {
+      SharedPreferences.setMockInitialValues({
+        'progress_v1': jsonEncode(_local.toJson()),
+        ServerAdsRemoved.storageKey: 'autre-joueur',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final c = ProviderContainer(overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authUserIdProvider.overrideWithValue('joueur-1'),
+      ]);
+      addTearDown(c.dispose);
+      expect(c.read(serverAdsRemovedProvider), isFalse);
     });
   });
 }

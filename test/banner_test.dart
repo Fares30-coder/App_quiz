@@ -276,6 +276,7 @@ void main() {
       final loader = FakeBannerLoader();
       final container = ProviderContainer(overrides: [
         adsReadyProvider.overrideWithValue(true),
+        adsRemovedProvider.overrideWithValue(false),
         bannerLoaderProvider.overrideWithValue(loader),
       ]);
       addTearDown(container.dispose);
