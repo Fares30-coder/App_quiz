@@ -25,6 +25,46 @@ local et réessaie au retour au premier plan. Session dans le Keychain / Keystor
 Dashboard (projet Paris) : Authentication > Sign In / Providers > « Allow
 anonymous sign-ins » activé ; limites de débit dans Authentication > Rate Limits.
 
+### Anti-abus des comptes anonymes (T14)
+
+Réglages du Dashboard (projet Paris, Authentication > Rate Limits), à
+vérifier avant le test fermé :
+
+| Limite | Valeur | Pourquoi |
+|---|---|---|
+| Anonymous sign-ins (par heure et par IP) | **30** | Plusieurs joueurs partagent souvent une IP (4G, wifi public) ; 30 suffit pour l'usage normal, un script est vite bloqué |
+| Token refreshes (par 5 min et par IP) | **1 800** (défaut 150) | Beaucoup de joueurs derrière une même IP (CGNAT 4G, wifi d'école) : un refus (429) efface la session et l'app recrée un compte anonyme, progression serveur perdue |
+| Sign-ups / sign-ins (par 5 min et par IP) | 30 (défaut) | Sans objet tant que seule la connexion anonyme existe |
+
+Pas de CAPTCHA pour l'instant (décision D4 de `docs/plan.md`) : il
+demanderait une vue web dans Flutter. À activer (Authentication > Attack
+Protection, Turnstile) seulement si des créations massives apparaissent :
+surveiller le nombre de comptes créés par jour,
+
+```sql
+select created_at::date as jour, count(*) from auth.users
+ where is_anonymous group by 1 order by 1 desc limit 14;
+```
+
+Purge (`private.purge_inactive_anonymous_users()`, pg_cron chaque nuit à
+03:40 UTC, migration `*_purge_anonymes.sql`) : supprime les comptes
+**anonymes** inactifs depuis 30 jours s'ils n'ont jamais joué, 90 jours
+sinon (activité = création, connexion, rafraîchissement de session,
+dernier quiz). Jamais purgés : comptes liés à Apple/Google (T12, plus
+anonymes) et acheteurs « sans pub » (ligne dans `entitlements`). Données
+supprimées en cascade comme pour `delete_account()`, 5 000 comptes au
+plus par nuit. Côté app, une session refusée (compte purgé, ou
+toute erreur 4xx au rafraîchissement, d'où la limite relevée ci-dessus)
+est effacée et `AuthService` recrée un compte anonyme ; la progression affichée reste
+locale jusqu'au prochain quiz, puis repart de celle du nouveau compte.
+
+RevenueCat (Project settings > Restore behavior) : « Transfer to new App
+User ID », pour qu'un acheteur dont le webhook n'a pas abouti (pas de ligne
+`entitlements`, donc purgeable) retrouve son achat en restaurant.
+
+Vérifier le job : `select * from cron.job_run_details where command like
+'%purge_inactive_anonymous%' order by start_time desc limit 5;`
+
 ## Progression (`profiles`)
 
 Une ligne par utilisateur, créée par trigger à l'inscription (migration
@@ -515,10 +555,10 @@ doit renvoyer une erreur ou `false`.
 
 ### À faire avant la publication
 
-- Comptes anonymes en prod : captcha (Dashboard > Authentication > Attack
-  Protection) et limite de créations par IP. Aussi le recours si des
-  signalements de questions abusifs apparaissent (plafond actuel : 20 par
-  compte et par jour).
+- Comptes anonymes en prod : limites de débit vérifiées dans le Dashboard
+  (voir « Anti-abus des comptes anonymes », T14) ; captcha seulement si des
+  abus apparaissent. Aussi le recours si des signalements de questions
+  abusifs apparaissent (plafond actuel : 20 par compte et par jour).
 - Classement en cache (table remplie par `pg_cron`, par exemple chaque
   minute) quand le volume de `quiz_results` grossit.
 - Politique de confidentialité : indiquer que le classement révèle
@@ -686,7 +726,7 @@ Tests SQL : `supabase test db` (pgTAP, `tests/profiles_test.sql`,
 `tests/temps_serveur_test.sql`, `tests/questions_serveur_test.sql`,
 `tests/weekly_leaderboard_test.sql`, `tests/serie_hors_ligne_test.sql`,
 `tests/question_reports_test.sql`, `tests/source_explication_test.sql`,
-`tests/gel_pub_test.sql`).
+`tests/gel_pub_test.sql`, `tests/purge_anonymes_test.sql`).
 
 ## Commandes à lancer soi-même
 

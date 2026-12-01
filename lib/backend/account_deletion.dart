@@ -40,7 +40,16 @@ final accountDeletionProvider = Provider<AccountDeletion>((ref) {
       // Mode local, ou aucun compte créé (jamais connecté) : rien sur le
       // serveur.
       if (client == null || client.auth.currentSession == null) return;
-      await client.rpc<void>('delete_account');
+      final auth = ref.read(authServiceProvider);
+      // Rafraîchissement refusé juste après la suppression : pas de nouveau
+      // compte avant la purge locale (qui rétablit la reconnexion).
+      auth?.suspendAutoSignIn();
+      try {
+        await client.rpc<void>('delete_account');
+      } catch (_) {
+        auth?.resumeAutoSignIn();
+        rethrow;
+      }
     },
     clearLocal: () async {
       await ref.read(authServiceProvider)?.purgeLocalSession();

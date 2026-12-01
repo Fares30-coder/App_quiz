@@ -48,9 +48,22 @@ class _FakeServer {
   final requests = <http.Request>[];
   bool offline = false;
 
+  /// Utilisateur supprimé côté serveur : refresh refusé.
+  bool refreshRejected = false;
+
   late final client = MockClient((request) async {
     requests.add(request);
     if (offline) throw const SocketException('hors ligne');
+    if (refreshRejected && request.url.path.endsWith('/token')) {
+      return http.Response(
+        jsonEncode({
+          'code': 400,
+          'error_code': 'refresh_token_not_found',
+          'msg': 'Invalid Refresh Token: Refresh Token Not Found',
+        }),
+        400,
+      );
+    }
     if (request.url.path.endsWith('/signup')) {
       return http.Response(jsonEncode(_session('anonyme-1')), 200);
     }
@@ -154,6 +167,56 @@ void main() {
 
       expect(auth.currentSession, isNull);
       expect(await storage.hasAccessToken(), isFalse);
+    });
+
+    test('compte purgé côté serveur : nouveau compte anonyme', () async {
+      final server = _FakeServer();
+      final auth = _auth(server);
+      await auth.setInitialSession(jsonEncode(_session('purgé')));
+      final service = AuthService(auth)..start();
+      addTearDown(service.dispose);
+      server.refreshRejected = true;
+
+      // Jeton de rafraîchissement refusé (utilisateur supprimé, T14).
+      await expectLater(auth.refreshSession(), throwsA(isA<AuthException>()));
+      await pumpEventQueue();
+
+      expect(server.signUps, 1);
+      expect(service.userId, 'anonyme-1');
+    });
+
+    test('suppression en cours : refresh refusé, pas de nouveau compte',
+        () async {
+      final server = _FakeServer();
+      final auth = _auth(server);
+      await auth.setInitialSession(jsonEncode(_session('supprimé')));
+      final service = AuthService(auth)..start();
+      addTearDown(service.dispose);
+      server.refreshRejected = true;
+
+      service.suspendAutoSignIn();
+      await expectLater(auth.refreshSession(), throwsA(isA<AuthException>()));
+      await pumpEventQueue();
+      expect(server.signUps, 0);
+
+      // Purge locale terminée : la reconnexion automatique est rétablie.
+      await service.purgeLocalSession();
+      await service.ensureSignedIn();
+      expect(server.signUps, 1);
+    });
+
+    test('déconnexion volontaire : pas de nouveau compte automatique',
+        () async {
+      final server = _FakeServer();
+      final auth = _auth(server);
+      await auth.setInitialSession(jsonEncode(_session('existant')));
+      final service = AuthService(auth)..start();
+      addTearDown(service.dispose);
+
+      await service.purgeLocalSession();
+      await pumpEventQueue();
+
+      expect(server.signUps, 0);
     });
 
     test('purge locale : file des quiz en attente vidée', () async {
