@@ -54,3 +54,15 @@ config/*.json
 
 # Copies de travail des agents Claude Code
 .claude/worktrees/
+
+# Config MCP locale (peut contenir des jetons d'accès)
+.mcp.json
+
+# Sortie générée par graphify
+graphify-out/
+
+# Captures d'écran de `flutter screenshot` (racine)
+/flutter_*.png
+
+# Verrou des skills installés en local
+skills-lock.json
