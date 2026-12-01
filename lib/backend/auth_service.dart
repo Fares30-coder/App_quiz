@@ -15,6 +15,12 @@ import 'supabase_provider.dart';
 /// sinon un compte anonyme est créé. Hors ligne ou en cas d'erreur, l'app
 /// reste jouable en local et une nouvelle tentative a lieu au retour au
 /// premier plan (au plus une fois par [retryDelay]) ou au prochain lancement.
+///
+/// Session refusée par le serveur (compte purgé, T14, **ou** jeton refusé :
+/// toute erreur 4xx au rafraîchissement, limite de débit comprise) : GoTrue
+/// efface la session et émet `signedOut` avec une raison autre que
+/// `userInitiated` ; un nouveau compte anonyme est alors créé, sauf pendant
+/// une suppression de compte ([suspendAutoSignIn]).
 class AuthService {
   AuthService(
     this._auth, {
@@ -36,6 +42,14 @@ class AuthService {
   DateTime? _lastFailure;
   AppLifecycleListener? _lifecycle;
   StreamSubscription<AuthState>? _debugSubscription;
+  StreamSubscription<AuthState>? _expiredSubscription;
+  bool _autoSignInSuspended = false;
+
+  /// Pas de nouveau compte automatique jusqu'à [resumeAutoSignIn] ou la fin
+  /// de [purgeLocalSession] : appelée avant `delete_account`, pour qu'un
+  /// rafraîchissement refusé entre-temps ne recrée pas de compte.
+  void suspendAutoSignIn() => _autoSignInSuspended = true;
+  void resumeAutoSignIn() => _autoSignInSuspended = false;
 
   /// Identifiant de l'utilisateur connecté, ou `null`.
   String? get userId => _auth.currentUser?.id;
@@ -45,6 +59,18 @@ class AuthService {
     unawaited(ensureSignedIn());
     _lifecycle ??= AppLifecycleListener(
       onResume: () => unawaited(ensureSignedIn()),
+    );
+    _expiredSubscription ??= _auth.onAuthStateChange.listen(
+      (state) {
+        final reason = state.signOutReason;
+        if (!_autoSignInSuspended &&
+            state.event == AuthChangeEvent.signedOut &&
+            reason != null &&
+            reason != SignOutReason.userInitiated) {
+          unawaited(ensureSignedIn());
+        }
+      },
+      onError: (Object _) {},
     );
     if (kDebugMode) {
       String? lastId;
@@ -99,11 +125,13 @@ class AuthService {
     } catch (e) {
       _logError('effacement des données locales impossible', e);
     }
+    _autoSignInSuspended = false;
   }
 
   void dispose() {
     _lifecycle?.dispose();
     unawaited(_debugSubscription?.cancel());
+    unawaited(_expiredSubscription?.cancel());
   }
 }
 
