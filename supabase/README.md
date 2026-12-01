@@ -27,8 +27,8 @@ anonymous sign-ins » activé ; limites de débit dans Authentication > Rate Lim
 
 ### Anti-abus des comptes anonymes (T14)
 
-Réglages du Dashboard (projet Paris, Authentication > Rate Limits), à
-vérifier avant le test fermé :
+Réglages du Dashboard (projet Paris, Authentication > Rate Limits),
+**faits** (vérifié le 2026-12-01) :
 
 | Limite | Valeur | Pourquoi |
 |---|---|---|
