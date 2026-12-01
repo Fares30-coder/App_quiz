@@ -53,10 +53,24 @@ sinon (activité = création, connexion, rafraîchissement de session,
 dernier quiz). Jamais purgés : comptes liés à Apple/Google (T12, plus
 anonymes) et acheteurs « sans pub » (ligne dans `entitlements`). Données
 supprimées en cascade comme pour `delete_account()`, 5 000 comptes au
-plus par nuit. Côté app, une session refusée (compte purgé, ou
-toute erreur 4xx au rafraîchissement, d'où la limite relevée ci-dessus)
-est effacée et `AuthService` recrée un compte anonyme ; la progression affichée reste
-locale jusqu'au prochain quiz, puis repart de celle du nouveau compte.
+plus par nuit. Côté app (`AuthService`), quand le rafraîchissement de
+session est refusé, la dernière session connue est retentée : erreur
+passagère (429, réseau, 5xx) → compte gardé, session remise dans le
+stockage, mode local et nouvel essai au premier plan ou au lancement
+suivant ; autre refus (compte purgé : `refresh_token_not_found`,
+`session_not_found`, `user_not_found`…) → la session est effacée et un
+nouveau compte anonyme est créé ; la progression affichée reste locale
+jusqu'au prochain quiz, puis repart de celle du nouveau compte.
+
+Tri volontairement prudent : tout autre 4xx (page d'erreur d'un proxy,
+`refresh_token_already_used` hors de la fenêtre de réutilisation) compte
+comme définitif et recrée un compte. Suppression du compte pendant
+l'attente : la session est d'abord récupérée pour appeler `delete_account` ;
+compte introuvable (seulement `refresh_token_not_found`,
+`session_not_found`, `user_not_found`) → rien à supprimer sur le serveur ;
+sinon erreur « réessaie » et rien n'est effacé en local. La remise en
+stockage repose sur l'ordre des écouteurs (supabase_flutter avant
+`AuthService`) : à revérifier à chaque mise à jour de supabase_flutter.
 
 RevenueCat (Project settings > Restore behavior) : « Transfer to new App
 User ID », pour qu'un acheteur dont le webhook n'a pas abouti (pas de ligne
