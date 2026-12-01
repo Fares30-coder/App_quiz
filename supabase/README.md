@@ -222,6 +222,48 @@ Migration `*_temps_serveur.sql` : supprime les sessions non soumises
 créées par l'ancien `start_quiz` (elles avaient reçu leurs 10 énoncés) ; les
 joueurs concernés recommencent leur quiz ou leur défi du jour.
 
+## Non-répétition sur 30 jours (T38)
+
+Migration `*_non_repetition.sql`, données dans le schéma `private` (aucun
+accès client).
+
+- `private.question_history (user_id, question_id, seen_at)` : dernière fois
+  qu'une question a été **servie** à un joueur (heure serveur). Remplie par
+  un déclencheur sur `quiz_session_questions` quand `served_at` est
+  renseigné (`start_quiz` pour la question 1, `next_question` pour les
+  suivantes), défi du jour compris. Une question jamais affichée (quiz
+  abandonné avant) n'est pas marquée vue. Une ligne par question, rafraîchie
+  à chaque service.
+- `start_quiz` (modes mix et catégorie) tire d'abord, au hasard, les
+  questions jamais vues ou vues il y a plus de 30 jours. Si le stock est
+  épuisé (ex. une catégorie de 80 questions après 8 quiz), il complète avec
+  celles vues il y a le plus longtemps : le quiz fait toujours 10 questions.
+- Défi du jour inchangé : même quiz pour tous, sans tenir compte de
+  l'historique (ses questions comptent comme vues pour les quiz suivants).
+- Purge pg_cron `purge-question-history` (03:45 UTC) :
+  `private.purge_question_history()` supprime les lignes de plus de 30 jours.
+  Historique supprimé avec le compte (cascade).
+- Volume : au plus une ligne par joueur et par question vue en 30 jours.
+
+Suivi (SQL Editor) : questions vues par joueur actif, pour savoir quand le
+stock devient trop juste.
+
+```sql
+select user_id, count(*) as vues_30j from private.question_history
+ group by user_id order by vues_30j desc limit 20;
+select pg_size_pretty(pg_total_relation_size('private.question_history'));
+```
+
+Ordre de grandeur : ~1,5 M lignes (~200 Mo) pour 10 000 joueurs actifs ;
+tient sur le plan Pro, pas sur le Free (500 Mo au total).
+
+**Effet sur la récolte des réponses** : sans répétition, un compte voit
+les 560 questions (avec la bonne réponse après chaque réponse) en 56 quiz
+mix, environ 2 h avec la limite de 30 quiz/h, contre ~390 quiz avec un
+tirage au hasard. Le volume de questions n'est donc plus la parade
+principale : elle passe au repérage des comptes suspects (T15) et à
+l'anti-abus (T14). Durcissements à trancher : décision D11 de `docs/plan.md`.
+
 ## Série hors ligne (`validate_offline_day`)
 
 Migration `*_serie_hors_ligne.sql`. Un quiz local (lot hors ligne, jamais
@@ -505,7 +547,7 @@ select h.*, p.display_name from private.leaderboard_hidden h
 Pas de masquage automatique : un joueur très fort et rapide reste possible,
 la décision est humaine. Le temps serveur comprend la latence réseau ; un
 tricheur qui attend volontairement 2 s par question passe sous le radar
-(parade principale : 500+ questions et non-répétition, T16 et T38) ; sa
+(le volume de questions freine la récolte des réponses, moins depuis T38 : voir § Non-répétition) ; sa
 régularité (écart-type faible) reste visible à l'examen. Limites assumées :
 le joueur masqué voit qu'il a disparu depuis un second compte, et supprimer
 puis recréer son compte annule le masquage (droit à l'effacement).
