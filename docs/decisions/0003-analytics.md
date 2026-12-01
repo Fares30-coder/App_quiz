@@ -36,6 +36,7 @@ Sans clé (`POSTHOG_API_KEY`, `SENTRY_DSN` vides), rien n'est initialisé : dev,
 - PostHog ne fait pas partie des outils évalués par la CNIL : l'exemption tient à la configuration ci-dessus. Toute nouvelle donnée ou tout nouvel événement doit être relu à l'aune de ces limites (revue `securite` / `conformite-stores`).
 - PostHog et Sentry sont des sociétés américaines (CLOUD Act) : mentionné dans la politique de confidentialité.
 - À régler dans les consoles (Fares), **avant de publier la politique** : PostHog, « Discard client IP data » activé, rétention à 13 mois maximum, DPA accepté et aucun partage de données pour le compte de PostHog ; Sentry, « Prevent storing of IP addresses », rétention, limite de quota (le DSN est public : un tiers pourrait envoyer du bruit).
+- Conservation PostHog : 1 an sur l'offre gratuite (fixe, conforme aux 13 mois). Passage à une offre payante : 2 ans par défaut (nouvelles offres depuis novembre 2026), à réduire ou à reporter dans la politique.
 - Les plantages natifs (iOS, Android) passent par les SDK natifs et pas par `scrub` : ils ne contiennent que des piles natives, sans donnée de l'app.
 - Builds obfusqués (`tool/build_store.sh`) : envoyer les symboles de debug à Sentry (`sentry_dart_plugin`) pour avoir des piles lisibles. À faire avec T26.
 - App Store « App Privacy » et Google Play « Sécurité des données » : déclarer « Données d'utilisation » et « Diagnostics », non liées à l'identité, sans suivi (T27).
