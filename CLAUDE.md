@@ -1,7 +1,7 @@
-# Quizzéo — App de quiz de culture générale
+# Pigé — App de quiz de culture générale
 
 ## Projet
-App mobile iOS + Android (lancement simultané) de quiz de culture générale, nom retenu : **Quizzéo**.
+App mobile iOS + Android (lancement simultané) de quiz de culture générale, nom retenu : **Pigé**.
 Revenus : publicités (AdMob) + achat in-app pour supprimer les pubs. Acquisition organique via TikTok.
 Développeur : Fares Haouari (full stack, à l'aise en React/Node/Flutter). Projet perso de revenus passifs.
 
@@ -64,7 +64,7 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
 - iOS + Android en même temps
 - Flutter retenu (React Native/Expo écarté après comparaison)
 - État : Riverpod (`flutter_riverpod`)
-- Nom Quizzéo gardé malgré des noms proches (Quizeo.ai, Qizeo) : risque de marque à garder en tête
+- Nom **Pigé** (2026-12-01), remplace « Quizzéo » : enseigne « QUIZEO » (Tamarin Education, logiciel/éducation) phonétiquement identique ; Pigé : aucune marque FR/EM/WO sur TMview, aucune société ni app iOS du même nom. Dépôt INPI classes 9 et 41 à faire (Fares). Identifiants techniques gardés : paquet Dart `quizzeo`, bundle ID / applicationId `com.quizzeo.quizzeo`, produit `quizzeo_sans_pub`, URL `legal.quizzeo.workers.dev`
 - Back-end : Supabase (Paris, `eu-west-3`), plan Free en dev puis Pro (25 $/mois) dès le test fermé ; Firebase et Scaleway écartés (ADR 0001)
 - Différenciation (2026-11-26, voir `marketing/strategie-produit.md`) : défi du jour partageable en grille sans spoiler, questions fiables (source + signalement), ancrage francophone
   - Signalement : 4 motifs fixes, pas de texte libre

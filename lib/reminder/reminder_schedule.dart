@@ -90,7 +90,7 @@ ReminderSlot _slot(int index, DateTime day, int minutes) => ReminderSlot(
       id: index,
       // DateTime local : l'heure murale reste juste aux changements d'heure.
       when: DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60),
-      title: 'Quizzéo',
+      title: 'Pigé',
       body: reminderMessageFor(day),
     );
 

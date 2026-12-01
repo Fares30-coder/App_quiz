@@ -1,4 +1,4 @@
-# Charte de marque — Quizzéo
+# Charte de marque — Pigé
 
 Version 1 · 25 nov. 2026. Source de vérité pour les maquettes (`design/maquettes/`), le `ThemeData` Flutter et les visuels marketing.
 
@@ -6,13 +6,15 @@ Version 1 · 25 nov. 2026. Source de vérité pour les maquettes (`design/maquet
 
 **Promesse :** « 10 questions, 5 minutes, et tu sais ce que tu vaux. »
 **Personnalité :** vive, chaleureuse, un peu taquine, jamais condescendante. Une culture G de comptoir sympa, pas un examen.
-**Signature visuelle :** le **é** corail. C'est l'élément qui distingue Quizzéo : on ne construit pas l'identité sur un « Q ».
+**Signature visuelle :** le **é** corail. C'est l'élément qui distingue Pigé : on ne construit pas l'identité sur un « Q ».
 
-### Rester distinct de Quizeo.ai et Qizeo
-- **Nom :** toujours écrit `Quizzéo` (deux z, é accentué). Jamais « Quizzeo », « Quizeo » ni « QZ ».
+### Nom
+- **Nom :** toujours écrit `Pigé` (P majuscule, é accentué). Jamais « Pige », « PIGE » ni « Pigée ». Remplace l'ancien nom « Quizzéo » (2026-12-01, risque de marque : enseigne « QUIZEO »).
+
+### Rester distinct des autres apps de quiz
 - **Logo :** pas de monogramme « Q », pas de bulle de dialogue, pas d'étincelle « IA », pas de point d'interrogation stylisé. Le symbole est le « é ».
-- **Couleurs :** pas de violet ni de dégradé bleu-violet (codes très répandus chez les apps de quiz et les produits IA). Quizzéo utilise un trio **corail / encre / safran** sur fond crème.
-- **À vérifier par Fares :** le site quizeo.ai n'était pas joignable et la fiche App Store de Qizeo n'était plus en ligne au moment de la rédaction. Faire une comparaison visuelle rapide avant de figer l'icône.
+- **Couleurs :** pas de violet ni de dégradé bleu-violet (codes très répandus chez les apps de quiz et les produits IA). Pigé utilise un trio **corail / encre / safran** sur fond crème.
+- **Icône :** piste A retenue (é blanc sur corail, 2026-12-01).
 
 ## 2. Couleurs
 
@@ -113,9 +115,9 @@ Fond teinté en clair (texte encre dessus : ≥ 13:1), icône colorée (≥ 4,5:
 
 ## 5. Logo
 
-- **Logotype :** « quizzéo » en minuscules, Bricolage Grotesque ExtraBold (800), approche −0,02 em. Lettres en encre (`#1A1B3A`), le **é en corail** (`#D63A1F`). En sombre : lettres `#F5F1EA`, é `#FF7A5C`.
+- **Logotype :** « pigé » en minuscules, Bricolage Grotesque ExtraBold (800), approche −0,02 em. Lettres en encre (`#1A1B3A`), le **é en corail** (`#D63A1F`). En sombre : lettres `#F5F1EA`, é `#FF7A5C`.
 - **Symbole (icône d'app) :** un « é » minuscule blanc, centré sur un carré corail aux coins arrondis. Variantes à explorer : é dans un anneau de timer, é sur fond encre. À tester à 29 px (taille réglages iOS) : l'accent doit rester visible.
-- **Zone de protection :** la hauteur du « z » autour du logo.
+- **Zone de protection :** la hauteur du « i » autour du logo.
 - **Interdits :** contour, ombre portée, rotation, autre couleur pour le é, ajout d'un « Q », d'une bulle ou d'un point d'interrogation.
 
 ## 6. Grille, formes, élévation
@@ -166,7 +168,7 @@ Fond teinté en clair (texte encre dessus : ≥ 13:1), icône colorée (≥ 4,5:
 
 ## 7 bis. Engagement (série, gel, XP, objectif, combo)
 
-Mécaniques inspirées des apps d'apprentissage à séries (voir `CLAUDE.md` § Engagement), **avec l'apparence de Quizzéo** : pas de mascotte, pas de vert « appli de langues », pas de personnage. Les couleurs restent corail / encre / safran, avec deux ajouts : **glacier** (gel) et l'usage du canard pour l'XP.
+Mécaniques inspirées des apps d'apprentissage à séries (voir `CLAUDE.md` § Engagement), **avec l'apparence de Pigé** : pas de mascotte, pas de vert « appli de langues », pas de personnage. Les couleurs restent corail / encre / safran, avec deux ajouts : **glacier** (gel) et l'usage du canard pour l'XP.
 
 ### Couleurs ajoutées
 

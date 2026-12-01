@@ -803,7 +803,7 @@ void main() {
         streakDays: 0,
         day: day,
       );
-      expect(share.message, startsWith('Quizzéo · Défi n°\u00a012 · 8/10'));
+      expect(share.message, startsWith('Pigé · Défi n°\u00a012 · 8/10'));
       expect(share.overline, 'DÉFI DU JOUR · 12 DÉC.');
     });
 

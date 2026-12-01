@@ -146,7 +146,7 @@ void main() {
       final slots = reminderSlots(
           const PlayerProgress(onboardingDone: true), DateTime(2026, 11, 25));
       for (final s in slots) {
-        expect(s.title, 'Quizzéo');
+        expect(s.title, 'Pigé');
         expect(s.body, reminderMessageFor(dayOf(s.when)));
       }
     });

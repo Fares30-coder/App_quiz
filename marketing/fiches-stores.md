@@ -1,11 +1,11 @@
-# Fiches stores et ASO — Quizzéo (T28)
+# Fiches stores et ASO — Pigé (T28)
 
 Date : 2026-12-01 · Statut : brouillon à valider par Fares · Langue : français (FR). Compteurs calculés par script (espaces, retours à la ligne et ponctuation inclus).
 
 ## Points à valider avant soumission
 1. **Fonctions annoncées** : partage de la grille sans spoiler (PR #21), bouton « Signaler » (PR #25) et source dans la correction (PR #26) sont livrés. Revérifier sur le build soumis que tout ce que promet la fiche y est.
 2. **Aucun prix dans les métadonnées** (App Store 2.3.7) : les descriptions parlent d'un « achat unique » sans montant ; le store affiche lui-même le prix local de l'achat intégré. « gratuit » retiré des mots-clés pour la même raison.
-3. **Nom** : « Quizzéo: quiz culture générale » (30 car., identique sur les deux stores ; « Quizzéo : » avec l'espace typographique ferait 31). Marque : recherche d'antériorité INPI/EUIPO à faire (D7, voir `docs/plan.md`) ; disponibilité du nom vérifiée à la réservation dans App Store Connect et Play Console (T8).
+3. **Nom** : « Pigé : quiz culture générale » (28 car., identique sur les deux stores). Marque : recherche d'antériorité INPI/EUIPO à faire (D7, voir `docs/plan.md`) ; disponibilité du nom vérifiée à la réservation dans App Store Connect et Play Console (T8).
 4. **Âge / classification** : ne contient pas de contenu sensible ; à confirmer avec le questionnaire d'âge (actu comprise).
 5. **Politique de confidentialité et URL de support** : pages en ligne (T25) sur https://legal.quizzeo.workers.dev (`/confidentialite/`, `/mentions-legales/`), à renseigner dans les deux consoles (T27).
 
@@ -13,12 +13,12 @@ Date : 2026-12-01 · Statut : brouillon à valider par Fares · Langue : frança
 
 | Champ | Limite | Car. | Texte |
 |---|---|---|---|
-| Nom | 30 | 30 | Quizzéo: quiz culture générale |
+| Nom | 30 | 28 | Pigé : quiz culture générale |
 | Sous-titre | 30 | 25 | Défi du jour, série et XP |
 | Texte promotionnel | 170 | 135 | Un défi du jour, les mêmes 10 questions pour tous. Joue, garde ta série, partage ta grille sans spoiler. Jamais de pub pendant un quiz. |
 | Mots-clés | 100 | 88 | `trivia,questions,jeu,connaissances,savoir,histoire,géographie,sciences,sport,cerveau,QCM` |
 
-Mots-clés : sans espace, sans répéter les mots du nom (quizzéo, quiz, culture, générale) ni du sous-titre (défi, jour, série, XP), sans nom de concurrent. Pas de « gratuit » ni de prix (App Store 2.3.7). Vérifier les pluriels et accents dans App Store Connect.
+Mots-clés : sans espace, sans répéter les mots du nom (pigé, quiz, culture, générale) ni du sous-titre (défi, jour, série, XP), sans nom de concurrent. Pas de « gratuit » ni de prix (App Store 2.3.7). Vérifier les pluriels et accents dans App Store Connect.
 
 - **Catégorie principale** : Jeux > Quiz (genre « Questions » ; si l'option n'existe pas, « Jeux » avec le genre Quiz/Trivia). Alternative : Éducation, mais la concurrence y est scolaire.
 - **Catégorie secondaire** : Éducation (ou Divertissement).
@@ -26,7 +26,7 @@ Mots-clés : sans espace, sans répéter les mots du nom (quizzéo, quiz, cultur
 
 ### Description (App Store)  — 2384 / 4000 car.
 
-Quizzéo, c'est le rendez-vous quotidien des curieux : 10 questions de culture générale, 30 secondes par question, et tu sais ce que tu vaux.
+Pigé, c'est le rendez-vous quotidien des curieux : 10 questions de culture générale, 30 secondes par question, et tu sais ce que tu vaux.
 
 CHAQUE JOUR, UN DÉFI POUR TOUT LE MONDE
 Le défi du jour propose les mêmes 10 questions à tous les joueurs. Une fois terminé, partage ta grille de réponses (vert, rouge) sans dévoiler aucune réponse : tes amis peuvent jouer sans spoiler, puis comparer leur score avec le tien. Tu peux aussi partager ton score en image dans tes stories et sur les réseaux.
@@ -49,7 +49,7 @@ PAS DE VIES, PAS DE PRESSION
 Pas de vies qui te bloquent, pas d'indices à acheter : tout le contenu est gratuit. Pour jouer sans pub, une option est proposée ci-dessous.
 
 DES PUBS RESPECTUEUSES
-Quizzéo est financé par la publicité. Jamais de pub pendant un quiz : seulement une bannière sur l'accueil et les résultats, et une pub entre deux quiz, en nombre limité. Tu peux aussi choisir de regarder une pub facultative pour gagner un gel de série. Un achat unique supprime les pubs imposées pour de bon (le contenu reste le même, et tu reçois un gel de série offert chaque semaine).
+Pigé est financé par la publicité. Jamais de pub pendant un quiz : seulement une bannière sur l'accueil et les résultats, et une pub entre deux quiz, en nombre limité. Tu peux aussi choisir de regarder une pub facultative pour gagner un gel de série. Un achat unique supprime les pubs imposées pour de bon (le contenu reste le même, et tu reçois un gel de série offert chaque semaine).
 
 Tes données : nous demandons ton accord avant toute publicité personnalisée, et sur iPhone avant tout suivi publicitaire. Tu peux changer d'avis dans les réglages.
 
@@ -60,7 +60,7 @@ Joue le défi du jour, garde ta série et teste ta culture G.
 
 ### Quoi de neuf — version 1.0  — 251 / 4000 car.
 
-Bienvenue sur Quizzéo !
+Bienvenue sur Pigé !
 • Le défi du jour : 10 questions, les mêmes pour tous
 • Ta série, tes XP et ton objectif du jour
 • Une explication et une source après chaque réponse
@@ -71,7 +71,7 @@ Bienvenue sur Quizzéo !
 
 | Champ | Limite | Car. | Texte |
 |---|---|---|---|
-| Titre | 30 | 30 | Quizzéo: quiz culture générale |
+| Titre | 30 | 28 | Pigé : quiz culture générale |
 | Description courte | 80 | 78 | Le quiz de culture G en français : défi du jour, série et questions vérifiées. |
 
 - **Catégorie** : Jeux > Quiz (« Questions »). Alternative : Éducation.
@@ -80,7 +80,7 @@ Bienvenue sur Quizzéo !
 
 ### Description longue (Google Play) — 2339 / 4000 car.
 
-Quizzéo, c'est le rendez-vous quotidien des curieux : 10 questions de culture générale, 30 secondes par question, et tu sais ce que tu vaux.
+Pigé, c'est le rendez-vous quotidien des curieux : 10 questions de culture générale, 30 secondes par question, et tu sais ce que tu vaux.
 
 CHAQUE JOUR, UN DÉFI POUR TOUT LE MONDE
 Le défi du jour propose les mêmes 10 questions à tous les joueurs. Une fois terminé, partage ta grille de réponses (vert, rouge) sans dévoiler aucune réponse : tes amis peuvent jouer sans spoiler, puis comparer leur score avec le tien. Tu peux aussi partager ton score en image dans tes stories et sur les réseaux.
@@ -103,7 +103,7 @@ PAS DE VIES, PAS DE PRESSION
 Pas de vies qui te bloquent, pas d'indices à acheter : tout le contenu est gratuit. Pour jouer sans pub, une option est proposée ci-dessous.
 
 DES PUBS RESPECTUEUSES
-Quizzéo est financé par la publicité. Jamais de pub pendant un quiz : seulement une bannière sur l'accueil et les résultats, et une pub entre deux quiz, en nombre limité. Tu peux aussi choisir de regarder une pub facultative pour gagner un gel de série. Un achat unique supprime les pubs imposées pour de bon (le contenu reste le même, et tu reçois un gel de série offert chaque semaine).
+Pigé est financé par la publicité. Jamais de pub pendant un quiz : seulement une bannière sur l'accueil et les résultats, et une pub entre deux quiz, en nombre limité. Tu peux aussi choisir de regarder une pub facultative pour gagner un gel de série. Un achat unique supprime les pubs imposées pour de bon (le contenu reste le même, et tu reçois un gel de série offert chaque semaine).
 
 Tes données : nous demandons ton accord avant toute publicité personnalisée. Tu peux changer d'avis dans les réglages.
 

@@ -387,7 +387,7 @@ class _ReminderPreview extends StatelessWidget {
                   style: context.text.bodyMedium?.copyWith(color: c.onSurface),
                   children: [
                     const TextSpan(
-                        text: 'Quizzéo',
+                        text: 'Pigé',
                         style: TextStyle(fontWeight: FontWeight.w700)),
                     TextSpan(
                       text: ' · $time\n',

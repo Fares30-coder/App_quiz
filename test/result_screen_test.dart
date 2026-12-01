@@ -80,6 +80,6 @@ void main() {
     await tester.pump();
     final shared = share.shared.single;
     expect(shared.overline, 'DÉFI DU JOUR · 12 DÉC.');
-    expect(shared.message, startsWith('Quizzéo · Défi n° 12 · 2/2'));
+    expect(shared.message, startsWith('Pigé · Défi n° 12 · 2/2'));
   });
 }

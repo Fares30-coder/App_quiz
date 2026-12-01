@@ -40,13 +40,13 @@ void main() {
       expect(c.headline, 'J\'ai eu 8/10\nau défi du jour');
       expect(c.streakLabel, '6 jours de série');
       expect(c.challenge, 'Tu fais mieux ?');
-      expect(c.cta, 'Joue le défi sur Quizzéo');
+      expect(c.cta, 'Joue le défi sur Pigé');
       expect(c.answers.where((a) => a), hasLength(8));
-      expect(c.fileName, 'quizzeo-score-8-sur-10.png');
+      expect(c.fileName, 'pige-score-8-sur-10.png');
       // 25 nov. 2026 : avant le défi n° 1, donc pas de numéro.
       expect(
           c.message,
-          'Quizzéo · 8/10\n'
+          'Pigé · 8/10\n'
           '🟩🟩🟩🟩🟩🟩🟩🟩🟥🟥\n'
           '🔥 6\n'
           '\n'
@@ -72,7 +72,7 @@ void main() {
       );
       expect(histoire.overline, 'HISTOIRE · 3 FÉVR.');
       expect(histoire.headline, 'J\'ai eu 7/10\nen histoire');
-      expect(histoire.cta, 'Joue sur Quizzéo');
+      expect(histoire.cta, 'Joue sur Pigé');
       expect(histoire.streakLabel, '1 jour de série');
 
       final mix = scoreShareContent(
@@ -92,8 +92,8 @@ void main() {
       final c = streakShareContent(streakDays: 12, day: day);
       expect(c.kind, ShareKind.streak);
       expect(c.overline, 'MA SÉRIE · 25 NOV.');
-      expect(c.message, startsWith('12 jours de série sur Quizzéo.'));
-      expect(c.fileName, 'quizzeo-serie-12.png');
+      expect(c.message, startsWith('12 jours de série sur Pigé.'));
+      expect(c.fileName, 'pige-serie-12.png');
       expect(streakShareContent(streakDays: 1, day: day).message,
           startsWith('1 jour de série'));
     });
@@ -147,9 +147,9 @@ void main() {
 
     test('numéro seulement pour le défi du jour', () {
       expect(lines(score(QuizMode.dailyChallenge))[0],
-          'Quizzéo · Défi n°\u00a042 · 7/10');
-      expect(lines(score(QuizMode.mix))[0], 'Quizzéo · 7/10');
-      expect(lines(score(QuizMode.category))[0], 'Quizzéo · 7/10');
+          'Pigé · Défi n°\u00a042 · 7/10');
+      expect(lines(score(QuizMode.mix))[0], 'Pigé · 7/10');
+      expect(lines(score(QuizMode.category))[0], 'Pigé · 7/10');
     });
 
     test('numéro du défi : n° 1 au départ, null avant', () {
@@ -177,7 +177,7 @@ void main() {
         streakDays: 6,
         day: start,
       );
-      expect(g, 'Quizzéo · 0/0\n🔥 6');
+      expect(g, 'Pigé · 0/0\n🔥 6');
     });
 
     test('série affichée si > 0, absente si 0', () {
@@ -191,7 +191,7 @@ void main() {
       final c = score(QuizMode.dailyChallenge);
       expect(
           c.message,
-          'Quizzéo · Défi n°\u00a042 · 7/10\n'
+          'Pigé · Défi n°\u00a042 · 7/10\n'
           '🟩🟥🟩🟩🟥🟩🟩🟩🟥🟩\n'
           '🔥 6\n'
           '\n'
