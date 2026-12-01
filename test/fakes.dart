@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:quizzeo/analytics/analytics.dart';
 import 'package:quizzeo/share/share_content.dart';
 import 'package:quizzeo/share/share_service.dart';
 import 'package:quizzeo/sound/sound_service.dart';
@@ -32,4 +33,19 @@ class FakeShareService implements ShareService {
     origins.add(origin);
     if (error != null) throw error!;
   }
+}
+
+/// Enregistre les événements d'analytics au lieu de les envoyer.
+class FakeAnalyticsBackend implements AnalyticsBackend {
+  final events = <(String, Map<String, Object>)>[];
+  final enabledCalls = <bool>[];
+
+  List<String> get names => [for (final e in events) e.$1];
+
+  @override
+  void capture(String event, Map<String, Object> properties) =>
+      events.add((event, properties));
+
+  @override
+  Future<void> setEnabled(bool enabled) async => enabledCalls.add(enabled);
 }

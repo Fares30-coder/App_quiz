@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../analytics/analytics.dart';
 import '../data/question_repository.dart';
 import '../engagement/dates.dart';
 import '../engagement/paris_day.dart';
@@ -243,6 +244,12 @@ class QuizController extends Notifier<QuizState> {
       secondsLeft: allAnswered ? 0 : _clampSeconds(secondsLeft),
       day: dayOf(day ?? parisDayOf(ref.read(clockProvider)())),
     );
+    ref.read(analyticsProvider).track(AnalyticsEvent.quizStart, {
+      'mode': mode.name,
+      if (category != null) 'category': category,
+      'served': quizId != null,
+      'resumed': answered.isNotEmpty,
+    });
     if (!allAnswered) _startQuestion();
   }
 
@@ -423,6 +430,17 @@ class QuizController extends Notifier<QuizState> {
           challengeDay: state.day,
         );
     state = state.copyWith(outcome: outcome);
+    final analytics = ref.read(analyticsProvider)
+      ..track(AnalyticsEvent.quizEnd, {
+        'mode': state.mode.name,
+        'score': state.score,
+        'total': state.total,
+        'served': state.isServed,
+      });
+    if (outcome.streakValidatedNow) {
+      analytics
+          .track(AnalyticsEvent.streakDay, {'streak': outcome.streakCount});
+    }
     _submit();
     if (!state.isServed && outcome.streakValidatedNow) _recordOfflineDay();
     // Fanfare à 10/10 ou en cas de montée de niveau (même moment que

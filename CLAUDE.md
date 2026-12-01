@@ -10,7 +10,7 @@ Développeur : Fares Haouari (full stack, à l'aise en React/Node/Flutter). Proj
 - Back-end : **Supabase** région Paris (auth, questions, classement) — voir `docs/decisions/0001-backend.md`
 - Pubs : Google AdMob (`google_mobile_ads`) + consentement UMP (RGPD) + ATT sur iOS
 - Achat "sans pub" : RevenueCat (achat unique non consommable), voir `docs/decisions/0002-sans-pub.md`
-- Analytics : PostHog ou Firebase Analytics
+- Analytics : PostHog UE (mesure d'audience, exemption CNIL + opt-out dans Profil) et Sentry UE (plantages), voir `docs/decisions/0003-analytics.md`
 
 ## Fonctionnalités MVP
 - Quiz de 10 questions (QCM, 4 choix), 30 s par question
@@ -74,7 +74,6 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
 - « Sans pub » (2026-11-30, ADR 0002) : achat unique non consommable à 3,99 €, RevenueCat, droit vérifié côté Supabase ; partage familial Apple désactivé au lancement
 
 ## Questions ouvertes
-- Analytics : PostHog (UE) ou Firebase Analytics
 - Google Play : un compte personnel récent exige en général un test fermé avant publication (vérifier les conditions actuelles)
 
 ## Conventions de travail
