@@ -259,10 +259,11 @@ tient sur le plan Pro, pas sur le Free (500 Mo au total).
 
 **Effet sur la récolte des réponses** : sans répétition, un compte voit
 les 560 questions (avec la bonne réponse après chaque réponse) en 56 quiz
-mix, environ 2 h avec la limite de 30 quiz/h, contre ~390 quiz avec un
-tirage au hasard. Le volume de questions n'est donc plus la parade
-principale : elle passe au repérage des comptes suspects (T15) et à
-l'anti-abus (T14). Durcissements à trancher : décision D11 de `docs/plan.md`.
+mix, contre ~390 quiz avec un tirage au hasard. Les limites existantes
+(20 quiz validés par heure, 10 abandonnés par jour) imposent environ 3 h à
+un compte. Le volume de questions n'est donc plus la parade principale :
+elle passe au repérage des comptes suspects (T15, avec le critère
+« volume » de D11) et à l'anti-abus (T14). Décision D11 dans `docs/plan.md`.
 
 ## Série hors ligne (`validate_offline_day`)
 
@@ -496,15 +497,23 @@ repéré ou masqué).
   écart-type), rempli par un déclencheur
   sur `quiz_results` (les sessions sont purgées après 2 jours, ce résumé
   reste ; supprimé avec le résultat, donc avec le compte).
-- `private.suspicious_players(since, min_quizzes, max_median_ms, max_errors)`
-  (par défaut 30 jours, 5 quiz, 2 000 ms, 1 erreur) : comptes avec au moins
-  `min_quizzes` **quiz suspects** depuis `since`. Quiz suspect : au plus
-  `max_errors` erreurs et temps médian **inférieur à** `max_median_ms`. On
-  compte les quiz suspects au lieu d'exiger que tous le soient : un quiz raté
-  exprès ne fait pas sortir de la liste. Colonnes d'examen : quiz suspects,
-  chronométrés, parfaits, médiane des médianes, quiz le plus rapide,
-  écart-type médian (un bot répond à intervalle quasi fixe), dernier quiz,
-  déjà masqué. Lecture seule, ne masque rien.
+- `private.suspicious_players(since, min_quizzes, max_median_ms, max_errors,
+  max_quizzes_7d)` : deux critères, un seul suffit, listés dans `reasons`.
+  - **`rapide`** (T15 ; par défaut 30 jours, 5 quiz, 2 000 ms, 1 erreur) :
+    au moins `min_quizzes` **quiz suspects** depuis `since`. Quiz suspect :
+    au plus `max_errors` erreurs et temps médian **inférieur à**
+    `max_median_ms`. On compte les quiz suspects au lieu d'exiger que tous
+    le soient : un quiz raté exprès ne fait pas sortir de la liste.
+  - **`volume`** (D11 ; par défaut 50) : **plus de** `max_quizzes_7d` quiz
+    validés sur les 7 derniers jours (plus de 7 par jour, l'objectif du jour
+    va de 1 à 3). Vise la récolte des réponses : un récolteur répond au
+    hasard et lentement, le critère « rapide » ne le voit pas. Un joueur
+    très assidu peut aussi y tomber : à vérifier à la main avant de masquer.
+
+  Colonnes d'examen : motifs, quiz suspects, chronométrés, parfaits, quiz
+  sur 7 jours, médiane des médianes, quiz le plus rapide, écart-type médian
+  (un bot répond à intervalle quasi fixe), dernier quiz, déjà masqué. Tri :
+  deux motifs d'abord. Lecture seule, ne masque rien.
 - `private.leaderboard_hidden` : joueurs masqués. `weekly_leaderboard` les
   retire du classement des autres (top et rangs) ; le joueur masqué continue
   de s'y voir, classé parmi les joueurs visibles (masquage discret). Son XP,
