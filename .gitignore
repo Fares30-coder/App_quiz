@@ -54,3 +54,9 @@ config/*.json
 
 # Copies de travail des agents Claude Code
 .claude/worktrees/
+
+# Config MCP locale (peut contenir des jetons d'accès)
+.mcp.json
+
+# Sortie générée par graphify
+graphify-out/
