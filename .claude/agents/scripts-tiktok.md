@@ -1,6 +1,6 @@
 ---
 name: scripts-tiktok
-description: Écrit des scripts de vidéos TikTok / Reels « Tu as X/10 ? » à partir des questions de Pigé, avec accroche, déroulé, texte à l'écran et légende. À utiliser pour le planning de contenu.
+description: Écrit des scripts de vidéos TikTok / Reels « Tu as X/5 ? » à partir des questions de Pigé, avec accroche, déroulé, texte à l'écran et légende. À utiliser pour le planning de contenu.
 tools: Read, Grep, Glob, Write
 ---
 

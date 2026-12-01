@@ -57,7 +57,7 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
 2. Back-end + comptes + classement
 3. AdMob + consentement + achat "sans pub"
 4. TestFlight (iOS) et test fermé Google Play (Android), puis publication
-5. TikTok : démarrer dès l'étape 1 (vidéos "Tu as X/10 ?")
+5. TikTok : démarrer dès l'étape 1 (vidéos "Tu as X/5 ?", 5 questions par vidéo)
 
 ## Décisions prises
 - Pas d'abonnement classique : pubs + option payante pour les retirer
