@@ -443,6 +443,75 @@ l'onglet (s'il date de plus d'une minute). Mode local : message
 « Classement indisponible », aucun faux classement. Hors ligne : dernier
 classement chargé avec un bandeau, sinon message et « Réessayer ».
 
+### Comptes suspects (T15)
+
+Migration `*_comptes_suspects.sql`, tout dans le schéma `private` (non
+exposé par l'API, aucun droit client : un joueur ne peut pas savoir qu'il est
+repéré ou masqué).
+
+- `private.quiz_answer_stats` : temps de réponse **mesurés par le serveur**
+  (`elapsed_ms`) de chaque quiz validé (médiane, minimum, 90e centile,
+  écart-type), rempli par un déclencheur
+  sur `quiz_results` (les sessions sont purgées après 2 jours, ce résumé
+  reste ; supprimé avec le résultat, donc avec le compte).
+- `private.suspicious_players(since, min_quizzes, max_median_ms, max_errors)`
+  (par défaut 30 jours, 5 quiz, 2 000 ms, 1 erreur) : comptes avec au moins
+  `min_quizzes` **quiz suspects** depuis `since`. Quiz suspect : au plus
+  `max_errors` erreurs et temps médian **inférieur à** `max_median_ms`. On
+  compte les quiz suspects au lieu d'exiger que tous le soient : un quiz raté
+  exprès ne fait pas sortir de la liste. Colonnes d'examen : quiz suspects,
+  chronométrés, parfaits, médiane des médianes, quiz le plus rapide,
+  écart-type médian (un bot répond à intervalle quasi fixe), dernier quiz,
+  déjà masqué. Lecture seule, ne masque rien.
+- `private.leaderboard_hidden` : joueurs masqués. `weekly_leaderboard` les
+  retire du classement des autres (top et rangs) ; le joueur masqué continue
+  de s'y voir, classé parmi les joueurs visibles (masquage discret). Son XP,
+  sa série et sa progression ne changent pas.
+- **Règle pour tout futur classement** (amis, ligues T35) : exclure les
+  joueurs pour qui `private.is_leaderboard_hidden(user_id)` est vrai (sauf
+  le joueur qui regarde), avec un test pgTAP par classement.
+
+Procédure (chaque semaine avec le tri des signalements, ou si un score
+paraît anormal), dans le SQL Editor du Dashboard ou avec
+`supabase db query --remote` :
+
+```sql
+-- 1. Repérer (ajuster les seuils si besoin).
+select * from private.suspicious_players();
+-- select * from private.suspicious_players(since => now() - interval '7 days', min_quizzes => 10);
+
+-- 2. Vérifier à la main : régularité des temps, heures de jeu, volume.
+select qr.submitted_at, qr.score, qr.total, qr.xp,
+       s.median_elapsed_ms, s.min_elapsed_ms, s.p90_elapsed_ms, s.stddev_elapsed_ms
+  from public.quiz_results qr
+  left join private.quiz_answer_stats s on s.quiz_id = qr.id
+ where qr.user_id = '<uuid>'
+ order by qr.submitted_at desc limit 50;
+
+-- 3. Masquer (motif court, pour s'en souvenir).
+insert into private.leaderboard_hidden (user_id, reason)
+values ('<uuid>', '100 % en 0,9 s sur 12 quiz')
+on conflict (user_id) do update set reason = excluded.reason;
+
+-- Lever le masquage (erreur, contestation).
+delete from private.leaderboard_hidden where user_id = '<uuid>';
+
+-- Liste des masqués.
+select h.*, p.display_name from private.leaderboard_hidden h
+  join public.profiles p on p.id = h.user_id order by h.hidden_at desc;
+```
+
+Pas de masquage automatique : un joueur très fort et rapide reste possible,
+la décision est humaine. Le temps serveur comprend la latence réseau ; un
+tricheur qui attend volontairement 2 s par question passe sous le radar
+(parade principale : 500+ questions et non-répétition, T16 et T38) ; sa
+régularité (écart-type faible) reste visible à l'examen. Limites assumées :
+le joueur masqué voit qu'il a disparu depuis un second compte, et supprimer
+puis recréer son compte annule le masquage (droit à l'effacement).
+Vérifier en distant après `supabase db push --remote` :
+`select has_table_privilege('authenticated', 'private.leaderboard_hidden', 'select');`
+doit renvoyer une erreur ou `false`.
+
 ### À faire avant la publication
 
 - Comptes anonymes en prod : captcha (Dashboard > Authentication > Attack
