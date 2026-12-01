@@ -87,6 +87,20 @@ void main() {
     expect(find.text('Avant de jouer'), findsOneWidget);
   });
 
+  testWidgets('mode local en debug : bandeau « Mode local »', (tester) async {
+    await pumpApp(tester, {});
+    final banner = tester.widget<Banner>(find.byType(Banner));
+    expect(banner.message, 'Mode local');
+  });
+
+  testWidgets('back-end disponible : pas de bandeau', (tester) async {
+    await pumpApp(tester, {}, overrides: [
+      backendAvailableProvider.overrideWithValue(true),
+    ]);
+    expect(find.byType(Banner), findsNothing);
+    expect(find.text('Avant de jouer'), findsOneWidget);
+  });
+
   testWidgets('premier lancement : objectif 2 quiz et 20 h 30 par défaut',
       (tester) async {
     await pumpApp(tester, {});

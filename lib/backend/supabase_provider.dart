@@ -13,6 +13,13 @@ final backendAvailableProvider = Provider<bool>(
   (ref) => ref.watch(supabaseClientProvider) != null,
 );
 
+/// Bandeau « Mode local » : en debug seulement, quand l'app tourne sans
+/// Supabase (pas de `config/dev.json`, ou initialisation en échec).
+/// Jamais affiché en release / profile.
+final localModeBannerProvider = Provider<bool>(
+  (ref) => kDebugMode && !ref.watch(backendAvailableProvider),
+);
+
 /// Initialise Supabase si [config] est renseignée, avec la session dans
 /// [sessionStorage] (stockage sécurisé, voir `SecureSessionStorage`).
 ///

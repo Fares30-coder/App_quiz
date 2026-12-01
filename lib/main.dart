@@ -61,11 +61,12 @@ Future<void> main() async {
   );
 }
 
-class QuizzeoApp extends StatelessWidget {
+class QuizzeoApp extends ConsumerWidget {
   const QuizzeoApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final localMode = ref.watch(localModeBannerProvider);
     return MaterialApp(
       title: 'Quizzéo',
       debugShowCheckedModeBanner: false,
@@ -76,6 +77,15 @@ class QuizzeoApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       home: const RootGate(),
+      // Debug sans Supabase : bandeau visible pour ne pas confondre avec un
+      // problème réseau (classement vide, pas de synchro).
+      builder: (context, child) => localMode
+          ? Banner(
+              message: 'Mode local',
+              location: BannerLocation.topStart,
+              child: child!,
+            )
+          : child!,
     );
   }
 }
