@@ -64,7 +64,8 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
 - iOS + Android en même temps
 - Flutter retenu (React Native/Expo écarté après comparaison)
 - État : Riverpod (`flutter_riverpod`)
-- Nom **Pigé** (2026-12-01), remplace « Quizzéo » : enseigne « QUIZEO » (Tamarin Education, logiciel/éducation) phonétiquement identique ; Pigé : aucune marque FR/EM/WO sur TMview, aucune société ni app iOS du même nom. Dépôt INPI classes 9 et 41 à faire (Fares). Identifiants techniques gardés : paquet Dart `quizzeo`, bundle ID / applicationId `com.quizzeo.quizzeo`, produit `quizzeo_sans_pub`, URL `legal.quizzeo.workers.dev`
+- Nom **Pigé** (2026-12-01), remplace « Quizzéo » : enseigne « QUIZEO » (Tamarin Education, logiciel/éducation) phonétiquement identique ; Pigé : aucune marque FR/EM/WO sur TMview, aucune société ni app iOS du même nom. Dépôt INPI classes 9 et 41 à faire (Fares). Identifiants techniques gardés : paquet Dart `quizzeo`, produit `quizzeo_sans_pub`, URL `legal.quizzeo.workers.dev`
+- Identifiant de l'app (2026-12-02) : bundle ID iOS et applicationId Android `com.pige.app` (remplace `com.quizzeo.quizzeo`, jamais réservé) ; définitif une fois réservé chez Apple et publié sur Google Play
 - Back-end : Supabase (Paris, `eu-west-3`), plan Free en dev puis Pro (25 $/mois) dès le test fermé ; Firebase et Scaleway écartés (ADR 0001)
 - Différenciation (2026-11-26, voir `marketing/strategie-produit.md`) : défi du jour partageable en grille sans spoiler, questions fiables (source + signalement), ancrage francophone
   - Signalement : 4 motifs fixes, pas de texte libre
