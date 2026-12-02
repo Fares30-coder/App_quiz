@@ -1,4 +1,4 @@
-package com.quizzeo.quizzeo
+package com.pige.app
 
 import io.flutter.embedding.android.FlutterActivity
 
