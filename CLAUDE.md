@@ -1,7 +1,7 @@
 # Pigé — App de quiz de culture générale
 
 ## Projet
-App mobile iOS + Android (lancement simultané) de quiz de culture générale, nom retenu : **Pigé**.
+App mobile iOS + Android (sortie iOS discrète d'abord, puis Android avec le lancement TikTok) de quiz de culture générale, nom retenu : **Pigé**.
 Revenus : publicités (AdMob) + achat in-app pour supprimer les pubs. Acquisition organique via TikTok.
 Développeur : Fares Haouari (full stack, à l'aise en React/Node/Flutter). Projet perso de revenus passifs.
 
@@ -56,12 +56,12 @@ Multijoueur temps réel, notifications avancées, contenus par niveau scolaire.
 1. Scaffold Flutter + quiz local (questions en JSON)
 2. Back-end + comptes + classement
 3. AdMob + consentement + achat "sans pub"
-4. TestFlight (iOS) et test fermé Google Play (Android), puis publication
+4. TestFlight puis publication iOS discrète ; test fermé Google Play en parallèle, puis publication Android et lancement TikTok
 5. TikTok : démarrer dès l'étape 1 (vidéos "Tu as X/10 ?")
 
 ## Décisions prises
 - Pas d'abonnement classique : pubs + option payante pour les retirer
-- iOS + Android en même temps
+- Sortie en deux temps (2026-12-03, remplace « iOS + Android en même temps ») : iOS publié dès que prêt, sans campagne TikTok (vidéos de rodage seulement) ; lancement TikTok le jour de la sortie Android, après le test fermé Google de 14 jours ; défi n° 1 = jour de la sortie iOS
 - Flutter retenu (React Native/Expo écarté après comparaison)
 - État : Riverpod (`flutter_riverpod`)
 - Nom **Pigé** (2026-12-01), remplace « Quizzéo » : enseigne « QUIZEO » (Tamarin Education, logiciel/éducation) phonétiquement identique ; Pigé : aucune marque FR/EM/WO sur TMview, aucune société ni app iOS du même nom. Dépôt INPI classes 9 et 41 à faire (Fares). Identifiants techniques gardés : paquet Dart `quizzeo`, produit `quizzeo_sans_pub`, URL `legal.quizzeo.workers.dev`
