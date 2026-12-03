@@ -66,3 +66,9 @@ graphify-out/
 
 # Verrou des skills installés en local
 skills-lock.json
+# Widget Preview related
+.widget_preview/
+
+# Skills et agents installés en local (documentation, pas du code de l'app)
+.agents/
+.claude/skills/
