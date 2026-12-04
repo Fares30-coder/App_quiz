@@ -287,8 +287,7 @@ const _goneCodes = {
 bool _isTransient(Object error) {
   if (error is AuthRetryableFetchException) return true;
   if (error is AuthApiException) {
-    return error.statusCode == '429' ||
-        error.code == 'over_request_rate_limit';
+    return error.statusCode == '429' || error.code == 'over_request_rate_limit';
   }
   return error is! AuthException;
 }

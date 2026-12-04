@@ -98,8 +98,25 @@ class ProgressSync {
   /// Envoie les quiz en attente, lit le profil serveur, le fusionne, puis
   /// envoie l'objectif du jour s'il diffère (ce qui réessaie aussi un envoi
   /// précédent échoué). [force] ignore [minInterval] (nouvelle session).
-  Future<void> sync({bool force = false}) =>
-      _pending ??= _sync(force).whenComplete(() => _pending = null);
+  ///
+  /// Un sync lancé pour un autre compte (changement de compte pendant
+  /// l'appel, T12) est suivi d'un nouveau sync pour le compte courant.
+  Future<void> sync({bool force = false}) {
+    final pending = _pending;
+    final userId = _ref.read(authUserIdProvider);
+    if (pending != null) {
+      if (_pendingUserId == userId) return pending;
+      return pending.then((_) => sync(force: true));
+    }
+    _pendingUserId = userId;
+    return _pending = _sync(force).whenComplete(() => _pending = null);
+  }
+
+  String? _pendingUserId;
+
+  /// Changement de compte (connexion à un compte existant, T12) : le profil
+  /// du nouveau compte s'applique quel que soit son `last_quiz_at`.
+  void _accountChanged() => _appliedQuizAt = null;
 
   Future<void> _sync(bool force) async {
     final userId = _ref.read(authUserIdProvider);
@@ -118,7 +135,8 @@ class ProgressSync {
     }
     try {
       final server = await _source.fetch(userId);
-      if (server == null) return;
+      // Compte changé pendant la lecture : profil de l'ancien compte ignoré.
+      if (server == null || _ref.read(authUserIdProvider) != userId) return;
       final local = _ref.read(progressControllerProvider);
       if (_queue.isEmpty && _days.isEmpty) _apply(server);
       if (local.onboardingDone && local.dailyGoal != server.dailyGoal) {
@@ -342,6 +360,7 @@ final progressSyncProvider = Provider<ProgressSync?>((ref) {
   ref.listen<String?>(
     authUserIdProvider,
     (previous, next) {
+      if (previous != null && next != previous) sync._accountChanged();
       if (next != null && next != previous) unawaited(sync.sync(force: true));
     },
     fireImmediately: true,

@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   audioplayers: ^6.8.1
+  crypto: ^3.0.8
   flutter:
     sdk: flutter
   flutter_local_notifications: ^23.0.4
@@ -21,6 +22,7 @@ dependencies:
   sentry_flutter: ^10.7.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
+  sign_in_with_apple: ^8.2.0
   supabase_flutter: ^2.18.3
   timezone: ^0.11.2
   url_launcher: ^6.3.3

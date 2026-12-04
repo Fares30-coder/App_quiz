@@ -27,6 +27,21 @@ local et réessaie au retour au premier plan. Session dans le Keychain / Keystor
 Dashboard (projet Paris) : Authentication > Sign In / Providers > « Allow
 anonymous sign-ins » activé ; limites de débit dans Authentication > Rate Limits.
 
+### Liaison Apple (T12)
+
+L'app lie le compte anonyme à Apple (`linkIdentityWithIdToken`, flux natif
+iOS, `lib/backend/account_link.dart`) ; si l'identité Apple a déjà un compte,
+elle propose de l'ouvrir (`signInWithIdToken`). Aucune donnée demandée à
+Apple (ni e-mail ni nom). Réglages du Dashboard (projet Paris) :
+
+- Authentication > Sign In / Providers > **Apple** : activé ; Client IDs :
+  `com.pige.app` ; **Allow users without an email** activé. Clé secrète
+  (fichier .p8) inutile pour le flux natif (seulement pour le flux web).
+- Authentication > Sign In / Providers > **Allow manual linking** activé.
+
+En local, `config.jsonc` fait de même (`external.apple`,
+`enable_manual_linking`, `email_optional`).
+
 ### Anti-abus des comptes anonymes (T14)
 
 Réglages du Dashboard (projet Paris, Authentication > Rate Limits),

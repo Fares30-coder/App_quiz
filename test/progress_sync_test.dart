@@ -333,6 +333,50 @@ void main() {
     expect(c.read(progressRepositoryProvider).load().totalXp, 900);
   });
 
+  test('changement de compte (T12) : profil du nouveau compte appliqué',
+      () async {
+    server.profile = _profile(lastQuizAt: '2026-11-26T09:00:00+00:00');
+    SharedPreferences.setMockInitialValues({
+      'progress_v1': jsonEncode(_local.toJson()),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final client = SupabaseClient(
+      'https://exemple.supabase.co',
+      'sb_publishable_test',
+      httpClient: server.client,
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    addTearDown(client.dispose);
+    final userId = StateProvider<String?>((ref) => 'joueur-1');
+    final c = ProviderContainer(overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      clockProvider.overrideWithValue(() => _now),
+      supabaseClientProvider.overrideWithValue(client),
+      authUserIdProvider.overrideWith((ref) => ref.watch(userId)),
+    ]);
+    addTearDown(c.dispose);
+    await c.read(progressSyncProvider)!.sync(force: true);
+    expect(c.read(progressControllerProvider).totalXp, 900);
+
+    // Compte existant, dernier quiz plus ancien que celui du compte quitté.
+    server.profile = _profile(lastQuizAt: '2026-11-20T09:00:00+00:00')
+      ..['xp'] = 300
+      ..['streak'] = 0;
+    c.read(progressControllerProvider.notifier).resetForNewAccount();
+    c.read(userId.notifier).state = 'joueur-2';
+    await pumpEventQueue();
+    await c.read(progressSyncProvider)!.sync(force: true);
+
+    final p = c.read(progressControllerProvider);
+    expect(p.totalXp, 300);
+    expect(p.dailyGoal, 2, reason: 'réglage local gardé');
+    expect(
+        server.requests.where((r) =>
+            r.url.path == '/rest/v1/profiles' &&
+            r.url.query.contains('joueur-2')),
+        isNotEmpty);
+  });
+
   test('changement d\'objectif : RPC set_daily_goal appelée', () async {
     final c = await container();
     c.read(progressSyncProvider);
