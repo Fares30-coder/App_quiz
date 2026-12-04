@@ -217,6 +217,7 @@ void main() {
     late _FakeServer server;
     late GoTrueClient auth;
     late int switched;
+    late List<int> clearedAt;
 
     AccountLink link() => AccountLink(
           auth,
@@ -227,12 +228,14 @@ void main() {
             } catch (_) {}
           },
           onAccountSwitched: () async => switched++,
+          beforeSwitch: () async => clearedAt.add(server.idTokenBodies.length),
         );
 
     setUp(() async {
       server = _FakeServer();
       auth = _auth(server);
       switched = 0;
+      clearedAt = [];
       await auth.signInAnonymously();
     });
 
@@ -311,6 +314,7 @@ void main() {
       expect(body['link_identity'], isNull, reason: 'connexion, pas liaison');
       expect(body['nonce'], 'nonce-brut');
       expect(switched, 1);
+      expect(clearedAt, [1], reason: 'files vidées avant signInWithIdToken');
     });
 
     test('bascule refusée : compte courant gardé, rien effacé', () async {
@@ -352,6 +356,9 @@ void main() {
           streak: Streak(count: 5, lastPlayed: DateTime(2026, 12, 3)),
           quizzesDay: DateTime(2026, 12, 3),
           quizzesCount: 2,
+          challengeDay: DateTime(2026, 12, 3),
+          challengeScore: 8,
+          challengeTotal: 10,
         ).toJson()),
       });
       final prefs = await SharedPreferences.getInstance();
@@ -427,6 +434,10 @@ void main() {
       expect(p.dailyGoal, 3);
       expect(p.reminderMinutes, 600);
       expect(p.soundEnabled, isFalse);
+      expect(p.challengeDay, DateTime(2026, 12, 3),
+          reason: 'défi non rejouable sur l\'appareil');
+      expect(p.challengeTotal, 0, reason: 'score du compte quitté masqué');
+      expect(p.challengeScore, 0);
       expect(c.read(pendingQuizRepositoryProvider).isEmpty, isTrue);
     });
   });

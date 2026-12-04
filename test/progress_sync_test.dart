@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -54,6 +55,8 @@ class _FakeServer {
     if (offline) throw const SocketException('hors ligne');
     final path = request.url.path;
     if (path == '/rest/v1/profiles' && request.method == 'GET') {
+      final id = request.url.queryParameters['id']?.replaceFirst('eq.', '');
+      final profile = profilesById[id] ?? this.profile;
       return http.Response(jsonEncode([if (profile != null) profile]), 200,
           headers: {'content-type': 'application/json'}, request: request);
     }
@@ -113,6 +116,7 @@ class _FakeServer {
     if (path == '/rest/v1/rpc/validate_offline_day' &&
         request.method == 'POST') {
       if (rpcOffline) throw const SocketException('hors ligne');
+      await validateGate?.future;
       final error = validateError;
       if (error != null) {
         return http.Response(jsonEncode({'code': error, 'message': 'refusé'}),
@@ -189,6 +193,12 @@ class _FakeServer {
     }
     return http.Response('{"message":"interdit"}', 403, request: request);
   });
+
+  /// Profil lu par compte (`profiles?id=eq.…`), sinon [profile].
+  final profilesById = <String, Map<String, dynamic>>{};
+
+  /// Retient la réponse de `validate_offline_day` jusqu'à sa complétion.
+  Completer<void>? validateGate;
 
   /// Droit « sans pub » côté serveur (`claim_weekly_freeze`, T23).
   bool adsRemoved = false;
@@ -375,6 +385,59 @@ void main() {
             r.url.path == '/rest/v1/profiles' &&
             r.url.query.contains('joueur-2')),
         isNotEmpty);
+  });
+
+  test(
+      'bascule pendant validate_offline_day : rien envoyé sous le nouveau '
+      'compte, profil de l\'ancien non appliqué', () async {
+    SharedPreferences.setMockInitialValues({
+      'progress_v1': jsonEncode(_local.toJson()),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final client = SupabaseClient(
+      'https://exemple.supabase.co',
+      'sb_publishable_test',
+      httpClient: server.client,
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    addTearDown(client.dispose);
+    final userId = StateProvider<String?>((ref) => 'joueur-1');
+    final c = ProviderContainer(overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      clockProvider.overrideWithValue(() => _now),
+      supabaseClientProvider.overrideWithValue(client),
+      authUserIdProvider.overrideWith((ref) => ref.watch(userId)),
+    ]);
+    addTearDown(c.dispose);
+    final days = c.read(pendingOfflineDayRepositoryProvider);
+    for (final minutes in [90, 60]) {
+      await days.add(OfflineDay(
+          userId: 'joueur-1',
+          playedAt: _now.subtract(Duration(minutes: minutes))));
+    }
+    // Compte existant : dernier quiz plus ancien que celui de l'ancien
+    // compte (que la journée en cours d'envoi va dater de ce matin).
+    server.profilesById['joueur-2'] =
+        _profile(lastQuizAt: '2026-11-20T09:00:00+00:00')..['xp'] = 300;
+    server.validateGate = Completer<void>();
+    final sync = c.read(progressSyncProvider)!;
+    final running = sync.sync(force: true);
+    await pumpEventQueue();
+    expect(server.offlineDaysSent, hasLength(1));
+
+    // Bascule vers un compte existant pendant l'appel.
+    c.read(progressControllerProvider.notifier).resetForNewAccount();
+    c.read(userId.notifier).state = 'joueur-2';
+    server.validateGate!.complete();
+    await running;
+    await pumpEventQueue();
+    await sync.sync(force: true);
+
+    expect(server.offlineDaysSent, hasLength(1),
+        reason: 'seconde journée de l\'ancien compte jamais envoyée');
+    final p = c.read(progressControllerProvider);
+    expect(p.totalXp, 300,
+        reason: 'profil de l\'ancien compte jamais appliqué après la bascule');
   });
 
   test('changement d\'objectif : RPC set_daily_goal appelée', () async {

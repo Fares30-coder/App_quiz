@@ -50,8 +50,9 @@ class AccountLinkException implements Exception {
 /// - [link] : `linkIdentityWithIdToken` sur le compte **courant** ; l'UUID ne
 ///   change pas, rien n'est perdu (progression, classement, achat).
 /// - [switchTo] : si l'identité appartient déjà à un autre compte,
-///   `signInWithIdToken` ouvre ce compte. Ensuite [_onAccountSwitched]
-///   efface la progression locale du compte quitté ; le reste suit le
+///   `signInWithIdToken` ouvre ce compte. Avant, [_beforeSwitch] vide les
+///   files d'envoi ; ensuite [_onAccountSwitched] efface la progression
+///   locale du compte quitté ; le reste suit le
 ///   changement d'utilisateur comme au démarrage (`progressSyncProvider`
 ///   relit le profil, `noAdsControllerProvider` refait `Purchases.logIn`,
 ///   le cache « sans pub » est lié à l'UUID). Les analytics n'ont aucun
@@ -64,11 +65,14 @@ class AccountLink {
     this._auth, {
     required Future<void> Function() ensureSignedIn,
     required Future<void> Function() onAccountSwitched,
+    Future<void> Function()? beforeSwitch,
   })  : _ensureSignedIn = ensureSignedIn,
-        _onAccountSwitched = onAccountSwitched;
+        _onAccountSwitched = onAccountSwitched,
+        _beforeSwitch = beforeSwitch ?? _noop;
 
   final GoTrueClient _auth;
   final Future<void> Function() _ensureSignedIn;
+  final Future<void> Function() _beforeSwitch;
   final Future<void> Function() _onAccountSwitched;
 
   /// Demande l'identité au fournisseur puis la lie au compte courant.
@@ -112,6 +116,9 @@ class AccountLink {
   /// appeler seulement après confirmation du joueur. En cas d'échec, le
   /// compte courant est gardé tel quel. Lève [AccountLinkException].
   Future<void> switchTo(IdTokenCredential credential) async {
+    // Le joueur a confirmé : files du compte quitté vidées avant d'ouvrir
+    // l'autre compte (jamais envoyées avec sa session).
+    await _beforeSwitch();
     try {
       await _auth.signInWithIdToken(
         provider: credential.provider,
@@ -128,6 +135,8 @@ class AccountLink {
     await _onAccountSwitched();
   }
 }
+
+Future<void> _noop() async {}
 
 bool _isNetwork(Object error) {
   if (error is AuthRetryableFetchException) return true;
@@ -172,13 +181,14 @@ final accountLinkProvider = Provider<AccountLink?>((ref) {
   return AccountLink(
     client.auth,
     ensureSignedIn: () async => ref.read(authServiceProvider)?.ensureSignedIn(),
-    onAccountSwitched: () async {
-      // Progression du compte quitté oubliée tout de suite (le profil du
-      // compte ouvert arrive par la synchronisation) ; réglages gardés.
-      ref.read(progressControllerProvider.notifier).resetForNewAccount();
-      // Files du compte quitté : jamais envoyées sous le nouveau compte.
+    // Files du compte quitté : jamais envoyées sous le nouveau compte.
+    beforeSwitch: () async {
       await ref.read(pendingQuizRepositoryProvider).clear();
       await ref.read(pendingOfflineDayRepositoryProvider).clear();
     },
+    // Progression du compte quitté oubliée tout de suite (le profil du
+    // compte ouvert arrive par la synchronisation) ; réglages gardés.
+    onAccountSwitched: () async =>
+        ref.read(progressControllerProvider.notifier).resetForNewAccount(),
   );
 });
