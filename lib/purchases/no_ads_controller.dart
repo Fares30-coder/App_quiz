@@ -78,10 +78,19 @@ class NoAdsController extends Notifier<NoAdsState> {
     final generation = ++_generation;
     _identifying = null;
     if (key == null || userId == null) return const NoAdsState();
-    final stopListening = _backend.listen((removed) {
-      if (generation == _generation && state.available) {
+    var disposed = false;
+    var building = true;
+    void apply(bool removed) {
+      if (!disposed && generation == _generation && state.available) {
         state = state.copyWith(purchased: removed);
       }
+    }
+
+    final stopListening = _backend.listen((removed) {
+      // Le SDK RevenueCat appelle l'écouteur tout de suite s'il a des infos
+      // en cache (cas d'un changement de compte) : on est encore dans
+      // build(), l'état n'existe pas encore. Mise à jour reportée.
+      building ? scheduleMicrotask(() => apply(removed)) : apply(removed);
     });
     // Lancement hors ligne ou store indisponible : nouvel essai au retour
     // au premier plan, sinon achat et restauration resteraient impossibles.
@@ -91,10 +100,12 @@ class NoAdsController extends Notifier<NoAdsState> {
       }
     });
     ref.onDispose(() {
+      disposed = true;
       stopListening();
       lifecycle.dispose();
     });
     _identify(key, userId, generation);
+    building = false;
     return const NoAdsState();
   }
 
