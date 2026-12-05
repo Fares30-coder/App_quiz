@@ -1,0 +1,2 @@
+// Copier en GoogleSignIn.xcconfig (ignoré par git) :
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.123456789-abcdef

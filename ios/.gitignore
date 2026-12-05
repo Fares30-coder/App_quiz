@@ -35,3 +35,4 @@ Runner/GeneratedPluginRegistrant.*
 
 # AdMob : vrai App ID local (voir README § AdMob)
 Flutter/Admob.xcconfig
+Flutter/GoogleSignIn.xcconfig

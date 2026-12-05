@@ -1,0 +1,7 @@
+// Connexion Google (T12b) : ID client iOS INVERSÉ, schéma d'URL de retour de
+// Google Sign-In (Info.plist, CFBundleURLSchemes). Valeur d'exemple ici ;
+// la vraie va dans GoogleSignIn.xcconfig (local, ignoré par git), même
+// modèle qu'AdMob. Elle DOIT correspondre à GOOGLE_IOS_CLIENT_ID de
+// config/*.json, sinon le SDK Google plante au clic : vérifié par
+// tool/check_config.sh. Voir supabase/README.md § Liaison Google.
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.remplacer

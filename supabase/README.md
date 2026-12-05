@@ -42,6 +42,65 @@ Apple (ni e-mail ni nom). Réglages du Dashboard (projet Paris) :
 En local, `config.jsonc` fait de même (`external.apple`,
 `enable_manual_linking`, `email_optional`).
 
+### Liaison Google (T12b)
+
+Même principe qu'Apple, sur Android et iOS (`google_sign_in` 7,
+`GoogleIdentitySignIn` dans `lib/backend/identity_sign_in.dart`). **Une seule
+identité par compte** (Apple ou Google, décision du 2026-12-05) : un compte
+lié à Apple ne s'ouvre jamais sur Android, où le jeton Apple ne pourrait
+pas être révoqué à la suppression (T13). Pas de déliaison dans l'app.
+Imposé aussi au serveur : déclencheur `une_seule_identite` sur
+`auth.identities` (`*_une_seule_identite.sql`, test pgTAP), qui refuse une
+2e identité Apple/Google sur un compte, même par un appel direct à l'API
+Auth. À vérifier après `db push --remote` : Supabase hébergé doit accepter
+un déclencheur sur `auth.identities` (sinon, risque accepté : le joueur ne
+nuit qu'à lui-même).
+
+**Fournisseur Email désactivé** (local et Dashboard, audit T12b) : Pigé
+n'en a pas besoin, et actif il permettrait de créer un compte avec l'e-mail
+Google d'un autre joueur avant lui (pré-détournement par liaison
+automatique sur e-mail vérifié).
+
+Nonce : tiré une fois par lancement (`google_sign_in` ne s'initialise
+qu'une fois), SHA-256 envoyé à Google, brut à Supabase : **ne pas** activer
+« Skip nonce checks ». Google transmet toujours l'e-mail (et selon le
+compte le nom et la photo) : Supabase les enregistre (`auth.users.email`,
+`identity_data`) ; déclaré dans la politique de confidentialité.
+
+Mise en place (Fares, une fois) :
+1. Google Cloud Console (projet dédié Pigé) > API et services > Écran de
+   consentement OAuth : type Externe, nom « Pigé », e-mail d'assistance,
+   lien vers la politique de confidentialité, portées `openid`, `email`,
+   `profile` seulement ; publier (pas de validation Google pour ces portées).
+2. Identifiants > Créer un ID client OAuth, trois fois :
+   - **Application Web** « Pigé Supabase » (aucune URI requise pour le flux
+     natif) : c'est `GOOGLE_WEB_CLIENT_ID` ;
+   - **iOS**, bundle ID `com.pige.app` : `GOOGLE_IOS_CLIENT_ID`, et son
+     « iOS URL scheme » (ID inversé `com.googleusercontent.apps.…`) dans
+     `ios/Flutter/GoogleSignIn.xcconfig` (local, ignoré ; modèle
+     `GoogleSignIn.xcconfig.example`). `tool/check_config.sh` vérifie qu'il
+     correspond à `GOOGLE_IOS_CLIENT_ID` (sinon plantage au clic) ;
+   - **Android**, paquet `com.pige.app`, empreinte SHA-1 de la clé de
+     signature : debug (`keytool -list -v -keystore ~/.android/debug.keystore
+     -alias androiddebugkey -storepass android`) et, plus tard, celle de la
+     clé d'envoi **et** celle de Play App Signing (Play Console > Intégrité
+     de l'application). Un client Android par empreinte. Pas de valeur à
+     copier dans l'app : Google reconnaît l'app à son paquet et sa signature.
+3. `config/dev.json` (et `prod.json`) : `GOOGLE_WEB_CLIENT_ID`,
+   `GOOGLE_IOS_CLIENT_ID`. Sans eux, le bouton Google n'apparaît pas.
+   Pigé ne garde rien du SDK Google : il est déconnecté dès le jeton
+   obtenu (le choix du compte est redemandé à chaque liaison).
+4. Dashboard Supabase > Authentication > Sign In / Providers > **Google** :
+   activé ; Client IDs : ID Web **puis** ID iOS, séparés par une virgule ;
+   secret : celui du client Web (sert seulement au flux web, non utilisé) ;
+   « Skip nonce checks » **désactivé**. « Allow manual linking » est déjà
+   activé (T12). Authentication > Providers > **Email : désactivé**.
+5. En local : `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID="<web>,<ios>"` dans
+   l'environnement avant `supabase start` (`external.google` de
+   `config.jsonc`).
+6. Test sur appareil : liaison, réinstallation puis « Continuer avec
+   Google » (récupération), sur Android et sur iPhone.
+
 ### Anti-abus des comptes anonymes (T14)
 
 Réglages du Dashboard (projet Paris, Authentication > Rate Limits),
