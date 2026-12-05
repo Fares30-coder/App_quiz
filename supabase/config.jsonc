@@ -472,8 +472,14 @@
 
   // Edge Functions. Quizzéo : webhook RevenueCat appelé par RevenueCat, sans
   // JWT Supabase ; protégé par le secret de l'en-tête Authorization (T23).
+  // delete-account : appelée par l'app avec la session du joueur, vérifiée
+  // dans la fonction par l'API Auth (`getUser`), compatible avec les clés de
+  // signature JWT asymétriques (T13).
   "functions": {
     "revenuecat-webhook": {
+      "verify_jwt": false
+    },
+    "delete-account": {
       "verify_jwt": false
     }
   },

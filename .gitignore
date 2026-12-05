@@ -39,6 +39,8 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+# Clés privées Apple (Sign in with Apple, .p8)
+*.p8
 
 # Secrets
 .env

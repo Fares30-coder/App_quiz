@@ -17,6 +17,7 @@ class IdTokenCredential {
     required this.idToken,
     this.nonce,
     this.accessToken,
+    this.authorizationCode,
   });
 
   final OAuthProvider provider;
@@ -28,6 +29,11 @@ class IdTokenCredential {
 
   /// Google seulement (T12b).
   final String? accessToken;
+
+  /// Apple seulement : code d'autorisation (5 min, usage unique), envoyé à
+  /// l'Edge Function `delete-account` pour révoquer le jeton Apple (T13).
+  /// Jamais stocké.
+  final String? authorizationCode;
 
   @override
   String toString() => 'IdTokenCredential(${provider.name})';
@@ -90,15 +96,11 @@ class AppleSignIn implements IdentitySignIn {
       throw const SignInWithAppleCredentialsException(
           message: 'jeton d\'identité absent');
     }
-    // TODO(T13) : révocation du jeton Apple à la suppression de compte
-    // (TN3194). `credential.authorizationCode` (valable 5 min, usage unique)
-    // est le point d'accroche : l'envoyer ici à une Edge Function qui
-    // l'échange contre un refresh token Apple, gardé côté serveur pour
-    // `delete_account`. Jamais stocké dans l'app.
     return IdTokenCredential(
       provider: OAuthProvider.apple,
       idToken: idToken,
       nonce: rawNonce,
+      authorizationCode: credential.authorizationCode,
     );
   }
 }

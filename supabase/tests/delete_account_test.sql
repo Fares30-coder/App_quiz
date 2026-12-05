@@ -1,10 +1,10 @@
--- Tests pgTAP de delete_account() : droits, compte et données du joueur
--- supprimés (cascade), signalement gardé sans user_id, autre joueur intact.
+-- Tests pgTAP de la suppression de compte (Edge Function `delete-account`) :
+-- RPC retirée, compte et données du joueur supprimés (cascade), signalement gardé sans user_id, autre joueur intact.
 -- Lancer en local : `supabase start` puis `supabase test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(12);
+select plan(17);
 
 -- Données de test (propriétaire) -------------------------------------------
 
@@ -38,31 +38,43 @@ values ('00000000-0000-0000-0000-000000000da1', current_date, now()),
 insert into public.question_reports (question_id, user_id, reason)
 values ('da-1', '00000000-0000-0000-0000-000000000da1', 'faute');
 
--- Droits -----------------------------------------------------------------------
+-- Plus de RPC : la suppression passe par l'Edge Function `delete-account`.
+
+select hasnt_function('public', 'delete_account', 'RPC delete_account() retirée');
+
+-- Plafond d'essais Apple ---------------------------------------------------------
 
 select ok(
-  not has_function_privilege('anon', 'public.delete_account()', 'execute'),
-  'anon : delete_account() interdit'
+  not has_function_privilege('authenticated', 'public.note_delete_attempt(uuid)', 'execute')
+  and not has_function_privilege('anon', 'public.note_delete_attempt(uuid)', 'execute'),
+  'note_delete_attempt : interdit aux clients'
 );
-
 select ok(
-  has_function_privilege('authenticated', 'public.delete_account()', 'execute'),
-  'authenticated : delete_account() autorisé'
+  has_function_privilege('service_role', 'public.note_delete_attempt(uuid)', 'execute'),
+  'note_delete_attempt : service_role'
 );
-
-set local role authenticated;
-set local "request.jwt.claims" to '{"role":"authenticated"}';
-select throws_ok(
-  'select public.delete_account()',
-  '42501', 'non authentifié',
-  'sans sub : refusé'
+select is(
+  (select array_agg(public.note_delete_attempt('00000000-0000-0000-0000-000000000db1'))
+     from generate_series(1, 6)),
+  array[true, true, true, true, true, false],
+  '5 essais par heure, le 6e refusé'
 );
+update private.delete_attempts set at = now() - interval '61 minutes'
+ where user_id = '00000000-0000-0000-0000-000000000db1';
+select is(public.note_delete_attempt('00000000-0000-0000-0000-000000000db1'), true,
+          'essais de plus d''une heure oubliés');
+select is((select count(*)::int from private.delete_attempts
+            where user_id = '00000000-0000-0000-0000-000000000db1'), 1,
+          'anciens essais purgés');
+select is(public.note_delete_attempt('00000000-0000-0000-0000-000000000da1'), true,
+          'A : un essai');
 
--- Suppression par A -------------------------------------------------------------
+-- Suppression de A (comme l'API Auth admin de l'Edge Function) ----------------
 
-set local "request.jwt.claims" to '{"sub":"00000000-0000-0000-0000-000000000da1","role":"authenticated"}';
-select lives_ok('select public.delete_account()', 'A supprime son compte');
-reset role;
+select lives_ok(
+  $$delete from auth.users where id = '00000000-0000-0000-0000-000000000da1'$$,
+  'A supprimé'
+);
 
 select is((select count(*)::int from auth.users
             where id = '00000000-0000-0000-0000-000000000da1'), 0,
@@ -79,6 +91,9 @@ select is((select count(*)::int from public.quiz_session_questions
 select is((select count(*)::int from public.quiz_results
             where user_id = '00000000-0000-0000-0000-000000000da1'), 0,
           'A : résultats supprimés');
+select is((select count(*)::int from private.delete_attempts
+            where user_id = '00000000-0000-0000-0000-000000000da1'), 0,
+          'A : essais supprimés');
 select is((select count(*)::int from public.offline_days
             where user_id = '00000000-0000-0000-0000-000000000da1'), 0,
           'A : journées hors ligne supprimées');

@@ -7,6 +7,7 @@ import '../ads/banner_ads.dart';
 import '../ads/consent_service.dart';
 import '../analytics/analytics.dart';
 import '../backend/account_deletion.dart';
+import '../backend/account_link.dart';
 import '../engagement/dates.dart';
 import '../engagement/progress_controller.dart';
 import '../engagement/xp.dart';
@@ -216,12 +217,14 @@ class ProfileScreen extends ConsumerWidget {
   /// Confirmation, puis suppression (serveur d'abord). Succès : l'app repart
   /// au premier lancement. Échec : rien n'est effacé, message d'erreur.
   Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    final appleLinked = ref.read(appleLinkedProvider);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Supprimer ton compte ?'),
-        content: const Text(
-            'Ton XP, ton niveau, ta série, tes résultats et ta place au classement seront effacés définitivement, sur ce téléphone et sur nos serveurs.'),
+        content: Text(
+            'Ton XP, ton niveau, ta série, tes résultats et ta place au classement seront effacés définitivement, sur ce téléphone et sur nos serveurs.'
+            '${appleLinked ? '\n\nApple va te demander de confirmer avec ton identifiant Apple.' : ''}'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -255,12 +258,17 @@ class ProfileScreen extends ConsumerWidget {
       error = e;
     }
     navigator.pop();
+    // Connexion Apple fermée : abandon voulu, aucun message.
+    if (error is AccountDeletionCancelled) return;
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        content: Text(error == null
-            ? 'Ton compte a été supprimé.'
-            : 'Suppression impossible. Vérifie ta connexion et réessaie.'),
+        content: Text(switch (error) {
+          null => 'Ton compte a été supprimé.',
+          AccountDeletionAppleMismatch() =>
+            'Utilise l\'identifiant Apple lié à ton compte Pigé.',
+          _ => 'Suppression impossible. Vérifie ta connexion et réessaie.',
+        }),
       ));
   }
 

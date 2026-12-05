@@ -1,18 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/pending_offline_day_repository.dart';
 import '../data/pending_quiz_repository.dart';
 import '../engagement/progress_controller.dart';
 import '../purchases/no_ads_controller.dart';
+import 'account_link.dart';
 import 'auth_service.dart';
+import 'identity_sign_in.dart';
 import 'supabase_provider.dart';
 
 /// Suppression du compte (T13, App Store 5.1.1(v) et Google Play).
 ///
-/// 1. Compte serveur, s'il y a une session : `delete_account()` supprime
-///    l'utilisateur et ses données (cascade, voir
-///    `supabase/migrations/*_delete_account.sql`). En cas d'échec (hors
-///    ligne…), l'exception remonte et rien n'est effacé en local.
+/// 1. Compte serveur, s'il y a une session : l'Edge Function
+///    `delete-account` supprime le client RevenueCat, révoque le jeton Apple
+///    d'un compte lié (TN3194 : connexion Apple redemandée juste avant, son
+///    code d'autorisation part à la fonction), puis l'utilisateur et ses
+///    données (cascade). En cas d'échec (hors ligne, Apple annulé…),
+///    l'exception remonte et rien n'est effacé en local.
 /// 2. Session locale (Keychain / Keystore) et files d'attente.
 /// 3. Progression locale : l'app repart au premier lancement ; un nouveau
 ///    compte anonyme sera créé en arrière-plan.
@@ -31,6 +36,17 @@ class AccountDeletion {
     await _deleteRemote();
     await _clearLocal();
   }
+}
+
+/// Connexion Apple fermée par le joueur : suppression abandonnée, sans
+/// message d'erreur.
+class AccountDeletionCancelled implements Exception {
+  const AccountDeletionCancelled();
+}
+
+/// Connexion Apple avec un autre identifiant Apple que celui lié au compte.
+class AccountDeletionAppleMismatch implements Exception {
+  const AccountDeletionAppleMismatch();
 }
 
 /// Compte impossible à joindre pour l'instant (session refusée
@@ -67,9 +83,26 @@ final accountDeletionProvider = Provider<AccountDeletion>((ref) {
               break;
           }
         }
-        // TODO(T13) : compte lié à Apple (T12) → révoquer aussi le jeton
-        // Apple côté serveur (TN3194), voir `AppleSignIn.request`.
-        await client.rpc<void>('delete_account');
+        // Compte lié à Apple : le jeton Apple est révoqué côté serveur, avec
+        // un code d'autorisation tout frais (5 min, usage unique).
+        String? appleCode;
+        if (linkedProviders(client.auth.currentUser)
+            .contains(OAuthProvider.apple.name)) {
+          final credential = await ref.read(appleSignInProvider).request();
+          if (credential == null) throw const AccountDeletionCancelled();
+          appleCode = credential.authorizationCode;
+        }
+        try {
+          await client.functions.invoke('delete-account', body: {
+            if (appleCode != null) 'appleAuthorizationCode': appleCode,
+          });
+        } on FunctionException catch (e) {
+          final details = e.details;
+          if (details is Map && details['error'] == 'apple_mismatch') {
+            throw const AccountDeletionAppleMismatch();
+          }
+          rethrow;
+        }
       } catch (_) {
         auth?.resumeAutoSignIn();
         rethrow;
