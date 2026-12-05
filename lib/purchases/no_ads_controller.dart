@@ -194,6 +194,12 @@ final noAdsControllerProvider =
 /// Droit « sans pub » enregistré par le serveur (réponse de
 /// `claim_weekly_freeze`), gardé en cache pour l'utilisateur concerné :
 /// les pubs restent coupées hors ligne.
+///
+/// Sans compte connecté (session refusée temporairement, 429…, ou avant le
+/// premier événement d'auth au lancement), le droit du dernier acheteur vu
+/// est gardé : un acheteur ne voit pas de pub le temps que sa session
+/// revienne. Un autre compte connecté n'en profite pas (comparaison des
+/// UUID). Le cache est vidé à la suppression et à la bascule de compte.
 class ServerAdsRemoved extends Notifier<bool> {
   static const storageKey = 'ads_removed_user';
 
@@ -201,7 +207,8 @@ class ServerAdsRemoved extends Notifier<bool> {
   bool build() {
     final userId = ref.watch(authUserIdProvider);
     final stored = ref.watch(sharedPreferencesProvider).getString(storageKey);
-    return userId != null && stored == userId;
+    if (stored == null) return false;
+    return userId == null || stored == userId;
   }
 
   /// Droit lu sur le serveur pour [userId].

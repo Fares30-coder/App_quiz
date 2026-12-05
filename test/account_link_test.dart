@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quizzeo/backend/account_link.dart';
+import 'package:quizzeo/purchases/no_ads_controller.dart';
 import 'package:quizzeo/backend/auth_service.dart';
 import 'package:quizzeo/backend/identity_sign_in.dart';
 import 'package:quizzeo/backend/supabase_provider.dart';
@@ -439,6 +440,29 @@ void main() {
       expect(p.challengeTotal, 0, reason: 'score du compte quitté masqué');
       expect(p.challengeScore, 0);
       expect(c.read(pendingQuizRepositoryProvider).isEmpty, isTrue);
+    });
+
+    test('bascule : droit « sans pub » du compte quitté oublié', () async {
+      final c = await container();
+      server.identityTaken = true;
+      await c
+          .read(serverAdsRemovedProvider.notifier)
+          .record('anonyme-1', true);
+      expect(c.read(serverAdsRemovedProvider), isTrue);
+
+      final l = c.read(accountLinkProvider)!;
+      final outcome = await l.link(_FakeAppleSignIn()) as LinkConflict;
+      await l.switchTo(outcome.credential);
+      await pumpEventQueue();
+
+      expect(c.read(authUserIdProvider), 'apple-existant');
+      expect(c.read(serverAdsRemovedProvider), isFalse);
+      expect(
+          c
+              .read(sharedPreferencesProvider)
+              .getString(ServerAdsRemoved.storageKey),
+          isNull,
+          reason: 'pas de droit gardé si la session du nouveau compte tombe');
     });
   });
 
