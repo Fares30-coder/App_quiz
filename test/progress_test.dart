@@ -62,8 +62,7 @@ void main() {
       expect(again.progress.challengeScore, 7);
     });
 
-    test('défi du jour : jour du serveur (Paris) gardé, pas le jour local',
-        () {
+    test('défi du jour : jour du serveur (Paris) gardé, pas le jour local', () {
       final paris = DateTime(2026, 11, 26);
       final r = applyQuizCompleted(const PlayerProgress(), xpOf(6),
           now: now,
