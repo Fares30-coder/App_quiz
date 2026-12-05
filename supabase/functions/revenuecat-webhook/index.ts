@@ -21,7 +21,7 @@
 //   (entl…), pas son nom.
 // SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont fournis par Supabase.
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { hasEntitlement, safeEqual, userIdsFromEvent } from "./logic.ts";
 
 const MAX_BODY_BYTES = 64 * 1024;

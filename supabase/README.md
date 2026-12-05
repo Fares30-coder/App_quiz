@@ -69,7 +69,7 @@ Purge (`private.purge_inactive_anonymous_users()`, pg_cron chaque nuit à
 sinon (activité = création, connexion, rafraîchissement de session,
 dernier quiz). Jamais purgés : comptes liés à Apple/Google (T12, plus
 anonymes) et acheteurs « sans pub » (ligne dans `entitlements`). Données
-supprimées en cascade comme pour `delete_account()`, 5 000 comptes au
+supprimées en cascade comme à la suppression de compte, 5 000 comptes au
 plus par nuit. Côté app (`AuthService`), quand le rafraîchissement de
 session est refusé, la dernière session connue est retentée : erreur
 passagère (429, réseau, 5xx) → compte gardé, session remise dans le
@@ -82,7 +82,7 @@ jusqu'au prochain quiz, puis repart de celle du nouveau compte.
 Tri volontairement prudent : tout autre 4xx (page d'erreur d'un proxy,
 `refresh_token_already_used` hors de la fenêtre de réutilisation) compte
 comme définitif et recrée un compte. Suppression du compte pendant
-l'attente : la session est d'abord récupérée pour appeler `delete_account` ;
+l'attente : la session est d'abord récupérée pour appeler `delete-account` ;
 compte introuvable (seulement `refresh_token_not_found`,
 `session_not_found`, `user_not_found`) → rien à supprimer sur le serveur ;
 sinon erreur « réessaie » et rien n'est effacé en local. La remise en
@@ -756,24 +756,70 @@ Test local du webhook : `supabase functions serve --env-file <fichier>` avec
 `REVENUECAT_API_URL` pointant vers un faux serveur (variable réservée aux
 tests, jamais définie en production).
 
-## Suppression de compte (`delete_account`)
+## Suppression de compte (Edge Function `delete-account`)
 
-Migration `*_delete_account.sql` (T13). `delete_account()` (authenticated
-seulement, `42501` sans session) supprime l'utilisateur connecté de
-`auth.users` ; les données suivent par clé étrangère : `profiles`,
-`quiz_results` (donc le classement), `quiz_sessions` et leurs questions,
-`offline_days`, `freeze_grants`, `entitlements`, `weekly_freeze_grants`, sessions Auth (`on delete cascade`) ; `question_reports`
-gardés sans `user_id` (`on delete set null`).
+T13 (App Store 5.1.1(v), TN3194, Google Play). Code :
+`supabase/functions/delete-account/` (logique pure testée par
+`deno test supabase/functions/delete-account/`). Appelée par l'app avec la
+session du joueur, vérifiée dans la fonction (`auth.getUser`), dans cet
+ordre :
+1. compte lié à Apple : code d'autorisation Apple (redemandé dans l'app,
+   5 min, usage unique, jamais stocké) échangé auprès d'Apple ; le `sub`
+   obtenu doit être celui de l'identité liée (sinon 403 `apple_mismatch`,
+   rien supprimé, jeton de cet autre identifiant révoqué) ; au plus 5 essais
+   Apple par heure et par joueur (`note_delete_attempt`, sinon 429) ;
+2. client RevenueCat supprimé (404 accepté) ; l'achat « sans pub » reste
+   restaurable depuis le compte store ;
+3. jeton Apple révoqué (`/auth/revoke`) ;
+4. utilisateur supprimé (API Auth admin) : les données suivent par clé
+   étrangère : `profiles`, `quiz_results` (donc le classement),
+   `quiz_sessions` et leurs questions, `offline_days`, `freeze_grants`,
+   `entitlements`, `weekly_freeze_grants`, sessions Auth
+   (`on delete cascade`) ; `question_reports` gardés sans `user_id`
+   (`on delete set null`) ;
+5. seconde suppression RevenueCat, au mieux (le SDK de l'app, encore
+   connecté, a pu recréer le client).
+
+Apple répond 400 `invalid_client` (clé .p8, Key ID ou Team ID faux) :
+502 et ligne « Apple token 400 invalid_client » dans les logs de la
+fonction.
+
+L'ancienne RPC `delete_account()` est retirée
+(`*_suppression_edge_function.sql`) : elle sautait les étapes 1 à 3.
+
+Mise en place (Fares, une fois) :
+1. developer.apple.com > Keys : clé avec « Sign in with Apple » (App ID
+   `com.pige.app`), télécharger le `.p8` (une seule fois), noter le Key ID.
+2. RevenueCat > Project settings > API keys : clé secrète **v2** avec le
+   seul droit `customer_information:customers:read_write` (distincte de la
+   clé en lecture du webhook).
+3. Secrets (sans les afficher, un `read -rs` par valeur) :
+   ```sh
+   read -rs APPLE_KEY_ID; read -rs REVENUECAT_DELETE_API_KEY
+   supabase secrets set APPLE_TEAM_ID=<Team ID> APPLE_CLIENT_ID=com.pige.app \
+     APPLE_KEY_ID="$APPLE_KEY_ID" APPLE_PRIVATE_KEY="$(cat ~/Downloads/AuthKey_XXXX.p8)" \
+     REVENUECAT_DELETE_API_KEY="$REVENUECAT_DELETE_API_KEY"
+   ```
+   (`REVENUECAT_PROJECT_ID` est déjà posé pour le webhook.) Le `.p8` reste
+   hors du dépôt (`*.p8` ignoré par git) ; ensuite le ranger dans le
+   gestionnaire de mots de passe et le supprimer du disque.
+4. `supabase functions deploy delete-account` puis
+   `supabase db push --remote` aussitôt après (la migration retire
+   l'ancienne RPC, qui ne révoque pas Apple, et crée `note_delete_attempt`
+   dont la fonction a besoin) ; vérifier ensuite `verify_jwt = false` sur
+   `delete-account` (`supabase functions list`). Un build TestFlight déjà
+   distribué qui appelle encore `delete_account` échouera sans rien effacer.
 
 App : Profil > « Supprimer mon compte », avec confirmation
 (`lib/backend/account_deletion.dart`). Le serveur d'abord : en cas d'échec
-(hors ligne), rien n'est effacé en local. Puis purge de la session, des
-files d'attente et de la progression locale ; l'app repart au premier
-lancement et un nouveau compte anonyme est créé.
+(hors ligne, Apple annulé, autre identifiant Apple), rien n'est effacé en
+local. Puis purge de la session, des files d'attente et de la progression
+locale ; l'app repart au premier lancement et un nouveau compte anonyme
+est créé.
 
-Reste pour T13 : révocation du jeton Apple (TN3194) quand la liaison Apple
-existera (T12, Edge Function avec la clé Apple) ; page web de demande de
-suppression exigée par Google Play (T25).
+Test local : `supabase functions serve --env-file <fichier>` avec
+`APPLE_API_URL` et `REVENUECAT_API_URL` pointant vers un faux serveur
+(variables lues seulement en local, jamais définies en production).
 
 ## Questions (`seed.sql`)
 

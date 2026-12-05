@@ -9,6 +9,7 @@ import 'package:http/testing.dart';
 import 'package:quizzeo/backend/account_deletion.dart';
 import 'package:quizzeo/backend/auth_service.dart';
 import 'package:quizzeo/backend/backend_config.dart';
+import 'package:quizzeo/backend/identity_sign_in.dart';
 import 'package:quizzeo/backend/secure_session_storage.dart';
 import 'package:quizzeo/backend/supabase_provider.dart';
 import 'package:quizzeo/data/pending_quiz_repository.dart';
@@ -28,7 +29,7 @@ final _jwt = [
   'sig',
 ].join('.').replaceAll('=', '');
 
-Map<String, dynamic> _session(String userId) => {
+Map<String, dynamic> _session(String userId, {bool apple = false}) => {
       'access_token': _jwt,
       'expires_in': 3600,
       'refresh_token': 'refresh',
@@ -36,10 +37,12 @@ Map<String, dynamic> _session(String userId) => {
       'user': {
         'id': userId,
         'aud': 'authenticated',
-        'app_metadata': <String, dynamic>{},
+        'app_metadata': <String, dynamic>{
+          if (apple) 'providers': ['apple'],
+        },
         'user_metadata': <String, dynamic>{},
         'created_at': '2026-11-26T00:00:00Z',
-        'is_anonymous': true,
+        'is_anonymous': !apple,
       },
     };
 
@@ -53,6 +56,12 @@ class _FakeServer {
 
   /// Limite de débit atteinte : refresh refusé en 429.
   bool rateLimited = false;
+
+  /// Compte lié à Apple (sessions renvoyées).
+  bool apple = false;
+
+  /// Réponse de l'Edge Function `delete-account` (statut, corps).
+  (int, Map<String, dynamic>) deleteResponse = (200, {'ok': true});
 
   late final client = MockClient((request) async {
     requests.add(request);
@@ -78,10 +87,16 @@ class _FakeServer {
       );
     }
     if (request.url.path.endsWith('/token')) {
-      return http.Response(jsonEncode(_session('existant')), 200);
+      return http.Response(jsonEncode(_session('existant', apple: apple)), 200);
     }
     if (request.url.path.endsWith('/signup')) {
-      return http.Response(jsonEncode(_session('anonyme-1')), 200);
+      return http.Response(
+          jsonEncode(_session('anonyme-1', apple: apple)), 200);
+    }
+    if (request.url.path == '/functions/v1/delete-account') {
+      final (status, body) = deleteResponse;
+      return http.Response(jsonEncode(body), status,
+          headers: {'content-type': 'application/json'});
     }
     return http.Response('', 204, request: request);
   });
@@ -91,6 +106,24 @@ class _FakeServer {
 
   int get refreshes =>
       requests.where((r) => r.url.path.endsWith('/token')).length;
+}
+
+/// Faux Sign in with Apple : code d'autorisation, ou annulation.
+class _FakeAppleSignIn implements IdentitySignIn {
+  int calls = 0;
+  bool cancel = false;
+
+  @override
+  Future<IdTokenCredential?> request() async {
+    calls++;
+    if (cancel) return null;
+    return const IdTokenCredential(
+      provider: OAuthProvider.apple,
+      idToken: 'jeton-apple',
+      nonce: 'nonce-brut',
+      authorizationCode: 'code-apple',
+    );
+  }
 }
 
 /// Stockage sécurisé en panne (Keychain verrouillé, Keystore défaillant).
@@ -430,11 +463,15 @@ void main() {
   });
 
   group('suppression de compte', () {
-    Future<(ProviderContainer, SupabaseClient, _FakeServer)> setUp() async {
+    late _FakeAppleSignIn appleSignIn;
+
+    Future<(ProviderContainer, SupabaseClient, _FakeServer)> setUp(
+        {bool apple = false}) async {
       SharedPreferences.setMockInitialValues(
           {'progress_v1': '{"onboardingDone":true,"totalXp":50}'});
       final prefs = await SharedPreferences.getInstance();
-      final server = _FakeServer();
+      final server = _FakeServer()..apple = apple;
+      appleSignIn = _FakeAppleSignIn();
       final client = SupabaseClient(
         _url,
         'sb_publishable_test',
@@ -445,13 +482,19 @@ void main() {
       final container = ProviderContainer(overrides: [
         supabaseClientProvider.overrideWithValue(client),
         sharedPreferencesProvider.overrideWithValue(prefs),
+        appleSignInProvider.overrideWithValue(appleSignIn),
       ]);
       addTearDown(container.dispose);
       await container.read(authServiceProvider)!.ensureSignedIn();
       return (container, client, server);
     }
 
-    test('delete_account appelé, puis session et progression effacées',
+    List<http.Request> deleteRequests(_FakeServer server) => [
+          for (final r in server.requests)
+            if (r.url.path == '/functions/v1/delete-account') r
+        ];
+
+    test('delete-account appelée, puis session et progression effacées',
         () async {
       final (container, client, server) = await setUp();
       await container.read(accountDeletionProvider).deleteAccount();
@@ -460,11 +503,57 @@ void main() {
       expect(
           paths,
           containsAllInOrder(
-              ['/rest/v1/rpc/delete_account', '/auth/v1/logout']));
+              ['/functions/v1/delete-account', '/auth/v1/logout']));
+      final call = deleteRequests(server).single;
+      expect(call.headers['authorization'], 'Bearer $_jwt');
+      expect(jsonDecode(call.body), isEmpty, reason: 'pas de code Apple');
+      expect(appleSignIn.calls, 0);
       expect(client.auth.currentSession, isNull);
       final progress = container.read(progressControllerProvider);
       expect(progress.totalXp, 0);
       expect(progress.onboardingDone, isFalse);
+    });
+
+    test('compte Apple : connexion Apple redemandée, code envoyé', () async {
+      final (container, client, server) = await setUp(apple: true);
+      await container.read(accountDeletionProvider).deleteAccount();
+
+      expect(appleSignIn.calls, 1);
+      expect(jsonDecode(deleteRequests(server).single.body),
+          {'appleAuthorizationCode': 'code-apple'});
+      expect(client.auth.currentSession, isNull);
+      expect(container.read(progressControllerProvider).totalXp, 0);
+    });
+
+    test('compte Apple, connexion annulée : rien supprimé', () async {
+      final (container, client, server) = await setUp(apple: true);
+      appleSignIn.cancel = true;
+      await expectLater(container.read(accountDeletionProvider).deleteAccount(),
+          throwsA(isA<AccountDeletionCancelled>()));
+
+      expect(deleteRequests(server), isEmpty);
+      expect(client.auth.currentSession, isNotNull);
+      expect(container.read(progressControllerProvider).totalXp, 50);
+    });
+
+    test('compte Apple, autre identifiant Apple : erreur dédiée', () async {
+      final (container, client, server) = await setUp(apple: true);
+      server.deleteResponse = (403, {'error': 'apple_mismatch'});
+      await expectLater(container.read(accountDeletionProvider).deleteAccount(),
+          throwsA(isA<AccountDeletionAppleMismatch>()));
+
+      expect(client.auth.currentSession, isNotNull);
+      expect(container.read(progressControllerProvider).totalXp, 50);
+    });
+
+    test('erreur serveur : rien effacé en local', () async {
+      final (container, client, server) = await setUp();
+      server.deleteResponse = (502, {'error': 'retry'});
+      await expectLater(container.read(accountDeletionProvider).deleteAccount(),
+          throwsA(isA<FunctionException>()));
+
+      expect(client.auth.currentSession, isNotNull);
+      expect(container.read(progressControllerProvider).totalXp, 50);
     });
 
     test('hors ligne : erreur, rien effacé en local', () async {
@@ -485,9 +574,7 @@ void main() {
       await pumpEventQueue();
     }
 
-    int deleteCalls(_FakeServer server) => server.requests
-        .where((r) => r.url.path.endsWith('/rpc/delete_account'))
-        .length;
+    int deleteCalls(_FakeServer server) => deleteRequests(server).length;
 
     test('429 puis suppression, limite toujours là : erreur, rien effacé',
         () async {
