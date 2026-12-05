@@ -46,7 +46,11 @@ class AccountLinkException implements Exception {
   String toString() => 'AccountLinkException(network: $network)';
 }
 
-/// Liaison du compte anonyme à Apple (T12, plus tard Google en T12b).
+/// Liaison du compte anonyme à Apple (T12) ou Google (T12b).
+///
+/// Une seule identité par compte (décision du 2026-12-05) : un compte lié à
+/// Apple ne s'ouvre jamais sur Android, où Apple ne peut pas être redemandé
+/// pour révoquer son jeton à la suppression (T13). Pas de déliaison.
 ///
 /// - [link] : `linkIdentityWithIdToken` sur le compte **courant** ; l'UUID ne
 ///   change pas, rien n'est perdu (progression, classement, achat).
@@ -84,6 +88,9 @@ class AccountLink {
     await _ensureSignedIn();
     if (_auth.currentSession == null) {
       throw const AccountLinkException(network: true);
+    }
+    if (linkedIdentity(_auth.currentUser) != null) {
+      throw const AccountLinkException(network: false);
     }
     final IdTokenCredential? credential;
     try {
@@ -169,6 +176,23 @@ Set<String> linkedProviders(User? user) {
     if (providers is List) ...providers.whereType<String>(),
   };
 }
+
+/// Fournisseurs proposés pour la liaison (T12, T12b).
+const linkableProviders = [OAuthProvider.apple, OAuthProvider.google];
+
+/// Identité liée au compte (Apple ou Google), `null` si le compte est
+/// anonyme. Une seule par compte.
+OAuthProvider? linkedIdentity(User? user) {
+  final providers = linkedProviders(user);
+  for (final p in linkableProviders) {
+    if (providers.contains(p.name)) return p;
+  }
+  return null;
+}
+
+/// Identité liée au compte courant, `null` si anonyme.
+final linkedIdentityProvider = Provider<OAuthProvider?>(
+    (ref) => linkedIdentity(ref.watch(authUserProvider).valueOrNull));
 
 /// Vrai si le compte courant est lié à Apple.
 final appleLinkedProvider = Provider<bool>((ref) =>

@@ -1,3 +1,5 @@
 #include "Generated.xcconfig"
 #include "AdmobDefaults.xcconfig"
 #include? "Admob.xcconfig"
+#include "GoogleSignInDefaults.xcconfig"
+#include? "GoogleSignIn.xcconfig"

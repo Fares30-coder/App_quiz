@@ -41,4 +41,18 @@ if [ -n "$REAL_IDS" ]; then
   echo "App ID : android/local.properties ou ios/Flutter/Admob.xcconfig ; ID de bloc : --dart-define ou config/*.json (ignoré) — voir README § AdMob." >&2
   exit 1
 fi
+# Connexion Google (T12b) : l'ID client iOS (config/*.json) et le schéma
+# d'URL iOS (ID inversé, ios/Flutter/GoogleSignIn.xcconfig) doivent
+# correspondre, sinon le SDK Google plante au clic sur iPhone.
+REVERSED=$(sed -n 's/^GOOGLE_REVERSED_CLIENT_ID *= *//p' ios/Flutter/GoogleSignIn.xcconfig 2>/dev/null | tr -d ' \r')
+for f in config/*.json; do
+  case "$f" in *.example.json) continue ;; esac
+  IOS_ID=$(sed -n 's/.*"GOOGLE_IOS_CLIENT_ID" *: *"\([^"]*\)".*/\1/p' "$f")
+  case "$IOS_ID" in ""|remplacer*) continue ;; esac
+  EXPECTED="com.googleusercontent.apps.${IOS_ID%.apps.googleusercontent.com}"
+  if [ "$REVERSED" != "$EXPECTED" ]; then
+    echo "ERREUR : $f : GOOGLE_IOS_CLIENT_ID ne correspond pas à GOOGLE_REVERSED_CLIENT_ID de ios/Flutter/GoogleSignIn.xcconfig (attendu : $EXPECTED) — voir supabase/README.md § Liaison Google." >&2
+    exit 1
+  fi
+done
 echo "config OK"

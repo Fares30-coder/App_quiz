@@ -33,7 +33,11 @@ final _jwt = [
   'sig',
 ].join('.').replaceAll('=', '');
 
-Map<String, dynamic> _session(String userId, {bool apple = false}) => {
+Map<String, dynamic> _session(String userId,
+        {bool apple = false, String? provider}) =>
+    _sessionFor(userId, apple ? 'apple' : provider);
+
+Map<String, dynamic> _sessionFor(String userId, String? provider) => {
       'access_token': _jwt,
       'expires_in': 3600,
       'refresh_token': 'refresh-$userId',
@@ -42,17 +46,17 @@ Map<String, dynamic> _session(String userId, {bool apple = false}) => {
         'id': userId,
         'aud': 'authenticated',
         'app_metadata': {
-          'providers': [if (apple) 'apple'],
+          'providers': [if (provider != null) provider],
         },
         'user_metadata': <String, dynamic>{},
         'created_at': '2026-11-26T00:00:00Z',
-        'is_anonymous': !apple,
+        'is_anonymous': provider == null,
         'identities': [
-          if (apple)
+          if (provider != null)
             {
-              'id': 'apple-sub',
+              'id': '$provider-sub',
               'user_id': userId,
-              'provider': 'apple',
+              'provider': provider,
               'identity_id': 'identite-1',
             },
         ],
@@ -93,7 +97,9 @@ class _FakeServer {
           );
         }
         return http.Response(
-            jsonEncode(_session('anonyme-1', apple: true)), 200);
+            jsonEncode(
+                _session('anonyme-1', provider: body['provider'] as String)),
+            200);
       }
       if (signInRejected) {
         return http.Response(
@@ -106,7 +112,9 @@ class _FakeServer {
         );
       }
       return http.Response(
-          jsonEncode(_session('apple-existant', apple: true)), 200);
+          jsonEncode(_session('${body['provider']}-existant',
+              provider: body['provider'] as String)),
+          200);
     }
     return http.Response('{}', 200, request: request);
   });
@@ -132,6 +140,23 @@ class _FakeAppleSignIn implements IdentitySignIn {
     return const IdTokenCredential(
       provider: OAuthProvider.apple,
       idToken: 'jeton-apple',
+      nonce: 'nonce-brut',
+    );
+  }
+}
+
+/// Faux Google : jeton d'identité, ou annulation.
+class _FakeGoogleSignIn implements IdentitySignIn {
+  int calls = 0;
+  bool cancel = false;
+
+  @override
+  Future<IdTokenCredential?> request() async {
+    calls++;
+    if (cancel) return null;
+    return const IdTokenCredential(
+      provider: OAuthProvider.google,
+      idToken: 'jeton-google',
       nonce: 'nonce-brut',
     );
   }
@@ -257,6 +282,39 @@ void main() {
       expect(switched, 0);
     });
 
+    test('Google : liaison sur le même compte', () async {
+      final outcome = await link().link(_FakeGoogleSignIn());
+
+      expect(outcome, isA<LinkDone>());
+      expect(auth.currentUser!.id, 'anonyme-1');
+      expect(linkedIdentity(auth.currentUser), OAuthProvider.google);
+      final body = server.idTokenBodies.single;
+      expect(body['provider'], 'google');
+      expect(body['id_token'], 'jeton-google');
+      expect(body['nonce'], 'nonce-brut');
+    });
+
+    test('déjà lié : seconde liaison refusée, fournisseur non sollicité',
+        () async {
+      await link().link(_FakeAppleSignIn());
+      final google = _FakeGoogleSignIn();
+      await expectLater(
+          link().link(google),
+          throwsA(isA<AccountLinkException>()
+              .having((e) => e.network, 'network', isFalse)));
+      expect(google.calls, 0);
+      expect(server.idTokenBodies, hasLength(1));
+    });
+
+    test('Google déjà lié à un autre compte : bascule', () async {
+      server.identityTaken = true;
+      final outcome = await link().link(_FakeGoogleSignIn());
+      expect(outcome, isA<LinkConflict>());
+      await link().switchTo((outcome as LinkConflict).credential);
+      expect(auth.currentUser!.id, 'google-existant');
+      expect(switched, 1);
+    });
+
     test('annulation : rien envoyé, silencieux', () async {
       final apple = _FakeAppleSignIn()..cancel = true;
       expect(await link().link(apple), isA<LinkCancelled>());
@@ -341,6 +399,12 @@ void main() {
     expect(linkedProviders(null), isEmpty);
     expect(linkedProviders(anonymous), isEmpty);
     expect(linkedProviders(apple), {'apple'});
+    final google = User.fromJson(
+        _session('c', provider: 'google')['user'] as Map<String, dynamic>)!;
+    expect(linkedIdentity(null), isNull);
+    expect(linkedIdentity(anonymous), isNull);
+    expect(linkedIdentity(apple), OAuthProvider.apple);
+    expect(linkedIdentity(google), OAuthProvider.google);
   });
 
   group('providers', () {
@@ -445,9 +509,7 @@ void main() {
     test('bascule : droit « sans pub » du compte quitté oublié', () async {
       final c = await container();
       server.identityTaken = true;
-      await c
-          .read(serverAdsRemovedProvider.notifier)
-          .record('anonyme-1', true);
+      await c.read(serverAdsRemovedProvider.notifier).record('anonyme-1', true);
       expect(c.read(serverAdsRemovedProvider), isTrue);
 
       final l = c.read(accountLinkProvider)!;
@@ -470,11 +532,15 @@ void main() {
     late _FakeServer server;
     late _FakeAppleSignIn apple;
 
-    Future<void> pump(WidgetTester tester, {bool supported = true}) async {
+    late _FakeGoogleSignIn google;
+
+    Future<void> pump(WidgetTester tester,
+        {bool supported = true, bool googleSupported = false}) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       server = _FakeServer();
       apple = _FakeAppleSignIn();
+      google = _FakeGoogleSignIn();
       final auth = _auth(server);
       await tester.runAsync(auth.signInAnonymously);
       await tester.pumpWidget(ProviderScope(
@@ -482,6 +548,8 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           appleSignInProvider.overrideWithValue(apple),
           appleSignInSupportedProvider.overrideWithValue(supported),
+          googleSignInProvider.overrideWithValue(google),
+          googleSignInSupportedProvider.overrideWithValue(googleSupported),
           accountLinkProvider.overrideWithValue(AccountLink(
             auth,
             ensureSignedIn: () async {},
@@ -511,6 +579,42 @@ void main() {
       await pump(tester, supported: false);
       expect(find.text('Sauvegarder ma progression'), findsNothing);
       expect(find.byType(SignInWithAppleButton), findsNothing);
+    });
+
+    testWidgets('Android : Google seul', (tester) async {
+      await pump(tester, supported: false, googleSupported: true);
+      expect(find.text('Continuer avec Google'), findsOneWidget);
+      expect(find.byType(SignInWithAppleButton), findsNothing);
+    });
+
+    testWidgets('iOS : Apple et Google', (tester) async {
+      await pump(tester, googleSupported: true);
+      expect(find.text('Continuer avec Apple'), findsOneWidget);
+      expect(find.text('Continuer avec Google'), findsOneWidget);
+    });
+
+    testWidgets('liaison Google : état lié, plus aucun bouton', (tester) async {
+      await pump(tester, googleSupported: true);
+      await tester.tap(find.text('Continuer avec Google'));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pumpAndSettle();
+
+      expect(google.calls, 1);
+      expect(find.text('Liée à ton compte Google'), findsOneWidget);
+      expect(find.text('Progression sauvegardée avec ton compte Google.'),
+          findsOneWidget);
+      expect(find.text('Continuer avec Google'), findsNothing);
+      expect(find.byType(SignInWithAppleButton), findsNothing);
+    });
+
+    testWidgets('conflit Google : titre adapté', (tester) async {
+      await pump(tester, supported: false, googleSupported: true);
+      server.identityTaken = true;
+      await tester.tap(find.text('Continuer avec Google'));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pumpAndSettle();
+      expect(
+          find.text('Ce compte Google a déjà une progression'), findsOneWidget);
     });
 
     testWidgets('iOS : bouton Apple officiel', (tester) async {

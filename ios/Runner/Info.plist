@@ -54,6 +54,20 @@
 			</array>
 		</dict>
 	</dict>
+	<!-- Connexion Google (T12b) : retour de Google Sign-In vers l'app.
+	     GOOGLE_REVERSED_CLIENT_ID vient de Flutter/GoogleSignInDefaults.xcconfig
+	     (exemple, suivi) ou de Flutter/GoogleSignIn.xcconfig (local, ignoré). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
+			</array>
+		</dict>
+	</array>
 	<!-- AdMob : ADMOB_APP_ID vient de Flutter/AdmobDefaults.xcconfig (ID de TEST
 	     Google, suivi) ou de Flutter/Admob.xcconfig (vrai ID, local, ignoré par git).
 	     Voir README § AdMob. TODO(T26): injection du vrai ID au build release. -->

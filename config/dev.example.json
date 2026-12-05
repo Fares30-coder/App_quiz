@@ -4,5 +4,7 @@
   "REVENUECAT_IOS_KEY": "appl_remplacer_par_la_cle_publique_ios",
   "REVENUECAT_ANDROID_KEY": "goog_remplacer_par_la_cle_publique_android",
   "POSTHOG_API_KEY": "phc_remplacer_par_la_cle_du_projet_ue",
+  "GOOGLE_WEB_CLIENT_ID": "remplacer-web.apps.googleusercontent.com",
+  "GOOGLE_IOS_CLIENT_ID": "remplacer-ios.apps.googleusercontent.com",
   "SENTRY_DSN": "https://remplacer@o0.ingest.de.sentry.io/0"
 }

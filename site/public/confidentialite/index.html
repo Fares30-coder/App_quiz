@@ -25,7 +25,7 @@
 <div class="card">
   <p><strong>En bref</strong></p>
   <ul>
-    <li>Pas d'e-mail, pas de nom, pas de mot de passe : ton compte est anonyme et créé automatiquement. Sur iPhone, tu peux, si tu le veux, le lier à ton compte Apple pour sauvegarder ta progression.</li>
+    <li>Pas d'e-mail, pas de nom, pas de mot de passe : ton compte est anonyme et créé automatiquement. Si tu le veux, tu peux le lier à ton compte Apple (iPhone) ou Google pour sauvegarder ta progression ; avec Google, ton e-mail est alors enregistré (voir section 2).</li>
     <li>Ta progression (XP, série, scores) est hébergée en France, à Paris.</li>
     <li>Les autres joueurs ne voient que ton pseudo et ton XP de la semaine, dans le classement.</li>
     <li>La pub personnalisée n'est utilisée que si tu l'acceptes. Tu peux changer d'avis à tout moment.</li>
@@ -43,7 +43,9 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
 <p>Au premier lancement, l'app crée un compte <strong>anonyme</strong> chez notre hébergeur Supabase. Il est identifié par un numéro technique tiré au hasard. On ne te demande ni e-mail, ni nom, ni numéro de téléphone, ni mot de passe.</p>
 <p>La clé de connexion à ce compte est rangée dans le coffre sécurisé de ton téléphone (Trousseau sur iPhone, Keystore sur Android). Elle n'est copiée ni dans les sauvegardes Android ni dans le trousseau iCloud. Si tu changes de téléphone, ou si tu désinstalles l'app sur Android, tu perds l'accès à ce compte. Sur iPhone, la clé peut rester sur le téléphone après une désinstallation : réinstaller l'app peut retrouver ton compte.</p>
 <p><strong>Sauvegarder ma progression avec Apple (facultatif, iPhone)</strong> : dans <strong>Profil</strong>, tu peux lier ton compte à ton identifiant Apple (« Continuer avec Apple »), pour retrouver ta progression sur un autre iPhone ou après une réinstallation. Ce n'est jamais obligatoire pour jouer. Pigé ne demande à Apple ni ton e-mail ni ton nom : seul l'identifiant technique qu'Apple attribue à ton compte pour Pigé est conservé, avec ton compte.</p>
-<p>Si ton identifiant Apple est déjà lié à une autre progression Pigé, l'app te propose de la récupérer ; la progression anonyme de ce téléphone est alors remplacée. Le compte anonyme ainsi quitté n'est plus accessible et reste sur le serveur jusqu'à la suppression automatique des comptes anonymes inactifs : 30 jours après sa dernière activité s'il n'a jamais joué, 90 jours sinon (un compte qui a un achat « sans pub » n'est pas supprimé automatiquement : demande-nous sa suppression, section 13).</p>
+<p><strong>Sauvegarder ma progression avec Google (facultatif, Android et iPhone)</strong> : dans <strong>Profil</strong>, tu peux aussi lier ton compte à ton compte Google (« Continuer avec Google »). Ce n'est jamais obligatoire pour jouer. Google transmet toujours à Pigé ton <strong>adresse e-mail</strong> (et le fait qu'elle est vérifiée), et selon ton compte Google ton <strong>nom</strong>, l'adresse de ta <strong>photo de profil</strong> et, pour un compte d'organisation (Google Workspace), le <strong>domaine</strong> de ton organisation : ces informations sont enregistrées avec ton compte chez Supabase. Ton e-mail figure aussi dans le jeton de connexion gardé sur ton téléphone et dans les journaux de connexion de l'hébergeur. Pigé ne les affiche nulle part (ton pseudo reste celui du classement), ne t'écrit jamais et ne s'en sert que pour reconnaître ton compte Google. Si tu ne veux pas les partager, utilise Apple (iPhone) ou ne lie pas ton compte.</p>
+<p>Un compte se lie à <strong>un seul</strong> de ces services, Apple ou Google, et ne peut pas en changer ensuite.</p>
+<p>Si ton identifiant Apple ou ton compte Google est déjà lié à une autre progression Pigé, l'app te propose de la récupérer ; la progression anonyme de ce téléphone est alors remplacée. Le compte anonyme ainsi quitté n'est plus accessible et reste sur le serveur jusqu'à la suppression automatique des comptes anonymes inactifs : 30 jours après sa dernière activité s'il n'a jamais joué, 90 jours sinon (un compte qui a un achat « sans pub » n'est pas supprimé automatiquement : demande-nous sa suppression, section 13).</p>
 <p>Sans connexion, l'app reste jouable : ta progression est alors gardée sur ton téléphone et envoyée au retour du réseau.</p>
 <p>Ces données sont nécessaires pour jouer en ligne (série, classement) ; sans elles, l'app fonctionne seulement hors ligne. Aucune décision produisant des effets juridiques n'est prise automatiquement.</p>
 
@@ -61,6 +63,12 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
     <tr>
       <td><strong>Liaison Apple</strong> (si tu la choisis, iPhone) : identifiant technique attribué par Apple à ton compte pour Pigé, date de liaison. Ni e-mail, ni nom</td>
       <td>Retrouver ta progression sur un autre iPhone ou après une réinstallation</td>
+      <td>Exécution du service que tu demandes (art. 6.1.b RGPD)</td>
+      <td>Tant que le compte existe</td>
+    </tr>
+    <tr>
+      <td><strong>Liaison Google</strong> (si tu la choisis) : identifiant technique attribué par Google, adresse e-mail et son statut vérifié, et selon ton compte Google nom, adresse de la photo de profil et domaine de ton organisation, date de liaison ; l'e-mail figure aussi dans les journaux de connexion de l'hébergeur</td>
+      <td>Retrouver ta progression sur un autre téléphone ou après une réinstallation</td>
       <td>Exécution du service que tu demandes (art. 6.1.b RGPD)</td>
       <td>Tant que le compte existe</td>
     </tr>
@@ -186,12 +194,13 @@ Adresse postale : 136 rue du Général Leclerc, 62740 Fouquières-lès-Lens, Fra
   <li><strong>RevenueCat, Inc.</strong> (États-Unis) : gestion de l'achat « sans pub » (vérification auprès d'Apple ou de Google, restauration). RevenueCat agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne pour le transfert vers les États-Unis. Il ne reçoit ni ton nom, ni ton e-mail, ni tes moyens de paiement.</li>
   <li><strong>Apple</strong> (App Store) et <strong>Google</strong> (Google Play) : paiement de l'achat « sans pub », selon leurs propres politiques de confidentialité ; Pigé ne voit jamais tes coordonnées bancaires.</li>
   <li><strong>Apple</strong> (Se connecter avec Apple, si tu lies ton compte) : vérifie ton identité et transmet à Pigé un identifiant technique propre à l'app, sans e-mail ni nom.</li>
+  <li><strong>Google</strong> (Se connecter avec Google, si tu lies ton compte) : vérifie ton identité et transmet à Pigé un identifiant technique, ton e-mail, et selon ton compte ton nom et ta photo de profil.</li>
   <li><strong>Cloudflare, Inc.</strong> : hébergement de ce site web uniquement (pas de l'app) ; Cloudflare traite ton adresse IP pour afficher ce site et le protéger des attaques.</li>
   <li><strong>PostHog, Inc.</strong> (États-Unis) : mesure d'audience, hébergée dans l'Union européenne (Francfort, Allemagne). PostHog agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne.</li>
   <li><strong>Functional Software, Inc.</strong> (Sentry, États-Unis) : rapports de plantage, hébergés dans l'Union européenne (Francfort, Allemagne). Sentry agit comme sous-traitant, dans le cadre de son accord de traitement des données, avec les clauses contractuelles types de la Commission européenne.</li>
 </ul>
 <p>PostHog et Sentry sont aussi des sociétés américaines, soumises au CLOUD Act décrit ci-dessous ; les données qu'elles reçoivent ne permettent pas de t'identifier directement.</p>
-<p><strong>CLOUD Act</strong> : Supabase fait partie d'un groupe américain, et RevenueCat est une société américaine. La loi américaine (CLOUD Act) peut obliger une telle société à remettre des données aux autorités américaines, même si elles sont stockées en Europe. Pour limiter ce risque, Pigé collecte le moins de données possible : ni e-mail, ni nom, ni contact.</p>
+<p><strong>CLOUD Act</strong> : Supabase fait partie d'un groupe américain, et RevenueCat est une société américaine. La loi américaine (CLOUD Act) peut obliger une telle société à remettre des données aux autorités américaines, même si elles sont stockées en Europe. Pour limiter ce risque, Pigé collecte le moins de données possible : ni e-mail, ni nom, ni contact, sauf ceux que Google transmet si tu choisis de lier ton compte Google.</p>
 
 <h2>9. Sécurité</h2>
 <p>Tous les échanges avec le serveur sont chiffrés (HTTPS). Chaque joueur ne peut lire que ses propres données ; les scores et l'XP ne peuvent être modifiés que par le serveur.</p>
