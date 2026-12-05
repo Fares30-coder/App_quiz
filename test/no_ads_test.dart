@@ -44,8 +44,13 @@ class FakePurchaseBackend implements PurchaseBackend {
   @override
   void Function() listen(void Function(bool adsRemoved) onChange) {
     _listener = onChange;
+    // Comme le vrai SDK : appel immédiat si des infos sont en cache.
+    if (cachedOnListen) onChange(owned);
     return () => _listener = null;
   }
+
+  /// Le SDK a déjà des infos client en cache (après un changement de compte).
+  bool cachedOnListen = false;
 
   @override
   Future<NoAdsOffer?> offer() async => product;
@@ -112,6 +117,17 @@ void main() {
   });
 
   group('NoAdsController', () {
+    test(
+        'SDK avec infos en cache : écouteur appelé pendant build, sans plantage',
+        () async {
+      backend
+        ..cachedOnListen = true
+        ..owned = true;
+      final c = await container();
+      expect(c.read(noAdsControllerProvider).purchased, isTrue);
+      expect(c.read(adsRemovedProvider), isTrue);
+    });
+
     test('sans clé : achat non proposé, SDK jamais configuré', () async {
       final c = await container(key: null);
       expect(c.read(noAdsControllerProvider).available, isFalse);

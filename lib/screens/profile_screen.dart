@@ -17,10 +17,12 @@ import '../reminder/reminder_scheduler.dart';
 import '../reminder/notification_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/engagement_widgets.dart';
+import 'account_link_section.dart';
 import 'goal_screen.dart';
 import 'no_ads_screen.dart';
 
-/// Profil (pas de maquette dédiée) : niveau, réglages de l'objectif, sans pub.
+/// Profil (pas de maquette dédiée) : niveau, sauvegarde de la progression,
+/// réglages de l'objectif, sans pub.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -77,6 +79,8 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.l),
+          // « Sauvegarder ma progression » (iOS + back-end), sinon rien.
+          const AccountLinkSection(),
           Card(
             clipBehavior: Clip.antiAlias,
             child: Column(

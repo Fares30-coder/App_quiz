@@ -187,6 +187,21 @@ class ProgressController extends Notifier<PlayerProgress> {
   /// lancement (`AccountDeletion`).
   void reset() => _set(const PlayerProgress());
 
+  /// Connexion à un autre compte existant (`AccountLink.switchTo`) : la
+  /// progression du compte quitté (XP, série, quiz du jour) est oubliée, le
+  /// profil du nouveau compte arrive par la synchronisation. Gardés : les
+  /// réglages de l'appareil et le jour du défi déjà joué ici (pas de
+  /// seconde partie du même défi en changeant de compte) ; son score, lui,
+  /// appartient au compte quitté et n'est plus affiché ni partageable.
+  void resetForNewAccount() => _set(PlayerProgress(
+        onboardingDone: state.onboardingDone,
+        dailyGoal: state.dailyGoal,
+        reminderMinutes: state.reminderMinutes,
+        soundEnabled: state.soundEnabled,
+        challengeDay: state.challengeDay,
+        dangerShownDay: state.dangerShownDay,
+      ));
+
   /// Gel obtenu (pub récompensée à l'étape 3, ou offert aux joueurs « sans pub »).
   void addStreakFreeze() =>
       _set(state.copyWith(streak: addFreeze(state.streak)));

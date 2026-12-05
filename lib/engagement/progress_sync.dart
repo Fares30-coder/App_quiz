@@ -98,8 +98,25 @@ class ProgressSync {
   /// Envoie les quiz en attente, lit le profil serveur, le fusionne, puis
   /// envoie l'objectif du jour s'il diffère (ce qui réessaie aussi un envoi
   /// précédent échoué). [force] ignore [minInterval] (nouvelle session).
-  Future<void> sync({bool force = false}) =>
-      _pending ??= _sync(force).whenComplete(() => _pending = null);
+  ///
+  /// Un sync lancé pour un autre compte (changement de compte pendant
+  /// l'appel, T12) est suivi d'un nouveau sync pour le compte courant.
+  Future<void> sync({bool force = false}) {
+    final pending = _pending;
+    final userId = _ref.read(authUserIdProvider);
+    if (pending != null) {
+      if (_pendingUserId == userId) return pending;
+      return pending.then((_) => sync(force: true));
+    }
+    _pendingUserId = userId;
+    return _pending = _sync(force).whenComplete(() => _pending = null);
+  }
+
+  String? _pendingUserId;
+
+  /// Changement de compte (connexion à un compte existant, T12) : le profil
+  /// du nouveau compte s'applique quel que soit son `last_quiz_at`.
+  void _accountChanged() => _appliedQuizAt = null;
 
   Future<void> _sync(bool force) async {
     final userId = _ref.read(authUserIdProvider);
@@ -118,7 +135,8 @@ class ProgressSync {
     }
     try {
       final server = await _source.fetch(userId);
-      if (server == null) return;
+      // Compte changé pendant la lecture : profil de l'ancien compte ignoré.
+      if (server == null || !_sameUser(userId)) return;
       final local = _ref.read(progressControllerProvider);
       if (_queue.isEmpty && _days.isEmpty) _apply(server);
       if (local.onboardingDone && local.dailyGoal != server.dailyGoal) {
@@ -141,7 +159,7 @@ class ProgressSync {
   Future<void> _claimWeeklyFreeze(String userId) async {
     if (!_queue.isEmpty || !_days.isEmpty) return;
     final result = await _source.claimWeeklyFreeze();
-    if (_ref.read(authUserIdProvider) != userId) return;
+    if (!_sameUser(userId)) return;
     await _ref
         .read(serverAdsRemovedProvider.notifier)
         .record(userId, result.adsRemoved);
@@ -226,7 +244,13 @@ class ProgressSync {
     if (!await readyForFreezeGrant()) {
       throw StateError('aucune session ou progression en attente d\'envoi');
     }
+    final userId = _ref.read(authUserIdProvider);
+    if (userId == null || !_sameUser(userId)) {
+      throw StateError('compte changé pendant la préparation du gel');
+    }
     final result = await _source.grantRewardedFreeze();
+    // Compte changé pendant l'appel : rien d'appliqué au nouveau compte.
+    if (!_sameUser(userId)) return result;
     if (result.profile.lastQuizAt != null) {
       _apply(result.profile);
     } else if (result.granted) {
@@ -259,10 +283,16 @@ class ProgressSync {
       if (quizzes.isEmpty && days.isEmpty) break;
       final day = days.isEmpty ? null : days.first;
       final quiz = quizzes.isEmpty ? null : quizzes.first;
+      // Compte changé (bascule T12) : rien n'est envoyé avec la session du
+      // nouveau compte. Vérifié juste avant chaque appel (aucun await entre
+      // les deux) et après chaque réponse.
+      if (!_sameUser(userId)) return;
       if (day != null &&
           (quiz == null || !quiz.playedAt.isBefore(day.playedAt))) {
         try {
-          last = (await _source.validateOfflineDay(day)).profile;
+          final profile = (await _source.validateOfflineDay(day)).profile;
+          if (!_sameUser(userId)) return;
+          last = profile;
         } catch (e) {
           if (!isRejectedQuiz(e)) rethrow;
           _log('journée hors ligne refusée par le serveur, abandonnée', e);
@@ -273,6 +303,7 @@ class ProgressSync {
       final next = quiz!;
       try {
         final result = await _source.submitQuiz(next);
+        if (!_sameUser(userId)) return;
         last = result.profile;
         submitted = true;
         _xpGained[next.id] = result.xpGained;
@@ -282,8 +313,19 @@ class ProgressSync {
       }
       await _queue.remove(next.id);
     }
-    if (last != null) _apply(last);
+    if (last != null && _sameUser(userId)) _apply(last);
     if (submitted) _ref.read(validatedQuizzesProvider.notifier).state++;
+  }
+
+  /// Vrai si [userId] est toujours le compte connecté : celui vu par l'app
+  /// et celui de la session du client (dont le jeton part avec les appels ;
+  /// il change dès la fin de `signInWithIdToken`, avant le flux d'auth).
+  /// Sans session côté client, seul l'identifiant de l'app compte (les
+  /// appels partent alors sans jeton utilisateur et sont refusés).
+  bool _sameUser(String userId) {
+    if (_ref.read(authUserIdProvider) != userId) return false;
+    final current = _ref.read(supabaseClientProvider)?.auth.currentUser?.id;
+    return current == null || current == userId;
   }
 
   /// Applique le profil serveur selon [mergeServerProgress].
@@ -342,6 +384,7 @@ final progressSyncProvider = Provider<ProgressSync?>((ref) {
   ref.listen<String?>(
     authUserIdProvider,
     (previous, next) {
+      if (previous != null && next != previous) sync._accountChanged();
       if (next != null && next != previous) unawaited(sync.sync(force: true));
     },
     fireImmediately: true,

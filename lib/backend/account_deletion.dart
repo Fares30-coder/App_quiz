@@ -67,6 +67,8 @@ final accountDeletionProvider = Provider<AccountDeletion>((ref) {
               break;
           }
         }
+        // TODO(T13) : compte lié à Apple (T12) → révoquer aussi le jeton
+        // Apple côté serveur (TN3194), voir `AppleSignIn.request`.
         await client.rpc<void>('delete_account');
       } catch (_) {
         auth?.resumeAutoSignIn();
