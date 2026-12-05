@@ -81,8 +81,11 @@ Mise en place (Fares, une fois) :
      `GoogleSignIn.xcconfig.example`). `tool/check_config.sh` vérifie qu'il
      correspond à `GOOGLE_IOS_CLIENT_ID` (sinon plantage au clic) ;
    - **Android**, paquet `com.pige.app`, empreinte SHA-1 de la clé de
-     signature : debug (`keytool -list -v -keystore ~/.android/debug.keystore
-     -alias androiddebugkey -storepass android`) et, plus tard, celle de la
+     signature : debug (keytool d'Android Studio, en anglais pour éviter
+     un bug de format en français :
+     `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool"
+     -J-Duser.language=en -list -v -keystore ~/.android/debug.keystore
+     -alias androiddebugkey -storepass android`, ligne `SHA1:`) et, plus tard, celle de la
      clé d'envoi **et** celle de Play App Signing (Play Console > Intégrité
      de l'application). Un client Android par empreinte. Pas de valeur à
      copier dans l'app : Google reconnaît l'app à son paquet et sa signature.
