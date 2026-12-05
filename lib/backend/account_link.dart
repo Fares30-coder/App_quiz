@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/pending_offline_day_repository.dart';
 import '../data/pending_quiz_repository.dart';
 import '../engagement/progress_controller.dart';
+import '../purchases/no_ads_controller.dart';
 import 'auth_service.dart';
 import 'identity_sign_in.dart';
 import 'supabase_provider.dart';
@@ -186,9 +187,12 @@ final accountLinkProvider = Provider<AccountLink?>((ref) {
       await ref.read(pendingQuizRepositoryProvider).clear();
       await ref.read(pendingOfflineDayRepositoryProvider).clear();
     },
-    // Progression du compte quitté oubliée tout de suite (le profil du
-    // compte ouvert arrive par la synchronisation) ; réglages gardés.
-    onAccountSwitched: () async =>
-        ref.read(progressControllerProvider.notifier).resetForNewAccount(),
+    // Progression et droit « sans pub » du compte quitté oubliés tout de
+    // suite (profil et droit du compte ouvert arrivent par la
+    // synchronisation ou RevenueCat) ; réglages gardés.
+    onAccountSwitched: () async {
+      ref.read(progressControllerProvider.notifier).resetForNewAccount();
+      await ref.read(serverAdsRemovedProvider.notifier).clear();
+    },
   );
 });

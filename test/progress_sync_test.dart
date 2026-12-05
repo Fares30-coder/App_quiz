@@ -1295,5 +1295,32 @@ void main() {
       addTearDown(c.dispose);
       expect(c.read(serverAdsRemovedProvider), isFalse);
     });
+
+    test('sans compte connecté (session en attente) : droit gardé', () async {
+      SharedPreferences.setMockInitialValues({
+        'progress_v1': jsonEncode(_local.toJson()),
+        ServerAdsRemoved.storageKey: 'joueur-1',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final c = ProviderContainer(overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authUserIdProvider.overrideWithValue(null),
+      ]);
+      addTearDown(c.dispose);
+      expect(c.read(serverAdsRemovedProvider), isTrue);
+      expect(c.read(adsRemovedProvider), isTrue);
+    });
+
+    test('sans compte connecté ni droit en cache : pubs', () async {
+      SharedPreferences.setMockInitialValues(
+          {'progress_v1': jsonEncode(_local.toJson())});
+      final prefs = await SharedPreferences.getInstance();
+      final c = ProviderContainer(overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        authUserIdProvider.overrideWithValue(null),
+      ]);
+      addTearDown(c.dispose);
+      expect(c.read(serverAdsRemovedProvider), isFalse);
+    });
   });
 }

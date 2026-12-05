@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:quizzeo/ads/banner_ads.dart';
 import 'package:quizzeo/backend/account_deletion.dart';
 import 'package:quizzeo/backend/auth_service.dart';
 import 'package:quizzeo/backend/backend_config.dart';
@@ -16,6 +17,7 @@ import 'package:quizzeo/data/pending_quiz_repository.dart';
 import 'package:quizzeo/data/progress_repository.dart';
 import 'package:quizzeo/engagement/progress_controller.dart';
 import 'package:quizzeo/models/quiz_submission.dart';
+import 'package:quizzeo/purchases/no_ads_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -575,6 +577,27 @@ void main() {
     }
 
     int deleteCalls(_FakeServer server) => deleteRequests(server).length;
+
+    test('429 : acheteur « sans pub », pubs toujours coupées', () async {
+      final (container, client, server) = await setUp();
+      container.listen(adsRemovedProvider, (_, __) {});
+      await pumpEventQueue();
+      final userId = container.read(authUserIdProvider)!;
+      await container
+          .read(serverAdsRemovedProvider.notifier)
+          .record(userId, true);
+      expect(container.read(adsRemovedProvider), isTrue);
+
+      await rateLimit(client, server);
+      expect(container.read(authUserIdProvider), isNull);
+      expect(container.read(adsRemovedProvider), isTrue,
+          reason: 'droit en cache gardé, session en attente');
+
+      // Suppression (limite levée) : droit effacé, pubs de retour.
+      server.rateLimited = false;
+      await container.read(accountDeletionProvider).deleteAccount();
+      expect(container.read(adsRemovedProvider), isFalse);
+    });
 
     test('429 puis suppression, limite toujours là : erreur, rien effacé',
         () async {
